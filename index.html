@@ -1,27 +1,10 @@
 <!DOCTYPE html>
-<html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kazi Hub</title>
-<style>body{font-family:Arial;margin:0;background:#f2f4f8}.desk{background:#25D366;color:#fff;text-align:center;padding:8px;font-weight:bold}.top{background:#fff;padding:10px;display:flex;justify-content:space-between;align-items:center}.k{background:#0b7a3e;color:#fff;width:44px;height:44px;border-radius:10px;text-align:center;line-height:44px;font-size:24px;font-weight:bold}.login{background:#ffcc00;border:0;padding:10px 14px;border-radius:10px;font-weight:bold}.hero{background:#0a2e1a;color:#fff;padding:18px;text-align:center}.big{background:#ffcc00;border:0;width:100%;padding:14px;border-radius:10px;font-weight:bold;margin-top:12px}.pass{background:#00c853;color:#fff;border:0;width:100%;padding:14px;border-radius:10px;font-weight:bold;margin-top:10px}.job{background:#fff;margin:12px;padding:14px;border-radius:12px}.view{background:#e8f0ff;border:0;width:100%;padding:11px;border-radius:10px;font-weight:bold;margin-top:8px}.g{background:#0b7a3e;color:#fff;border:0;width:100%;padding:12px;border-radius:10px;font-weight:bold;margin-top:8px}.popup{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.6);display:none;z-index:99}.box{background:#fff;margin:40px 14px;padding:16px;border-radius:14px}.wa{position:fixed;right:14px;bottom:14px;background:#25D366;color:#fff;width:60px;height:60px;border-radius:50%;text-align:center;line-height:60px;font-size:30px;text-decoration:none}input{width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;box-sizing:border-box}</style></head><body>
-<div class="desk">💬 WhatsApp Desk: 0724 109 252</div>
-<div class="top"><div style="display:flex;gap:8px;align-items:center"><div class="k">K</div><div><b style="font-size:19px">Kazi Hub</b><br><small>VERIFIED JOBS & WORKERS</small></div></div><button class="login" onclick="document.getElementById('cb').scrollIntoView()">Member Login</button></div>
-<div class="hero"><b>Verified Jobs in Kenya, Gulf & Overseas</b><p style="color:#cfe2d8">List your CV for 6 continuous months in front of hiring agencies.</p><div id="cb"><input id="c" placeholder="ENTER PASSCODE" style="text-align:center;text-transform:uppercase;font-weight:bold"><br><button class="big" onclick="u()">🔑 Already Paid? Unlock Jobs (Enter Passcode)</button><p id="m" style="color:#ffcc00"></p></div><button class="pass" onclick="window.open('https://wa.me/254724109252?text=I want 6-Month Pass 199')">Get 6-Month Pass (KES 199)</button></div>
-<div style="padding:12px"><b>Featured Openings (November)</b></div>
+<html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kazi Hub</title></head><body style="font-family:Arial;padding:10px;background:#f2f2f2">
+<h2>Kazi Hub - Jobs</h2>
 <div id="jobs"></div>
-<div class="popup" id="pop"><div class="box"><h3 id="pt"></h3><p id="pd"></p><button class="g" onclick="ap2()">Apply with Profile</button><br><br><button onclick="document.getElementById('pop').style.display='none'" style="width:100%;padding:10px;border-radius:10px">Close</button></div></div>
-<a class="wa" href="https://wa.me/254724109252?text=Hi Kazi Hub">💬</a>
 <script>
-var J=[
-["Automotive Technician & Wheel Mechanic","Nairobi | KES 40,000 - 55,000","Certificate in Automotive, Mechanical Engineering. Minimum 2 years experience in wheel alignment, tyre fitting, balancing. Valid driving licence. Medical insurance, allowances, annual bonus."],
-["School Driver - Braeburn","Nairobi | KES 30,000","Valid DL, PSV, 3 years school driving. Defensive driving certificate."],
-["Accountant","Nairobi | KES 45,000","CPA, QuickBooks, 2 years experience."],
-["Nanny / Caregiver","Nairobi | KES 18,000","Childcare, first aid, 2 years experience."],
-["Security Guard","Nairobi | KES 22,000","Certificate, 1 year experience."],
-["Cashier - Naivas","Nairobi | KES 20,000","KCSE, computer skills."]
-];
-var U=localStorage.getItem("k")=="y";var cur=0;
-function u(){var v=document.getElementById("c").value.trim().toUpperCase();if(v=="KAZI100"){localStorage.setItem("k","y");U=true;r()}else{document.getElementById("m").innerHTML="Wrong passcode. Get Pass KES 199"}}
-function view(i){cur=i;document.getElementById("pt").innerHTML=J[i][0];document.getElementById("pd").innerHTML="<b>"+J[i][1]+"</b><br><br>"+J[i][2];document.getElementById("pop").style.display="block"}
-function ap2(){if(!U){alert("LOCKED - Get 6-Month Pass KES 199");return}window.open("https://wa.me/254724109252?text=I want to apply for "+J[cur][0])}
-function ap(i){cur=i;ap2()}
-function r(){var h="";for(var i=0;i<J.length;i++){var btn=U?'<button class="g" onclick="ap('+i+')">Apply with Profile</button>':'<button class="g" style="background:grey" onclick="ap('+i+')">🔒 LOCKED - Get Pass to Apply</button>';h+='<div class="job"><b>'+J[i][0]+'</b><br><small>'+J[i][1]+'</small><button class="view" onclick="view('+i+')">👁 View Requirements</button>'+btn+'</div>'}document.getElementById("jobs").innerHTML=h;if(U)document.getElementById("m").innerHTML="✅ Unlocked - Member"}
-r();
+var J=[["Driver - Braeburn","Nairobi 30k"],["Accountant","Nairobi 45k"]];
+var h="";
+for(var i=0;i<J.length;i++){h+='<div style="background:#fff;padding:14px;border-radius:12px;margin-top:10px"><b>'+J[i][0]+'</b><br>'+J[i][1]+'<br><button style="background:green;color:#fff;border:0;width:100%;padding:12px;border-radius:10px;margin-top:8px">Apply</button></div>'}
+document.getElementById("jobs").innerHTML=h;
 </script></body></html>
