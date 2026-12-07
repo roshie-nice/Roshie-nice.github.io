@@ -4,11 +4,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NICE-ICE JOBS</title>
 <style>
-body{font-family:Arial;background:#f2f2f2;margin:0;padding:10px}
+body{font-family:Arial;background:#f2f2f2;margin:0;padding:10px;padding-bottom:80px}
 .paybox{background:#fff3cd;border:2px solid #ffcc00;padding:12px;border-radius:10px;text-align:center}
 .paybox button{background:#0a7a42;color:white;border:0;padding:12px;width:100%;border-radius:8px;font-weight:bold;font-size:16px}
 #search{width:95%;padding:12px;border-radius:10px;border:1px solid #ccc;font-size:16px;margin:10px 0}
-.cats{text-align:left}
 .cats button{padding:8px 12px;margin:3px;border-radius:20px;border:1px solid #ddd;background:white}
 .cats button.active{background:#0a7a42;color:white}
 .job{background:white;padding:14px;margin:10px 0;border-radius:12px}
@@ -16,10 +15,10 @@ body{font-family:Arial;background:#f2f2f2;margin:0;padding:10px}
 .badge{background:#ffe0e0;color:#c00;padding:3px 8px;border-radius:10px;font-size:12px;font-weight:bold}
 .job button.apply{background:#0a7a42;color:white;border:0;padding:12px;width:100%;border-radius:8px;font-size:16px}
 body.locked .details{filter:blur(5px);user-select:none}
+.wa{position:fixed;bottom:15px;right:15px;background:#25D366;color:white;width:55px;height:55px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;text-decoration:none;z-index:999;box-shadow:0 3px 10px rgba(0,0,0,0.3)}
 </style>
 </head>
 <body class="locked">
-
 <div class="paybox">
 <b>🔒 PAY 100 TO UNLOCK ALL EMAILS</b><br>
 1. M-Pesa > Buy Goods > Till <b>1992851</b><br>
@@ -28,9 +27,7 @@ body.locked .details{filter:blur(5px);user-select:none}
 <button onclick="paid()">✅ I Have Paid - Send Screenshot on WhatsApp</button>
 <p id="count">Showing 22 Jobs - Locked 🔒 Pay 100 - Till 1992851</p>
 </div>
-
 <input id="search" oninput="doFilter()" placeholder="Search job... e.g. Driver, Nairobi, Pharmacy">
-
 <div class="cats">
 <button class="active" onclick="setCat('all',this)">All</button>
 <button onclick="setCat('driver',this)">School Driver</button>
@@ -42,51 +39,29 @@ body.locked .details{filter:blur(5px);user-select:none}
 <button onclick="setCat('health',this)">Pharmacy</button>
 <button onclick="setCat('gov',this)">Government</button>
 </div>
-
 <div class="job" data-cat="gov"><h3>PSC - 50,000 Government Internships</h3><span class="badge">DEADLINE 14 DEC 2026 | Kenya | Internship</span><div class="details"><br>Who: Diploma / Degree in any field<br>Duration: 12 months, stipend + certificate<br>How to Apply: psckjobs.go.ke / publicservice.go.ke<br>📧 Email: info@publicservice.go.ke</div><br><button class="apply" onclick="applyJob(this)">Apply by Email</button></div>
-
 <div class="job" data-cat="gov"><h3>Police Constables Recruitment</h3><span class="badge">RECRUITMENT 10 DEC 2026 | All Counties</span><div class="details"><br>How: Walk to your county recruitment centre on 10 Dec<br>Centres: Kisii, Migori, Machakos, Masinga Ndithini +<br>📧 Email: recruitment@police.go.ke</div><br><button class="apply" onclick="applyJob(this)">Apply by Email</button></div>
-
 <div class="job" data-cat="nanny"><h3>Nanny - Mustard Seed</h3><span class="badge">Karen, Nairobi | 15,000</span><div class="details"><br>📧 Email: hr@mustardseed.ac.ke<br>Live-in nanny, 2 kids</div><br><button class="apply" onclick="applyJob(this)">Apply by Email</button></div>
-
 <div class="job" data-cat="driver"><h3>School Driver - Nairobi Academy</h3><span class="badge">Westlands | 28,000</span><div class="details"><br>📧 Email: driver@nairobiacademy.co.ke<br>Licence BCE, 3 yrs</div><br><button class="apply" onclick="applyJob(this)">Apply by Email</button></div>
-
 <div class="job" data-cat="health"><h3>Nurse - Ace Medical</h3><span class="badge">Nairobi CBD | 35,000</span><div class="details"><br>📧 Email: hr@acemed.co.ke<br>Registered nurse</div><br><button class="apply" onclick="applyJob(this)">Apply by Email</button></div>
-
 <div class="job" data-cat="shop"><h3>Cashier - Powerstar Supermarket</h3><span class="badge">Kapsabet | 18,000</span><div class="details"><br>📧 Email: Careers@powerstarsupermarkets.co.ke<br>Cashier, computer basics</div><br><button class="apply" onclick="applyJob(this)">Apply by Email</button></div>
-
 <div class="job" data-cat="nanny"><h3>Matron - Kitengela School</h3><span class="badge">Kitengela | 22,000</span><div class="details"><br>📧 Email: matron@kitengelaschool.co.ke<br>Girls boarding matron</div><br><button class="apply" onclick="applyJob(this)">Apply by Email</button></div>
-
 <div class="job" data-cat="nanny"><h3>House Help - Private Home</h3><span class="badge">Kapsabet | 12,000</span><div class="details"><br>📧 Email: snyambeki@gmail.com<br>Cooking + cleaning</div><br><button class="apply" onclick="applyJob(this)">Apply by Email</button></div>
-
 <div class="job" data-cat="security"><h3>Security Guard - G4S</h3><span class="badge">Eldoret | 20,000</span><div class="details"><br>📧 Email: HR@G4S.com<br>Day/night shift</div><br><button class="apply" onclick="applyJob(this)">Apply by Email</button></div>
-
 <div class="job" data-cat="ict"><h3>Cyber Attendant - Nairobi Hub</h3><span class="badge">Nairobi CBD | 15,000</span><div class="details"><br>📧 Email: ict@nairobihub.co.ke<br>Printing, KRA, computer</div><br><button class="apply" onclick="applyJob(this)">Apply by Email</button></div>
-
 <div class="job" data-cat="shop"><h3>Shelf Attendant - Powerstar</h3><span class="badge">Kapsabet | 16,000</span><div class="details"><br>📧 Email: Careers@powerstarsupermarkets.co.ke<br>Stock counting</div><br><button class="apply" onclick="applyJob(this)">Apply by Email</button></div>
-
 <div class="job" data-cat="health"><h3>Pharmacy Assistant - Nairobi Health</h3><span class="badge">Nairobi | 25,000</span><div class="details"><br>📧 Email: pharma@nairobihealth.co.ke<br>Certificate needed</div><br><button class="apply" onclick="applyJob(this)">Apply by Email</button></div>
-
 <div class="job" data-cat="gov"><h3>Teacher - Eldoret Schools</h3><span class="badge">Eldoret | 24,000</span><div class="details"><br>📧 Email: hr@eldoretschools.co.ke<br>TSC, all subjects</div><br><button class="apply" onclick="applyJob(this)">Apply by Email</button></div>
-
 <div class="job" data-cat="driver"><h3>Delivery Rider - Nandi Hills</h3><span class="badge">Nandi Hills | 18,000 + fuel</span><div class="details"><br>📧 Email: delivery@nandihills.co.ke<br>Own bike + licence</div><br><button class="apply" onclick="applyJob(this)">Apply by Email</button></div>
-
 <div class="job" data-cat="accounting"><h3>Shop Attendant - Kapsabet Mall</h3><span class="badge">Kapsabet | 15,000</span><div class="details"><br>📧 Email: accounts@kapsabetmall.co.ke<br>Clothes shop, cash handling</div><br><button class="apply" onclick="applyJob(this)">Apply by Email</button></div>
-
 <div class="job" data-cat="nanny"><h3>Nanny - Private Family</h3><span class="badge">Kapsabet | 14,000</span><div class="details"><br>📧 Email: snyambeki@gmail.com<br>1 baby, stay-in</div><br><button class="apply" onclick="applyJob(this)">Apply by Email</button></div>
-
 <div class="job" data-cat="nanny"><h3>Matron - Nandi Girls</h3><span class="badge">Nandi Hills | 21,000</span><div class="details"><br>📧 Email: matron@nandigirls.co.ke<br>Boarding matron</div><br><button class="apply" onclick="applyJob(this)">Apply by Email</button></div>
-
 <div class="job" data-cat="security"><h3>Security - Eldoret Mall</h3><span class="badge">Eldoret | 19,000</span><div class="details"><br>📧 Email: security@eldoretmall.co.ke<br>Mall guard</div><br><button class="apply" onclick="applyJob(this)">Apply by Email</button></div>
-
 <div class="job" data-cat="ict"><h3>Cyber - Kapsabet Cyber</h3><span class="badge">Kapsabet | 14,000</span><div class="details"><br>📧 Email: cyber@kapsabet.co.ke<br>Computer + printer</div><br><button class="apply" onclick="applyJob(this)">Apply by Email</button></div>
-
 <div class="job" data-cat="shop"><h3>Packer - Powerstar</h3><span class="badge">Kapsabet | 16,000</span><div class="details"><br>📧 Email: Careers@powerstarsupermarkets.co.ke<br>Loading/offloading</div><br><button class="apply" onclick="applyJob(this)">Apply by Email</button></div>
-
 <div class="job" data-cat="health"><h3>Pharmacy - Eldoret Health</h3><span class="badge">Eldoret | 26,000</span><div class="details"><br>📧 Email: pharma@eldorethealth.co.ke<br>Diploma</div><br><button class="apply" onclick="applyJob(this)">Apply by Email</button></div>
-
 <div class="job" data-cat="shop"><h3>Cashier - Naivas</h3><span class="badge">Kapsabet | 19,000</span><div class="details"><br>📧 Email: jobs@naivas.co.ke<br>Supermarket experience</div><br><button class="apply" onclick="applyJob(this)">Apply by Email</button></div>
-
+<a class="wa" href="https://wa.me/254724109252?text=Hi%20NICE-ICE%20JOBS%20I%20have%20a%20question">💬</a>
 <script>
 let curCat='all';
 function setCat(c,btn){curCat=c;document.querySelectorAll('.cats button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');doFilter();}
