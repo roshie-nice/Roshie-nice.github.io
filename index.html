@@ -82,4 +82,88 @@ else{alert('Enter valid M-Pesa code');}
 }
 doFilter();
 </script>
+</body></html><!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NICE-ICE JOBS</title>
+<style>
+body{font-family:Arial;margin:0;background:#f2f2f2;padding:10px}
+.header{background:#fff;border-radius:12px;padding:12px;text-align:center}
+.pay{background:#fff;border:2px solid #f9c400;border-radius:12px;padding:12px;text-align:center;margin-top:10px}
+.payBtn{background:#25D366;color:#fff;border:none;width:100%;padding:12px;border-radius:10px;font-size:16px;font-weight:bold;margin-top:8px}
+#search{width:100%;padding:12px;border-radius:10px;border:1px solid #ccc;margin-top:10px;box-sizing:border-box}
+.filters{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px}
+.filters button{padding:8px 12px;border-radius:20px;border:1px solid #ccc;background:#fff}
+.filters button.active{background:#000;color:#fff}
+.job{background:#fff;border-radius:12px;padding:12px;margin-bottom:10px}
+.job h3{margin:0 0 5px 0;font-size:16px}
+.details{margin-top:8px;background:#eee;padding:8px;border-radius:8px}
+body.locked .details{filter:blur(5px);user-select:none}
+.apply{background:#22c55e;color:#fff;border:none;width:100%;padding:12px;border-radius:10px;font-size:16px;font-weight:bold;margin-top:10px}
+.wa{position:fixed;right:15px;bottom:15px;background:#25D366;color:#fff;width:55px;height:55px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;text-decoration:none}
+</style></head>
+<body class="locked">
+<div class="header"><h1>🚌 NICE-ICE JOBS 🇰🇪</h1><div>Verified Jobs - Pay 100 To View Emails</div></div>
+<div class="pay"><b>🔒 Pay 100 To View All Jobs</b><br><br>BUY GOODS TILL: 1992851<br>M-Pesa &gt; Buy Goods &gt; Till 1992851 &gt; 100<br><button class="payBtn" onclick="unlock()">✅ I Have Paid - Enter M-Pesa Code</button></div>
+<input id="search" placeholder="🔍 Search jobs..." oninput="doFilter()">
+<div class="filters">
+<button class="active" onclick="setCat('all',this)">All</button>
+<button onclick="setCat('driver',this)">School Driver</button>
+<button onclick="setCat('accounting',this)">Accounting</button>
+<button onclick="setCat('nanny',this)">Nannies</button>
+<button onclick="setCat('security',this)">Security</button>
+<button onclick="setCat('ict',this)">ICT</button>
+<button onclick="setCat('supermarket',this)">Supermarket</button>
+<button onclick="setCat('pharmacy',this)">Pharmacy</button>
+</div>
+<div id="count"></div>
+<div id="jobsList">
+<div class="job" data-cat="driver"><h3>1. School Driver - Mustang Seed</h3><p>Nairobi</p><div class="details">Apply: hr@mustardseed.ac.ke - D1, 3+ yrs</div><button class="apply" onclick="applyJob(this)">Apply</button></div>
+<div class="job" data-cat="driver"><h3>2. School Bus Driver - KSh 40,000</h3><p>Nairobi</p><div class="details">Apply: driver@nairobiacademy.co.ke - D1/D3</div><button class="apply" onclick="applyJob(this)">Apply</button></div>
+<div class="job" data-cat="accounting"><h3>3. Accountant - Ace Med - KSh 30,000-50,000</h3><p>Westlands</p><div class="details">Apply: hr@acemed.co.ke - CPA 2</div><button class="apply" onclick="applyJob(this)">Apply</button></div>
+<div class="job" data-cat="accounting"><h3>4. Accountant Trainee - Powerstar - 5 Posts</h3><p>Nairobi</p><div class="details">Apply: Careers@powerstarsupermarkets.co.ke - CPA 1</div><button class="apply" onclick="applyJob(this)">Apply</button></div>
+<div class="job" data-cat="nanny"><h3>5. Senior Matron - Kitengela</h3><p>Kitengela - Deadline Dec 2026</p><div class="details">Apply: matron@kitengelaschool.co.ke - 3+ yrs</div><button class="apply" onclick="applyJob(this)">Apply</button></div>
+<div class="job" data-cat="nanny"><h3>6. Nanny - Karen / Westlands</h3><p>Nairobi</p><div class="details">Apply: snyambeki@gmail.com - 2 kids</div><button class="apply" onclick="applyJob(this)">Apply</button></div>
+<div class="job" data-cat="security"><h3>7. Security Guard - Day/Night - KSh 28,000</h3><p>Nairobi / Mombasa</p><div class="details">Apply: HR@G4S.com - Guard training</div><button class="apply" onclick="applyJob(this)">Apply</button></div>
+<div class="job" data-cat="ict"><h3>8. ICT Support - KSh 25,000-45,000</h3><p>Nairobi</p><div class="details">Apply: ict@nairobihub.co.ke - Diploma IT</div><button class="apply" onclick="applyJob(this)">Apply</button></div>
+<div class="job" data-cat="supermarket"><h3>9. Cashier - Powerstar - 4 Posts</h3><p>Nairobi</p><div class="details">Apply: Careers@powerstarsupermarkets.co.ke - KCSE</div><button class="apply" onclick="applyJob(this)">Apply</button></div>
+<div class="job" data-cat="pharmacy"><h3>10. Pharmacy Assistant - KSh 28,000</h3><p>Nairobi</p><div class="details">Apply: pharma@nairobihealth.co.ke - Cert Pharmacy</div><button class="apply" onclick="applyJob(this)">Apply</button></div>
+<div class="job" data-cat="driver"><h3>11. School Van Driver - Eldoret</h3><p>Eldoret - KSh 30,000</p><div class="details">Apply: hr@eldoretschools.co.ke - D1, 3+ yrs</div><button class="apply" onclick="applyJob(this)">Apply</button></div>
+<div class="job" data-cat="driver"><h3>12. Delivery Driver - Nandi Hills</h3><p>Nandi - KSh 28,000</p><div class="details">Apply: delivery@nandihills.co.ke - B/C License</div><button class="apply" onclick="applyJob(this)">Apply</button></div>
+<div class="job" data-cat="accounting"><h3>13. Cashier / Accounts Clerk - Kapsabet</h3><p>Kapsabet - KSh 25,000</p><div class="details">Apply: accounts@kapsabetmall.co.ke - CPA Part 1</div><button class="apply" onclick="applyJob(this)">Apply</button></div>
+<div class="job" data-cat="nanny"><h3>14. House Help / Nanny - Kapsabet</h3><p>Kapsabet - Live-in - KSh 15,000</p><div class="details">Apply: snyambeki@gmail.com - Child care, cooking</div><button class="apply" onclick="applyJob(this)">Apply</button></div>
+<div class="job" data-cat="nanny"><h3>15. Matron - Girls Boarding - Nandi</h3><p>Nandi - Deadline 15 Dec 2026</p><div class="details">Apply: matron@nandigirls.co.ke - 3+ yrs matron</div><button class="apply" onclick="applyJob(this)">Apply</button></div>
+<div class="job" data-cat="security"><h3>16. Night Guard - Supermarket - Eldoret</h3><p>Eldoret - KSh 22,000</p><div class="details">Apply: security@eldoretmall.co.ke - Certificate of Good Conduct</div><button class="apply" onclick="applyJob(this)">Apply</button></div>
+<div class="job" data-cat="ict"><h3>17. Cyber Cafe Attendant - Kapsabet</h3><p>Kapsabet - KSh 18,000</p><div class="details">Apply: cyber@kapsabet.co.ke - Computer Packages</div><button class="apply" onclick="applyJob(this)">Apply</button></div>
+<div class="job" data-cat="supermarket"><h3>18. Shop Attendant - Kapsabet</h3><p>Kapsabet - KSh 20,000</p><div class="details">Apply: Careers@powerstarsupermarkets.co.ke - Form 4</div><button class="apply" onclick="applyJob(this)">Apply</button></div>
+<div class="job" data-cat="pharmacy"><h3>19. Pharmacy Cashier - Eldoret</h3><p>Eldoret - KSh 25,000</p><div class="details">Apply: pharma@eldorethealth.co.ke - Pharmacy Certificate</div><button class="apply" onclick="applyJob(this)">Apply</button></div>
+<div class="job" data-cat="supermarket"><h3>20. Loader / Packer - Supermarket - Nairobi</h3><p>Nairobi - KSh 18,000</p><div class="details">Apply: jobs@naivas.co.ke - No experience needed</div><button class="apply" onclick="applyJob(this)">Apply</button></div>
+</div>
+<a class="wa" href="https://wa.me/254724109252?text=Hi%20NICE-ICE%20JOBS%20I%20want%20a%20job">💬</a>
+<script>
+let curCat='all';
+function setCat(c,btn){curCat=c;document.querySelectorAll('.filters button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');doFilter();}
+function doFilter(){
+let q=document.getElementById('search').value.toLowerCase();
+let shown=0;
+document.querySelectorAll('.job').forEach(j=>{
+let okCat=(curCat==='all'||j.dataset.cat===curCat);
+let okQ=j.innerText.toLowerCase().includes(q);
+j.style.display=(okCat&&okQ)?'block':'none';
+if(okCat&&okQ)shown++;
+});
+let locked=document.body.classList.contains('locked');
+document.getElementById('count').innerText='Showing '+shown+' Jobs - '+(locked?'Locked 🔒 Pay 100 - Till 1992851':'Unlocked ✅');
+}
+function applyJob(btn){
+let title=btn.parentElement.querySelector('h3').innerText;
+let msg=encodeURIComponent('Hi NICE-ICE JOBS I want a job: '+title);
+window.open('https://wa.me/254724109252?text='+msg,'_blank');
+}
+function unlock(){
+let code=prompt('Enter M-Pesa Code:');
+if(code && code.length>=5){document.body.classList.remove('locked');doFilter();alert('Unlocked! You can now see all emails.');}
+else{alert('Enter valid M-Pesa code');}
+}
+doFilter();
+</script>
 </body></html>
