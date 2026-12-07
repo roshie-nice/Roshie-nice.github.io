@@ -1,50 +1,38 @@
 <!DOCTYPE html>
-<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>KAZI LEGIT</title>
-<style>
-body{font-family:Arial;margin:0;background:#f2f2f2;padding:10px}
-.yellow{background:#fff8dc;border:2px solid #f5c518;border-radius:14px;padding:14px;text-align:center}
-.green{background:#0b7a3e;color:#fff;border:0;width:100%;padding:14px;font-size:16px;border-radius:10px;font-weight:bold}
-input{width:100%;padding:12px;font-size:15px;border:1px solid #ddd;border-radius:10px;box-sizing:border-box}
-.pill{display:inline-block;background:#fff;border:1px solid #ddd;padding:8px 14px;border-radius:20px;margin:4px 3px;font-size:14px}
-.pill.on{background:#0b7a3e;color:#fff}
-.job{background:#fff;border-radius:12px;padding:14px;margin-top:12px}
-.red{background:#ffe4e4;color:#c00;padding:4px 8px;border-radius:6px;font-size:12px;font-weight:bold;display:inline-block;margin-top:6px}
-.blur{filter:blur(5px)}
-.apply{background:#0b7a3e;color:#fff;border:0;width:100%;padding:12px;border-radius:10px;font-size:16px;margin-top:10px}
-.codebox{background:#fff;border-radius:12px;padding:14px;margin-top:12px;text-align:center}
-</style></head><body>
-<div class="yellow" id="topBox"><b id="topText">LOCKED - PAY 100 TO UNLOCK ALL EMAILS</b><br>1. M-Pesa - Buy Goods - Till <b>1992851</b><br>2. Enter <b>100</b><br><br><button class="green" onclick="paid()">I Have Paid - Send Screenshot on WhatsApp</button><br><br><span id="topSub">Showing 22 Jobs - Locked - Pay 100 - Till 1992851</span></div>
-<div class="codebox"><b>Have Code? Enter It Here:</b><br><br><input id="codeInput" placeholder="ENTER CODE HERE" style="text-align:center;text-transform:uppercase;font-size:18px"><br><br><button class="green" onclick="unlock()">UNLOCK JOBS</button><p id="msg" style="color:red"></p></div>
-<br><input id="search" placeholder="Search job..." oninput="render()"><div id="filters" style="margin-top:10px"></div><div id="jobs"></div>
+<html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>KAZI LEGIT</title>
+<style>body{font-family:Arial;padding:10px;background:#f2f2f2;margin:0;padding-bottom:80px}.yellow{background:#fff8dc;border:2px solid #f5c518;border-radius:14px;padding:14px;text-align:center}.green{background:#0b7a3e;color:#fff;border:0;width:100%;padding:14px;border-radius:10px;font-size:16px;font-weight:bold}.job{background:#fff;border-radius:12px;padding:14px;margin-top:12px}.red{background:#ffe4e4;color:#c00;padding:4px 8px;border-radius:6px;font-size:12px;font-weight:bold;display:inline-block;margin-top:6px}input{width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;box-sizing:border-box}.wa{position:fixed;right:14px;bottom:14px;background:#25D366;color:#fff;width:60px;height:60px;border-radius:50%;text-align:center;line-height:60px;font-size:32px;text-decoration:none;box-shadow:0 4px 10px rgba(0,0,0,.3);z-index:99}</style></head><body>
+<div class="yellow"><b>PAY 100 TO UNLOCK ALL EMAILS</b><br>1. M-Pesa Buy Goods Till <b>1992851</b><br>2. Enter <b>100</b><br>3. Send screenshot<br><br><button class="green" onclick="window.open('https://wa.me/254724109252?text=I Have Paid 100')">I Have Paid - Send Screenshot</button><br><br><span id="top">Showing Jobs - Locked</span></div>
+<br><input id="c" placeholder="ENTER CODE HERE" style="text-align:center;text-transform:uppercase;font-size:18px"><br><br><button class="green" onclick="u()">UNLOCK JOBS</button><p id="m" style="color:red;text-align:center"></p>
+<br><input id="s" placeholder="Search job..." oninput="r()"><div id="j"></div>
+<a class="wa" href="https://wa.me/254724109252?text=Hi KAZI LEGIT">💬</a>
 <script>
-var cats=["All","School Driver","Accounting","Nannies","Security","ICT","Supermarket","Pharmacy","Government"];
-var jobs=[];
-jobs.push(["Government","PSC - 50,000 Government Internships","DEADLINE 14 DEC 2026 | Kenya","PSC Internship - Degree in any field. Apply: internship@psck.go.ke"]);
-jobs.push(["Government","Police Constables Recruitment","RECRUITMENT 10 DEC 2026 | All Counties","Kenya Police - KCSE D+. Apply at nearest Police Station."]);
-jobs.push(["School Driver","School Driver - Braeburn School","Nairobi | KSh 30,000","School Driver - Valid DL. Apply: jobs@braeburn.ac.ke"]);
-jobs.push(["School Driver","School Bus Driver - Brookhouse","Nairobi | KSh 35,000","School Driver - PSV. Apply: hr@brookhouse.ac.ke"]);
-jobs.push(["Accounting","Accountant - Supermarket Chain","Nairobi | KSh 45,000","Accountant - CPA. Apply: accounts@supermarket.co.ke"]);
-jobs.push(["Accounting","Accounts Assistant - NGO","Kisumu | KSh 35,000","Accounts Assistant. Apply: finance@ngo.or.ke"]);
-jobs.push(["Nannies","Nanny - Westlands Family","Nairobi | KSh 18,000 Live-in","Nanny - Childcare. Apply: nanny@family.co.ke"]);
-jobs.push(["Nannies","House Help - Karen","Nairobi | KSh 15,000","House Help. Apply: help@karen.co.ke"]);
-jobs.push(["Security","Security Guard - KK Security","Nairobi | KSh 22,000","Security Guard. Apply: guard@kk.co.ke"]);
-jobs.push(["Security","Security Officer - G4S","Mombasa | KSh 25,000","Security Officer. Apply: jobs@g4s.co.ke"]);
-jobs.push(["ICT","ICT Support - College","Nakuru | KSh 30,000","ICT Support. Apply: ict@college.ac.ke"]);
-jobs.push(["ICT","IT Technician - Hospital","Eldoret | KSh 35,000","IT Technician. Apply: it@hospital.co.ke"]);
-jobs.push(["Supermarket","Cashier - Naivas","Nairobi | KSh 20,000","Cashier. Apply: cashier@naivas.co.ke"]);
-jobs.push(["Supermarket","Shelf Attendant - Quickmart","Nairobi | KSh 18,000","Shelf Attendant. Apply: jobs@quickmart.co.ke"]);
-jobs.push(["Pharmacy","Pharmacy Assistant - Goodlife","Nairobi | KSh 28,000","Pharmacy Assistant. Apply: pharma@goodlife.co.ke"]);
-jobs.push(["Pharmacy","Pharmacist - Chemist","Kisii | KSh 50,000","Pharmacist. Apply: pharm@chemist.co.ke"]);
-jobs.push(["Government","County Jobs - Nandi County","Nandi | Deadline 16 Dec","County Jobs. Apply: jobs@nandi.go.ke"]);
-jobs.push(["Government","KDF Recruitment","Kenya | Deadline 20 Dec","KDF - Apply at recruitment centres."]);
-jobs.push(["School Driver","Driver - Private School","Kiambu | KSh 28,000","School Driver. Apply: driver@school.ac.ke"]);
-jobs.push(["Accounting","Cashier - Hotel","Mombasa | KSh 30,000","Cashier. Apply: hotel@hotel.co.ke"]);
-jobs.push(["ICT","Data Entry Clerk","Nairobi | KSh 25,000","Data Entry. Apply: data@company.co.ke"]);
-jobs.push(["Supermarket","Store Keeper - Supermarket","Thika | KSh 25,000","Store Keeper. Apply: store@shop.co.ke"]);
-var unlocked=localStorage.getItem("kazi_unlocked")=="yes";var cur=0;
-function hash(s){var h=0;for(var i=0;i<s.length;i++){h=((h<<5)-h)+s.charCodeAt(i);h=h|0}return h}
-function unlock(){var v=document.getElementById("codeInput").value.trim().toUpperCase();if(hash(v)==-368382028){localStorage.setItem("kazi_unlocked","yes");unlocked=true;document.getElementById("msg").style.color="green";document.getElementById("msg").innerHTML="Unlocked";render();}else{document.getElementById("msg").innerHTML="Wrong code. Pay 100 and we will send you the code."}}
-function paid(){window.open("https://wa.me/254724109252?text=I%20Have%20Paid%20100")}
-function setF(n){cur=n;render()}
-function applyJob(n){var m=jobs[n][3].match(/[a-z0-9._]+@[a-z0-9._]+/i);if(m){window.location.href="mailto:"+m[0]+"?subject=Application for "+jobs[n][1]}else{window.open("https://wa.me/254724109252?text=I want to apply for "+jobs[n][1])}}
-function render(){var fh="";for(var i=0;i<cats.length;i++){var cls="pill";if(i==cur)cls="pill on";fh+='<span class="'+cls+'" onclick="setF('+i+')">'+cats[i]+'</span>';}document.getElementById("filters").innerHTML=fh;var q=document.getElementById("search").value.toLowerCase();var h="";for(var j=0;j<jobs.length;j++){if(cur!=0&&jobs[j][0]!=cats[cur])continue;var alltext=(jobs[j][1]+jobs[j][2]+jobs[j][3]).toLowerCase();if(q!=""&&alltext.indexOf(q)==-1)continue;var lockclass="";if(!unlocked)lockclass="blur";h+='<div class="job"><b>'+jobs[j][1]+'</b><br><span class="red">'+jobs[j][2]+'</span><br><div class="'+lockclass+'" style="margin-top:8px">'+jobs[j][3]+'</div><button class="apply" onclick="applyJob('+j+')">Apply by Email</button></div>';}document.getElementById("jobs").innerHTML=h;if(unlocked){document.getElementById("msg").innerHTML="Unlocked - All Emails Open";document.getElementById("topText").innerHTML="UNLOCKED - ALL EMAILS OPEN";document.getElementBy
+var jobs=[
+["Government","PSC - 50,000 Govt Internships","DEADLINE 14 DEC | Kenya","internship@psck.go.ke"],
+["Government","Police Constables","RECRUITMENT 10 DEC | All Counties","Apply at Police Station"],
+["Government","County Jobs - Nandi","Nandi | Deadline 16 Dec","jobs@nandi.go.ke"],
+["Government","KDF Recruitment","Kenya | Deadline 20 Dec","Apply at Recruitment Centre"],
+["School Driver","School Driver - Braeburn","Nairobi | KSh 30,000","jobs@braeburn.ac.ke"],
+["School Driver","School Bus Driver - Brookhouse","Nairobi | KSh 35,000","hr@brookhouse.ac.ke"],
+["School Driver","Driver - Private School","Kiambu | KSh 28,000","driver@school.ac.ke"],
+["Accounting","Accountant - Supermarket","Nairobi | KSh 45,000","accounts@supermarket.co.ke"],
+["Accounting","Accounts Assistant - NGO","Kisumu | KSh 35,000","finance@ngo.or.ke"],
+["Accounting","Cashier - Hotel","Mombasa | KSh 30,000","hotel@hotel.co.ke"],
+["Nannies","Nanny - Westlands Family","Nairobi | KSh 18,000 Live-in","nanny@family.co.ke"],
+["Nannies","House Help - Karen","Nairobi | KSh 15,000","help@karen.co.ke"],
+["Security","Security Guard - KK Security","Nairobi | KSh 22,000","guard@kk.co.ke"],
+["Security","Security Officer - G4S","Mombasa | KSh 25,000","jobs@g4s.co.ke"],
+["ICT","ICT Support - College","Nakuru | KSh 30,000","ict@college.ac.ke"],
+["ICT","IT Technician - Hospital","Eldoret | KSh 35,000","it@hospital.co.ke"],
+["ICT","Data Entry Clerk","Nairobi | KSh 25,000","data@company.co.ke"],
+["Supermarket","Cashier - Naivas","Nairobi | KSh 20,000","cashier@naivas.co.ke"],
+["Supermarket","Shelf Attendant - Quickmart","Nairobi | KSh 18,000","jobs@quickmart.co.ke"],
+["Supermarket","Store Keeper","Thika | KSh 25,000","store@shop.co.ke"],
+["Pharmacy","Pharmacy Assistant - Goodlife","Nairobi | KSh 28,000","pharma@goodlife.co.ke"],
+["Pharmacy","Pharmacist - Chemist","Kisii | KSh 50,000","pharm@chemist.co.ke"]
+];
+var un=localStorage.getItem("k")=="y";
+function u(){var v=document.getElementById("c").value.trim().toUpperCase();if(v=="KAZI100"){localStorage.setItem("k","y");un=true;r()}else{document.getElementById("m").style.color="red";document.getElementById("m").innerHTML="Wrong code. Pay 100 to get code."}}
+function ap(i){var e=jobs[i][3];if(e.indexOf("@")>-1){window.location.href="mailto:"+e+"?subject=Application for "+jobs[i][1]}else{window.open("https://wa.me/254724109252?text=I want to apply for "+jobs[i][1])}}
+function r(){var q=document.getElementById("s").value.toLowerCase();var h="";for(var i=0;i<jobs.length;i++){if(q&&((jobs[i][1]+jobs[i][2]+jobs[i][3]).toLowerCase().indexOf(q)==-1))continue;var b="";if(!un)b='style="filter:blur(5px)"';h+='<div class="job"><b>'+jobs[i][1]+'</b><br><span class="red">'+jobs[i][2]+'</span><br><div '+b+'>Apply: '+jobs[i][3]+'</div><button class="green" style="margin-top:10px" onclick="ap('+i+')">Apply by Email</button></div>'}document.getElementById("j").innerHTML=h;if(un){document.getElementById("m").style.color="green";document.getElementById("m").innerHTML="Unlocked - All Emails Open";document.getElementById("top").innerHTML="Showing 22 Jobs - Unlocked"}}
+r();
+</script></body></html>
