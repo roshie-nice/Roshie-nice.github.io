@@ -15,4 +15,51 @@ input{width:100%;padding:13px;border:2px solid #ddd;border-radius:10px;font-size
 button{width:100%;padding:14px;background:#16a34a;color:#fff;border:0;border-radius:10px;font-size:18px;font-weight:bold;margin-top:10px}
 .jobs{display:none;margin-top:15px}
 .job{background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:12px;margin-top:10px}
-.job b{color:#0f172a
+.job b{color:#0f172a}
+</style>
+</head>
+<body>
+<div class="card">
+<h1>🧊 NICE-ICE JOBS</h1>
+<p class="sub">Daily Jobs • Verified • Kenya</p>
+<div class="price">
+<b>Only KSh 100</b><br>
+Pay to Till Number: <b>1991832</b><br>
+<small>NICE-ICE JOBS</small>
+</div><div style="background:#dcfce7;padding:12px;border-radius:8px;margin-top:10px;text-align:center;font-size:13px;line-height:1.5">
+<b>✅ AFTER YOU PAY, DO THIS:</b><br>
+1. Pay 100 to Till <b>1991832</b><br>
+2. Screenshot your M-Pesa message<br>
+3. WhatsApp me on <b>0724109252</b><br>
+4. I will send you the Unlock Code immediately<br><br>
+<a href="https://wa.me/254724109252?text=Hi%20I%20have%20paid%20100%20for%20NICE-ICE%20JOBS.%20Here%20is%20my%20M-Pesa%20message" style="background:#25D366;color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none;font-weight:bold;display:inline-block">📱 WhatsApp Me After Paying - 0724109252</a><br><br>
+<small>⚠️ Code changes every week. Do NOT share your code, it will stop working.</small>
+</div>
+<div id="codebox">
+<p style="text-align:center;margin-top:15px"><b>Enter Unlock Code:</b></p>
+<input id="code" placeholder="Enter code here">
+<button onclick="unlock()">🔓 UNLOCK JOBS</button>
+<p id="msg" style="text-align:center;color:red"></p>
+</div>
+<div id="jobs" class="jobs">
+<h3>✅ Today's Jobs - Unlocked!</h3>
+<div class="job"><b>1. Ice Delivery Helper - Nairobi</b><br>Pay: KSh 1,200/day<br>📞 Call: 0724109252</div>
+<div class="job"><b>2. Shop Assistant - Eldoret</b><br>Pay: KSh 800/day<br>📞 Call: 0724109252</div>
+<div class="job"><b>3. Boda Rider - Kapsabet</b><br>Pay: KSh 1,500/day<br>📞 Call: 0724109252</div>
+<div class="job"><b>4. Farm Worker - Nandi Hills</b><br>Pay: KSh 700/day<br>📞 Call: 0724109252</div>
+</div>
+</div>
+<script>
+function unlock(){
+var c=document.getElementById('code').value.trim();
+if(c==="ICE100"){
+document.getElementById('jobs').style.display='block';
+document.getElementById('msg').style.color='green';
+document.getElementById('msg').innerText='Unlocked! Scroll down to see jobs.';
+}else{
+document.getElementById('msg').innerText='Wrong code. WhatsApp 0724109252 after paying.';
+}
+}
+</script>
+</body>
+</html>
