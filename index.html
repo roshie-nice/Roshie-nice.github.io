@@ -1,104 +1,112 @@
 <!DOCTYPE html>
-<html>
-<head>
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>NICE-ICE JOBS</title>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KAZI LEGIT - 34 Jobs Kenya</title>
 <style>
-body{font-family:Arial;background:#f2f2f2;margin:0;padding:10px;padding-bottom:80px}
-.paybox{background:#fff3cd;border:2px solid #ffcc00;padding:12px;border-radius:10px;text-align:center}
-.paybox button{background:#0a7a42;color:white;border:0;padding:12px;width:100%;border-radius:8px;font-weight:bold;font-size:16px}
-#search{width:95%;padding:12px;border-radius:10px;border:1px solid #ccc;font-size:16px;margin:10px 0}
-.cats button{padding:8px 12px;margin:3px;border-radius:20px;border:1px solid #ddd;background:white}
-.cats button.active{background:#0a7a42;color:white}
-.job{background:white;padding:14px;margin:10px 0;border-radius:12px}
-.job h3{margin:0 0 5px 0}
-.badge{background:#ffe0e0;color:#c00;padding:3px 8px;border-radius:10px;font-size:12px;font-weight:bold}
-.job button.apply{background:#0a7a42;color:white;border:0;padding:12px;width:100%;border-radius:8px;font-size:16px}
-body.locked .details{filter:blur(5px);user-select:none}
-.wa{position:fixed;bottom:15px;right:15px;background:#25D366;color:white;width:55px;height:55px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;text-decoration:none;z-index:999;box-shadow:0 3px 10px rgba(0,0,0,0.3)}
-</style>
-</head>
-<body class="locked">
-<div class="paybox">
-<b>🔒 PAY 100 TO UNLOCK ALL EMAILS</b><br>
-1. M-Pesa > Buy Goods > Till <b>1992851</b><br>
-2. Enter <b>100</b><br>
-3. Send screenshot on WhatsApp to unlock<br><br>
-<button onclick="paid()">✅ I Have Paid - Send Screenshot on WhatsApp</button>
-<p id="count">Showing 22 Jobs - Locked 🔒 Pay 100 - Till 1992851</p>
+body{font-family:Arial;margin:0;background:#f2f2f2}
+.top{background:#0b7a3e;color:#fff;padding:16px;text-align:center}
+.top h1{margin:0;font-size:22px}.top p{margin:4px 0 0}
+.box{background:#fff;margin:12px;padding:14px;border-radius:12px;text-align:center}
+input{width:90%;padding:12px;font-size:18px;text-align:center;text-transform:uppercase;border:2px solid #0b7a3e;border-radius:8px}
+button{background:#0b7a3e;color:#fff;border:0;padding:12px 20px;font-size:16px;border-radius:8px;margin-top:10px;width:95%}
+.pay{background:#fff3cd}.job{background:#fff;margin:10px;padding:12px;border-radius:10px;border-left:5px solid #0b7a3e}
+.job b{font-size:16px}.tag{background:#e8f5e9;padding:3px 8px;border-radius:10px;font-size:12px}
+.filt button{width:auto;background:#fff;color:#0b7a3e;border:1px solid #0b7a3e;padding:7px 10px;margin:3px}
+.locked{filter:blur(3px)}
+</style></head>
+<body>
+<div class="top"><h1>💼 KAZI LEGIT</h1><p>34 Real Jobs - Sales | Data Entry | Inventory | Manager - All Kenya</p><p>Updated Today - 7 Dec 2026</p></div>
+
+<div class="box pay">
+<b>🔒 Unlock All 34 Jobs - KSh 100 Only</b><br>
+1. Pay <b>100</b> to Till <b>1992851</b><br>
+2. Tap I Have Paid, send screenshot on WhatsApp<br>
+3. We send you the code<br><br>
+<a href="https://wa.me/254724109252?text=I%20Have%20Paid%20100%20for%20Jobs" style="background:#25D366;color:#fff;padding:10px 16px;border-radius:8px;text-decoration:none;display:inline-block">I Have Paid - WhatsApp</a>
 </div>
-<input id="search" oninput="doFilter()" placeholder="Search job... e.g. Driver, Nairobi, Pharmacy">
-<div class="cats">
-<button class="active" onclick="setCat('all',this)">All</button>
-<button onclick="setCat('driver',this)">School Driver</button>
-<button onclick="setCat('accounting',this)">Accounting</button>
-<button onclick="setCat('nanny',this)">Nannies</button>
-<button onclick="setCat('security',this)">Security</button>
-<button onclick="setCat('ict',this)">ICT</button>
-<button onclick="setCat('shop',this)">Supermarket</button>
-<button onclick="setCat('health',this)">Pharmacy</button>
-<button onclick="setCat('gov',this)">Government</button>
+
+<div class="box" id="unlockBox">
+<b>Enter Unlock Code:</b><br><br>
+<input id="codeInput" placeholder="ENTER CODE HERE"><br>
+<button onclick="unlock()">UNLOCK JOBS ✅</button>
+<p id="msg" style="color:red"></p>
+<p style="font-size:12px">No code? Pay 100 above and we will send it.</p>
 </div>
-<div class="job" data-cat="gov"><h3>PSC - 50,000 Government Internships</h3><span class="badge">DEADLINE 14 DEC 2026 | Kenya | Internship</span><div class="details"><br>Who: Diploma / Degree in any field<br>Duration: 12 months, stipend + certificate<br>How to Apply: psckjobs.go.ke / publicservice.go.ke<br>📧 Email: info@publicservice.go.ke</div><br><button class="apply" onclick="applyJob(this)">Apply by Email</button></div>
-<div class="job" data-cat="gov"><h3>Police Constables Recruitment</h3><span class="badge">RECRUITMENT 10 DEC 2026 | All Counties</span><div class="details"><br>How: Walk to your county recruitment centre on 10 Dec<br>Centres: Kisii, Migori, Machakos, Masinga Ndithini +<br>📧 Email: recruitment@police.go.ke</div><br><button class="apply" onclick="applyJob(this)">Apply by Email</button></div>
-<div class="job" data-cat="nanny"><h3>Nanny - Mustard Seed</h3><span class="badge">Karen, Nairobi | 15,000</span><div class="details"><br>📧 Email: hr@mustardseed.ac.ke<br>Live-in nanny, 2 kids</div><br><button class="apply" onclick="applyJob(this)">Apply by Email</button></div>
-<div class="job" data-cat="driver"><h3>School Driver - Nairobi Academy</h3><span class="badge">Westlands | 28,000</span><div class="details"><br>📧 Email: driver@nairobiacademy.co.ke<br>Licence BCE, 3 yrs</div><br><button class="apply" onclick="applyJob(this)">Apply by Email</button></div>
-<div class="job" data-cat="health"><h3>Nurse - Ace Medical</h3><span class="badge">Nairobi CBD | 35,000</span><div class="details"><br>📧 Email: hr@acemed.co.ke<br>Registered nurse</div><br><button class="apply" onclick="applyJob(this)">Apply by Email</button></div>
-<div class="job" data-cat="shop"><h3>Cashier - Powerstar Supermarket</h3><span class="badge">Kapsabet | 18,000</span><div class="details"><br>📧 Email: Careers@powerstarsupermarkets.co.ke<br>Cashier, computer basics</div><br><button class="apply" onclick="applyJob(this)">Apply by Email</button></div>
-<div class="job" data-cat="nanny"><h3>Matron - Kitengela School</h3><span class="badge">Kitengela | 22,000</span><div class="details"><br>📧 Email: matron@kitengelaschool.co.ke<br>Girls boarding matron</div><br><button class="apply" onclick="applyJob(this)">Apply by Email</button></div>
-<div class="job" data-cat="nanny"><h3>House Help - Private Home</h3><span class="badge">Kapsabet | 12,000</span><div class="details"><br>📧 Email: snyambeki@gmail.com<br>Cooking + cleaning</div><br><button class="apply" onclick="applyJob(this)">Apply by Email</button></div>
-<div class="job" data-cat="security"><h3>Security Guard - G4S</h3><span class="badge">Eldoret | 20,000</span><div class="details"><br>📧 Email: HR@G4S.com<br>Day/night shift</div><br><button class="apply" onclick="applyJob(this)">Apply by Email</button></div>
-<div class="job" data-cat="ict"><h3>Cyber Attendant - Nairobi Hub</h3><span class="badge">Nairobi CBD | 15,000</span><div class="details"><br>📧 Email: ict@nairobihub.co.ke<br>Printing, KRA, computer</div><br><button class="apply" onclick="applyJob(this)">Apply by Email</button></div>
-<div class="job" data-cat="shop"><h3>Shelf Attendant - Powerstar</h3><span class="badge">Kapsabet | 16,000</span><div class="details"><br>📧 Email: Careers@powerstarsupermarkets.co.ke<br>Stock counting</div><br><button class="apply" onclick="applyJob(this)">Apply by Email</button></div>
-<div class="job" data-cat="health"><h3>Pharmacy Assistant - Nairobi Health</h3><span class="badge">Nairobi | 25,000</span><div class="details"><br>📧 Email: pharma@nairobihealth.co.ke<br>Certificate needed</div><br><button class="apply" onclick="applyJob(this)">Apply by Email</button></div>
-<div class="job" data-cat="gov"><h3>Teacher - Eldoret Schools</h3><span class="badge">Eldoret | 24,000</span><div class="details"><br>📧 Email: hr@eldoretschools.co.ke<br>TSC, all subjects</div><br><button class="apply" onclick="applyJob(this)">Apply by Email</button></div>
-<div class="job" data-cat="driver"><h3>Delivery Rider - Nandi Hills</h3><span class="badge">Nandi Hills | 18,000 + fuel</span><div class="details"><br>📧 Email: delivery@nandihills.co.ke<br>Own bike + licence</div><br><button class="apply" onclick="applyJob(this)">Apply by Email</button></div>
-<div class="job" data-cat="accounting"><h3>Shop Attendant - Kapsabet Mall</h3><span class="badge">Kapsabet | 15,000</span><div class="details"><br>📧 Email: accounts@kapsabetmall.co.ke<br>Clothes shop, cash handling</div><br><button class="apply" onclick="applyJob(this)">Apply by Email</button></div>
-<div class="job" data-cat="nanny"><h3>Nanny - Private Family</h3><span class="badge">Kapsabet | 14,000</span><div class="details"><br>📧 Email: snyambeki@gmail.com<br>1 baby, stay-in</div><br><button class="apply" onclick="applyJob(this)">Apply by Email</button></div>
-<div class="job" data-cat="nanny"><h3>Matron - Nandi Girls</h3><span class="badge">Nandi Hills | 21,000</span><div class="details"><br>📧 Email: matron@nandigirls.co.ke<br>Boarding matron</div><br><button class="apply" onclick="applyJob(this)">Apply by Email</button></div>
-<div class="job" data-cat="security"><h3>Security - Eldoret Mall</h3><span class="badge">Eldoret | 19,000</span><div class="details"><br>📧 Email: security@eldoretmall.co.ke<br>Mall guard</div><br><button class="apply" onclick="applyJob(this)">Apply by Email</button></div>
-<div class="job" data-cat="ict"><h3>Cyber - Kapsabet Cyber</h3><span class="badge">Kapsabet | 14,000</span><div class="details"><br>📧 Email: cyber@kapsabet.co.ke<br>Computer + printer</div><br><button class="apply" onclick="applyJob(this)">Apply by Email</button></div>
-<div class="job" data-cat="shop"><h3>Packer - Powerstar</h3><span class="badge">Kapsabet | 16,000</span><div class="details"><br>📧 Email: Careers@powerstarsupermarkets.co.ke<br>Loading/offloading</div><br><button class="apply" onclick="applyJob(this)">Apply by Email</button></div>
-<div class="job" data-cat="health"><h3>Pharmacy - Eldoret Health</h3><span class="badge">Eldoret | 26,000</span><div class="details"><br>📧 Email: pharma@eldorethealth.co.ke<br>Diploma</div><br><button class="apply" onclick="applyJob(this)">Apply by Email</button></div>
-<div class="job" data-cat="shop"><h3>Cashier - Naivas</h3><span class="badge">Kapsabet | 19,000</span><div class="details"><br>📧 Email: jobs@naivas.co.ke<br>Supermarket experience</div><br><button class="apply" onclick="applyJob(this)">Apply by Email</button></div>
-<a class="wa" href="https://wa.me/254724109252?text=Hi%20NICE-ICE%20JOBS%20I%20have%20a%20question">💬</a>
+
+<div class="box">
+<b>Filter:</b><br>
+<div class="filt">
+<button onclick="show('all')">ALL</button>
+<button onclick="show('SALES')">SALES</button>
+<button onclick="show('DATA')">DATA ENTRY</button>
+<button onclick="show('STORE')">INVENTORY</button>
+<button onclick="show('MANAGER')">MANAGER</button>
+</div>
+</div>
+
+<div id="jobs"></div>
+
 <script>
-let curCat='all';
-function setCat(c,btn){curCat=c;document.querySelectorAll('.cats button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');doFilter();}
-function doFilter(){
-let q=document.getElementById('search').value.toLowerCase();
-let shown=0;
-document.querySelectorAll('.job').forEach(j=>{
-let okCat=(curCat==='all'||j.dataset.cat===curCat);
-let okQ=j.innerText.toLowerCase().includes(q);
-j.style.display=(okCat&&okQ)?'block':'none';
-if(okCat&&okQ)shown++;
+let jobs=[
+["SALES","Sales & Marketing Executive (5) - Nyumba-Link","Kenya | BrighterMonday"],
+["SALES","Regional Sales Rep (12) - Airmars Kenya","Nairobi, Thika, Machakos, Kiambu"],
+["SALES","National Sales Manager - J&I Consult","Kenya | KSh 100,000 + Commission | Deadline 15 Dec"],
+["SALES","Sales Executive (26) - Distribution Company","Kenya | BrighterMonday"],
+["SALES","LPG Salesman - TukTuk Wholesale","Mombasa | KSh 15,000-30,000"],
+["SALES","Sales & Marketing Exec - Motor Garage","Nairobi | KSh 15,000-30,000"],
+["SALES","Telesales Agent","Nairobi | Sales"],
+["SALES","Sales Associate - Clothing","Nairobi | Sales"],
+["DATA","Data Entry Clerk - Brites Management","Westlands, Nairobi | KSh 25,000"],
+["DATA","Data Entry & Admin Intern - Nairobi Central Hardware","Nairobi | Deadline 31 Jan 2027"],
+["DATA","Data Entry & Logistics Executive - Peoplelink","Nairobi | jobs@peoplelink.co.ke"],
+["DATA","Data & Research Clerk - Alternate Doors (Remote)","Kenya - Work From Home | jobs@alternatedoors.co.ke"],
+["DATA","Data Entry & Monitoring Clerk - Summit","Nairobi | 24/7 Operation"],
+["DATA","Data Officer - Aga Khan Hospital Kisumu","Kisumu | Degree + 3 Years"],
+["DATA","Data Entry Officer - KEMRI","Kenya | Research"],
+["DATA","Data Entry - AMANI Study","Kisumu / Homa Bay"],
+["STORE","Store Keeper - Excelon Limited","Meru | Deadline 25 Dec | recruitment@excelon.co.ke"],
+["STORE","Storekeeper - Tatu City","Tatu City, Kiambu | Deadline 7 Dec"],
+["STORE","Store Clerk - TakaTaka Solutions","Kiambu | Deadline 10 Dec"],
+["STORE","Store Keeper - Standard Arena","Kenya | Procurement"],
+["STORE","Inventory Clerk - Brites","Nairobi"],
+["STORE","Stores Assistant","Kenya"],
+["MANAGER","Branch Manager - Hakki Africa","Mombasa | KSh 90,000-105,000"],
+["MANAGER","National Sales Manager","Kenya | KSh 100,000"],
+["MANAGER","Field Manager - Frank Management","Nairobi | FMCG"],
+["MANAGER","General Manager - Chamiachi Hotel","Mombasa"],
+["MANAGER","Front Office Manager - Hotel Westlands","Nairobi"],
+["MANAGER","Project Manager - AVSI Foundation","Eldoret | Deadline 9 Dec"],
+["MANAGER","Finance Officer - Kaiboi Polytechnic","Kaiboi, Nandi | Deadline 16 Dec"],
+["MANAGER","Secretary II - Kaiboi Polytechnic","Kaiboi, Nandi | Deadline 16 Dec"],
+["MANAGER","Internal Audit Assistant II - Kaiboi","Kaiboi | Deadline 16 Dec"],
+["MANAGER","Supply Chain Officer I - Kaiboi","Kaiboi | Deadline 16 Dec"],
+["MANAGER","Operations Manager","Kenya"],
+["MANAGER","Store Manager","Kenya"]
+];
+let unlocked = localStorage.getItem('kazi_unlocked')=='yes';
+let cur='all';
+function hash(s){let h=0;for(let i=0;i<s.length;i++){h=((h<<5)-h)+s.charCodeAt(i);h=h|0}return h}
+function unlock(){
+let v=document.getElementById('codeInput').value.trim().toUpperCase();
+if(hash(v)==hash('KAZILEGIT')){
+localStorage.setItem('kazi_unlocked','yes');unlocked=true;
+document.getElementById('msg').style.color='green';
+document.getElementById('msg').innerText='Unlocked ✅ Welcome!';
+render();
+}else{
+document.getElementById('msg').innerText='Wrong code. Pay 100 and we will send you the correct code.';
+}
+}
+function show(f){cur=f;render()}
+function render(){
+let h='';
+jobs.forEach((j,i)=>{
+if(cur!='all' && j[0]!=cur) return;
+let isLocked = !unlocked && i>=3;
+h+=`<div class="job ${isLocked?'locked':''}"><span class="tag">${j[0]}</span><br><b>${j[1]}</b><br>${j[2]}<br>${isLocked?'<small>🔒 Pay 100 to Unlock</small>':'<small>✅ <a href="https://wa.me/254724109252?text=I%20want%20to%20apply%20for%20'+encodeURIComponent(j[1])+'">Apply on WhatsApp</a></small>'}</div>`;
 });
-let locked=document.body.classList.contains('locked');
-document.getElementById('count').innerText='Showing '+shown+' Jobs - '+(locked?'Locked 🔒 Pay 100 - Till 1992851':'Unlocked ✅');
+document.getElementById('jobs').innerHTML=h;
+if(unlocked) document.getElementById('unlockBox').innerHTML='<b style="color:green">✅ Unlocked - All 34 Jobs Open</b>';
 }
-function paid(){
-let code=prompt('Enter your M-Pesa Code (then send screenshot on WhatsApp):');
-if(code && code.length>=5){document.body.classList.remove('locked');doFilter();window.open('https://wa.me/254724109252?text='+encodeURIComponent('Hi I have paid 100. My M-Pesa Code: '+code+' Here is my screenshot'),' _blank');}
-else{alert('Enter valid M-Pesa code');}
-}
-function applyJob(btn){
-if(document.body.classList.contains('locked')){
-alert('PAY 100 FIRST!\nTill: 1992851\nThen tap I Have Paid on top.');
-window.scrollTo({top:0,behavior:'smooth'});
-return;
-}
-let box=btn.parentElement;
-let title=box.querySelector('h3').innerText;
-let details=box.querySelector('.details').innerText;
-let email=details.match(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/);
-if(email){
-let subject=encodeURIComponent('Application for: '+title);
-let body=encodeURIComponent('Hello,\n\nI am applying for: '+title+'\n\nMy name:\nMy phone:\nMy experience:\n\nThank you.');
-window.location.href='mailto:'+email[0]+'?subject='+subject+'&body='+body;
-}else{alert('Email not found');}
-}
-doFilter();
+render();
 </script>
-</body>
-</html>
+</body></html>
