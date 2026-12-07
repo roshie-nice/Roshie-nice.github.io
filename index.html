@@ -1,1 +1,76 @@
-<a class="float" href="https://wa.me/254724109252?text=Hi%20NICE-ICE%2C%20I%20want%20a%20job" target="_blank">💬</a>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NICE-ICE JOBS 🇰🇪</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}body{background:#f6f6f6;font-family:Arial,sans-serif;padding:12px;padding-bottom:90px}
+.header{text-align:center;padding:6px}.header h1{font-size:26px}.header p{color:#666;font-size:14px;margin:6px 0}
+.note{background:#fff8c5;border-radius:10px;padding:12px;font-size:13px;line-height:1.5;margin:10px 0}
+.paybox{background:#111;color:#fff;border-radius:14px;padding:16px;text-align:center;margin:10px 0}.till{background:#fff;color:#111;border-radius:10px;padding:14px}.till b{font-size:18px}
+.paybtn{background:#22c55e;color:#fff;border:none;padding:13px;border-radius:10px;font-weight:bold;font-size:16px;margin-top:12px;width:100%}
+.search input{width:100%;padding:14px;border:2px solid #111;border-radius:12px;font-size:15px;margin:12px 0}
+.filters{display:flex;gap:8px;flex-wrap:wrap}.filters button{padding:9px 14px;border-radius:20px;border:1px solid #ddd;background:#fff}.filters button.active{background:#111;color:#fff}
+.job{background:#fff;border-radius:12px;padding:14px;margin:10px 0}.job h3{font-size:16px}.job p{color:#666;font-size:13px;margin-top:4px}
+.details{margin-top:8px;font-size:13px;line-height:1.6;background:#f9f9f9;padding:10px;border-radius:8px}
+body.locked .details{filter:blur(7px);user-select:none;pointer-events:none}
+.apply{background:#22c55e;color:#fff;border:none;padding:12px;border-radius:10px;font-weight:bold;width:100%;margin-top:10px}
+.unlock-bar{background:#dcfce7;padding:10px;border-radius:10px;text-align:center;font-weight:bold;color:#166534;margin:10px 0;display:none}body.unlocked .unlock-bar{display:block}
+.float{position:fixed;bottom:20px;right:20px;width:60px;height:60px;background:#25D366;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;text-decoration:none;z-index:9999}
+</style>
+</head>
+<body class="locked">
+<div class="header"><h1>🚌 NICE-ICE JOBS 🇰🇪</h1><p>Verified Jobs in Kenya - Pay 100 To View Emails</p></div>
+<div class="note">⚠️ Pay 100 is ONLY for NICE-ICE list. Schools/Companies NEVER ask for money.</div>
+<div class="paybox"><h2>🔒 Pay 100 To View All Jobs</h2><div class="till"><b>BUY GOODS TILL: 1991832</b><p>M-Pesa &gt; Lipa Na M-Pesa &gt; Buy Goods &gt; Till 1991832 &gt; 100</p></div><button class="paybtn" onclick="enterCode()">✅ I Have Paid - Enter M-Pesa Code</button></div>
+<div class="unlock-bar">✅ UNLOCKED - All Emails Visible!</div>
+<div class="search"><input id="searchInput" placeholder="🔍 Search: Driver, Teacher, Nairobi, Accounting..." oninput="render()"></div>
+<div class="filters" id="filters">
+<button class="active" onclick="setCat('all',this)">All</button>
+<button onclick="setCat('driver',this)">School Driver</button>
+<button onclick="setCat('teacher',this)">Teachers</button>
+<button onclick="setCat('accounting',this)">Accounting</button>
+<button onclick="setCat('nanny',this)">Nannies</button>
+<button onclick="setCat('security',this)">Security</button>
+<button onclick="setCat('ict',this)">ICT</button>
+<button onclick="setCat('supermarket',this)">Supermarket</button>
+<button onclick="setCat('pharmacy',this)">Pharmacy</button>
+<button onclick="setCat('government',this)">Government</button>
+<button onclick="setCat('ngo',this)">NGO</button>
+</div>
+<div id="count" style="text-align:center;color:#666;font-size:14px;margin:8px 0"></div>
+<div id="jobsList"></div>
+<a class="float" href="https://wa.me/254724109252?text=Hi%20NICE-ICE%20I%20want%20a%20job" target="_blank">💬</a>
+<script>
+const JOBS=[
+{cat:"driver",title:"1. Mustard Seed - School Driver",meta:"Nairobi • Drivers",details:"Requirements: Valid D1/D2/D3, 5 years<br>Apply: admin@mustardseedschools.co.ke"},
+{cat:"driver",title:"2. Urafiki Carovana - School Bus Driver",meta:"Nairobi • Drivers",details:"Requirements: D3, PSV badge, 2+ yrs<br>Apply: hr@ucschool.ke"},
+{cat:"driver",title:"3. Corporate Staffing - School Bus Driver - KSh 40,000",meta:"Nairobi • Drivers",details:"Requirements: 5 years, school bus licence<br>Apply: vacancies@corporatestaffing.co.ke"},
+{cat:"driver",title:"4. Mirema School - School Driver",meta:"Nairobi • Drivers",details:"Requirements: 3+ yrs, D2, PSV Badge<br>Apply: recruitment@miremaschool.ac.ke"},
+{cat:"driver",title:"5. Mowlem Creek - School Driver",meta:"Kangundo Rd, Nairobi • Drivers",details:"Requirements: School bus experience<br>Apply: admin@mowlemcreekpremier.sc.ke"},
+{cat:"driver",title:"6. Lizzie Wanyoike - Drivers",meta:"Nairobi • Drivers",details:"Requirements: D3, 35+ yrs, KCSE D+, 2 yrs school<br>Apply: recruitment@lwps.sc.ke"},
+{cat:"driver",title:"7. TARO Links - School Bus Driver Syokimau",meta:"Syokimau • Drivers",details:"Requirements: KCSE, 3+ yrs, Good Conduct<br>Apply: jobs@tarolinks.co.ke"},
+{cat:"driver",title:"8. INTERFELK - School Bus Drivers",meta:"Kisumu • Drivers",details:"Requirements: BCE licence, 4 yrs, PSV<br>Apply: david.okech@interfelk.org"},
+{cat:"driver",title:"9. KIE - Driver III - 2 Posts",meta:"Nairobi • Government",details:"Requirements: KCSE, Valid licence, 3 yrs<br>Apply: hr@kie.go.ke"},
+{cat:"teacher",title:"10. Kitengela International - Teachers + Senior Matron",meta:"Kitengela • Teachers",details:"Subjects: Maths/Chem, PE, Business/Computer, Biology/Agric, History/Kiswahili<br>Apply: abel.ogweno@enkoeducation.com"},
+{cat:"teacher",title:"11. INTERFELK - Graduate Teachers Senior School",meta:"Kisumu • Teachers",details:"Requirements: Degree, 3 yrs, TSC<br>Apply: careers@interfelk.org"},
+{cat:"teacher",title:"12. INTERFELK - Deputy Head Primary & Junior",meta:"Kisumu • Teachers • KSh 50,000-100,000",details:"Requirements: Degree/Diploma, 3 yrs, TSC<br>Apply: careers@interfelk.org"},
+{cat:"teacher",title:"13. Mowlem Creek - Upper Primary & JSS Teachers",meta:"Nairobi • Teachers",details:"Subjects: Maths/Science, Social Studies/CRE, Kiswahili, Languages<br>Apply: admin@mowlemcreekpremier.sc.ke"},
+{cat:"teacher",title:"14. Woodcreek School - 6 Vacancies 2027",meta:"Nairobi • Teachers",details:"PE Teacher, BTEC Business, Librarian, Psychology, Counsellor, Mandarin<br>Apply: vacancies@woodcreekschool.sc.ke"},
+{cat:"teacher",title:"15. Mustard Seed - Early Years Head of Section",meta:"Nairobi • Teachers",details:"Requirements: Degree ECE, 2 yrs leadership<br>Apply: admin@mustardseedschools.co.ke"},
+{cat:"teacher",title:"16. Mustard Seed - Cateress",meta:"Nairobi • Catering",details:"Requirements: Catering experience in school<br>Apply: admin@mustardseedschools.co.ke"},
+{cat:"accounting",title:"17. Powerstar - Accountant Trainee - 5 Posts",meta:"Nairobi • Accounting",details:"Requirements: Diploma/Degree Accounting, CPA 2 advantage<br>Apply: Careers@powerstarsupermarkets.co.ke"},
+{cat:"accounting",title:"18. Powerstar - Accounts Clerk - 5 Posts",meta:"Nairobi • Accounting",details:"Requirements: Degree Accounting, CPA Part II<br>Apply: hr@powerstarsupermarkets.co.ke"},
+{cat:"accounting",title:"19. Powerstar - Branch Manager - 5 Posts",meta:"Nairobi • Supermarket",details:"Requirements: Diploma/Degree, 2-5 yrs retail<br>Apply: Careers@powerstarsupermarkets.co.ke"},
+{cat:"accounting",title:"20. Medprime - Accountant - KSh 30,000-50,000",meta:"Nairobi • Accounting",details:"Requirements: Degree/Diploma Accounting, 3 yrs<br>Apply: medstaffingace@gmail.com"},
+{cat:"accounting",title:"21. Corporate Staffing - Accountant Retail - 65K",meta:"Nairobi • Accounting",details:"Requirements: Degree, CPA IV, 4-5 yrs retail<br>Apply: jobs@corporatestaffing.co.ke"},
+{cat:"accounting",title:"22. Powervision - Senior Accountant FMCG - 50K-100K",meta:"Nairobi • Accounting",details:"Requirements: Degree, CPA, FMCG experience<br>Apply: jobs@powervision.co.ke"},
+{cat:"accounting",title:"23. Kilimall - Finance Junior Officer",meta:"Nairobi • Accounting",details:"Requirements: Degree Finance/Accounting, CPA Part I advantage<br>Apply: recruitment@kilimall.com"},
+{cat:"accounting",title:"24. City Walk - Financial Accountant",meta:"Westlands, Nairobi • Accounting",details:"Requirements: Degree, CPA(K), 3-5 yrs<br>Apply: jobs@citywalk.co.ke"},
+{cat:"accounting",title:"25. City Walk - Stock Auditor / Inventory Accountant",meta:"Nairobi • Accounting",details:"Requirements: Degree Accounting, stock control<br>Apply: jobs@citywalk.co.ke"},
+{cat:"accounting",title:"26. KIE - Accountant I",meta:"Nairobi • Government",details:"Requirements: Degree, CPA, 3 yrs<br>Apply: hr@kie.go.ke"},
+{cat:"accounting",title:"27. KNCPD - Senior Finance & Accounts Officer",meta:"Nairobi • Government",details:"Requirements: Degree Finance, CPA<br>Apply: recruitment@ncpd.go.ke"},
+{cat:"nanny",title:"28. INTERFELK - Live-In Matrons - Multiple",meta:"Kisumu • Nannies/Matrons",details:"Requirements: Diploma, 2 yrs, Christian<br>Apply: careers@interfelk.org"},
+{cat:"nanny",title:"29. INTERFELK - HR Admin Assistant",meta:"Kisumu • HR",details:"Requirements: Diploma/HR, 2 yrs<br>Apply: careers@interfelk.org"},
+{cat:"security",title:"30. BM Security - Security Officers Nationwide",meta:"Nairobi, Mombasa, Kisumu • Security",details:"Requirements: KCSE D Plain, Good Conduct<br>Apply: WALK IN BM HQ Jamhuri
