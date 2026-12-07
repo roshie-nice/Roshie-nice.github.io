@@ -5,8 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#111111">
-<meta name="mobile-web-app-capable" content="yes">
-<title>Nice-ice Jobs</title>
+<title>Nice-ice Jobs - Pay 100 View All For 1 Month</title>
 <style>
 body{font-family:sans-serif;background:#f6f6f6;margin:0}
 .top{background:#111;color:#fff;padding:14px;display:flex;justify-content:space-between}
@@ -15,34 +14,11 @@ body{font-family:sans-serif;background:#f6f6f6;margin:0}
 .card{background:#fff;border-radius:14px;padding:14px;margin-bottom:12px}
 input{width:100%;padding:12px;margin:8px 0;border:1px solid #ccc;border-radius:8px;box-sizing:border-box}
 button{width:100%;padding:12px;background:#111;color:#fff;border:0;border-radius:8px;font-weight:bold}
-.paybox{background:#fffbe6;border:1px solid #ffd700;padding:12px;border-radius:10px;margin-top:10px}
-</style>
-</head>
-<body>
-<div class="top"><b>Nice-ice</b><span>Pay 50 to Apply</span></div>
-<div class="wrap">
-<h2>Available Jobs</h2>
-
-<div class="card"><h3>House Help - Kileleshwa</h3><p>6,000 / month</p>
-<div class="paybox"><b>Step 1: Send 50 KES to Pochi: 0798609719</b><br>Step 2: Paste M-Pesa Code<input id="code1" placeholder="e.g. QK12345678"><button onclick="go('House Help - Kileleshwa','code1')">Verify & Apply</button></div></div>
-
-<div class="card"><h3>Shop Attendant - CBD</h3><p>8,000 / month</p>
-<div class="paybox"><b>Step 1: Send 50 KES to Pochi: 0798609719</b><br>Step 2: Paste M-Pesa Code<input id="code2" placeholder="e.g. QK12345678"><button onclick="go('Shop Attendant - CBD','code2')">Verify & Apply</button></div></div>
-
-<div class="card"><h3>Nanny - Westlands</h3><p>7,500 / month</p>
-<div class="paybox"><b>Step 1: Send 50 KES to Pochi: 0798609719</b><br>Step 2: Paste M-Pesa Code<input id="code3" placeholder="e.g. QK12345678"><button onclick="go('Nanny - Westlands','code3')">Verify & Apply</button></div></div>
-
-<div class="card"><h3>Cleaner - Kilimani</h3><p>400 / day</p>
-<div class="paybox"><b>Step 1: Send 50 KES to Pochi: 0798609719</b><br>Step 2: Paste M-Pesa Code<input id="code4" placeholder="e.g. QK12345678"><button onclick="go('Cleaner - Kilimani','code4')">Verify & Apply</button></div></div>
-
-</div>
-<script>
-function go(job, id){
-let c=document.getElementById(id).value.trim();
-if(c.length<6){alert("Paste your M-Pesa code first");return}
-let msg="Hello Nice-ice, I paid 50 KES for "+job+". My M-Pesa Code: "+c+". Please send me details.";
-window.open("https://wa.me/254798609719?text="+encodeURIComponent(msg),"_blank")
-}
-</script>
-</body>
-</html>
+.locked{filter:blur(6px);pointer-events:none;user-select:none}
+.paybar{background:#fffbe6;border:2px solid #ffd700;padding:14px;border-radius:12px;text-align:center}
+.badge{background:#2e7d32;color:#fff;padding:3px 8px;border-radius:20px;font-size:12px}
+.badgeA{background:#1976d2;color:#fff;padding:3px 8px;border-radius:20px;font-size:12px}
+.badge2{background:#ff9800;color:#fff;padding:3px 8px;border-radius:20px;font-size:12px}
+.s1{background:#2e7d32;color:#fff;padding:10px;border-radius:10px;text-align:center}
+.s2{background:#1976d2;color:#fff;padding:10px;border-radius:10px;text-align:center;margin-top:20px}
+.s3{background:#ff9800;color:#fff;padding
