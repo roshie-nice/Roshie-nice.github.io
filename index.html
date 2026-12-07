@@ -113,7 +113,10 @@ document.getElementById("jobs").innerHTML=list.map(job=>`
 <p>📍 ${job.location}</p>
 <p>⏰ Deadline: ${job.deadline}</p>
 <p>${job.description}</p>
-<a class="apply" href="${job.link}" target="_blank" rel="noopener">View Official Advert / Apply</a>
+<a class="apply" href="${job.link}"
+   onclick="return checkApplyAccess(event, '${job.link}')">
+   🔒 Apply
+</a>
 </div>
 `).join("");
 }
