@@ -155,6 +155,15 @@ let locked=document.body.classList.contains('locked');
 document.getElementById('count').innerText='Showing '+shown+' Jobs - '+(locked?'Locked 🔒 Pay 100 - Till 1992851':'Unlocked ✅');
 }
 function applyJob(btn){
+if(document.body.classList.contains('locked')){
+alert('🔒 PAY 100 FIRST!\n\nPay Till: 1992851\nM-Pesa > Buy Goods > Till 1992851 > 100\n\nThen tap "I Have Paid" on top.');
+window.scrollTo({top:0,behavior:'smooth'});
+return;
+}
+let title=btn.parentElement.querySelector('h3').innerText;
+let msg=encodeURIComponent('Hi NICE-ICE JOBS I want a job: '+title);
+window.open('https://wa.me/254724109252?text='+msg,'_blank');
+  }
 let title=btn.parentElement.querySelector('h3').innerText;
 let msg=encodeURIComponent('Hi NICE-ICE JOBS I want a job: '+title);
 window.open('https://wa.me/254724109252?text='+msg,'_blank');
