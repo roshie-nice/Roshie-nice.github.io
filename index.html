@@ -8,7 +8,7 @@
 var J=[["Driver - Braeburn","Nairobi 30k","jobs@braeburn.ac.ke"],["Accountant","Nairobi 45k","accounts@supermarket.co.ke"],["Nanny - Westlands","Nairobi 18k","nanny@family.co.ke"],["Guard - KK","Nairobi 22k","guard@kk.co.ke"],["Cashier - Naivas","Nairobi 20k","cashier@naivas.co.ke"]];
 var U=localStorage.getItem("k")=="y";
 function u(){if(document.getElementById("c").value.toUpperCase()=="KAZI100"){localStorage.setItem("k","y");U=true;r()}else{document.getElementById("m").innerHTML="Wrong code"}}
-function a(i){if(!U){document.getElementById("m").innerHTML="🔒 Pay 100 first";return}window.location.href="mailto:"+J[i][2]}
-function r(){var h="";for(var i=0;i<J.length;i++){h+='<div class="j"><b>'+J[i][0]+'</b><br>'+J[i][1]+'<br><div style="filter:blur(5px)">'+J[i][2]+'</div><br><button class="g" onclick="a('+i+')">🔒 Apply by Email</button></div>'}document.getElementById("j").innerHTML=h;if(U){document.getElementById("m").innerHTML="Unlocked";document.getElementById("t").innerHTML="Unlocked"}}
+function a(i){if(!U){alert("LOCKED - Pay 100 Till 1992851");return}window.location.href="mailto:"+J[i][2]}
+function r(){var h="";for(var i=0;i<J.length;i++){var btn=U?'<button class="g" onclick="a('+i+')">Apply by Email</button>':'<button class="g" style="background:grey" onclick="a('+i+')">🔒 LOCKED - Pay 100 to Apply</button>';h+='<div class="j"><b>'+J[i][0]+'</b><br>'+J[i][1]+'<br><div style="filter:blur(5px)">'+J[i][2]+'</div><br>'+btn+'</div>'}document.getElementById("j").innerHTML=h;if(U){document.getElementById("m").innerHTML="Unlocked";document.getElementById("t").innerHTML="Unlocked"}}
 r();
 </script></body></html>
