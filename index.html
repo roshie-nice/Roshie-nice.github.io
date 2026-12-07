@@ -5,22 +5,28 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kazi Hub - Jobs</title>
+
 <style>
 body{font-family:Arial;margin:0;background:#f2f4f8;color:#222}
 .desk{background:#25D366;color:white;text-align:center;padding:10px}
 .top{background:white;padding:15px;font-weight:bold;font-size:22px}
 .hero{background:#0a2e1a;color:white;padding:22px;text-align:center}
-.payment{background:white;margin:14px;padding:16px;border-radius:12px;line-height:1.5}
-.payment h3{color:#0b7a3e}
+.payment,.auth{background:white;margin:14px;padding:16px;border-radius:12px;line-height:1.5}
+.payment h3,.auth h3{color:#0b7a3e}
 .disclaimer{background:#fff8df;border-left:4px solid #d49b00;padding:12px;margin-top:12px;font-size:14px}
 .job{background:white;margin:12px;padding:16px;border-radius:12px}
 .job h3{color:#0b7a3e;margin-top:0}
-.apply{display:block;background:#0b7a3e;color:white;text-align:center;padding:12px;border-radius:8px;text-decoration:none;font-weight:bold;margin-top:12px}
+.apply{display:block;background:#0b7a3e;color:white;text-align:center;padding:12px;border-radius:8px;text-decoration:none;font-weight:bold;margin-top:12px;border:0;width:100%;box-sizing:border-box;font-size:16px}
+.locked{background:#777}
 small{color:#666}
-input{padding:13px;width:90%;border:1px solid #ccc;border-radius:8px}
+input{padding:13px;width:90%;max-width:400px;border:1px solid #ccc;border-radius:8px;margin:6px 0;box-sizing:border-box}
+.auth button{padding:12px;margin:5px 4px 5px 0;border:0;border-radius:7px;background:#0b7a3e;color:white;font-weight:bold}
+.auth button.secondary{background:#555}
+.auth-status{background:#eef7f0;padding:10px;border-radius:8px;margin-top:10px;overflow-wrap:anywhere}
 .wa{position:fixed;right:14px;bottom:14px;background:#25D366;color:white;padding:15px;border-radius:50%;text-decoration:none}
 </style>
 </head>
+
 <body>
 
 <div class="desk">WhatsApp Desk: 0724 109 252</div>
@@ -45,6 +51,26 @@ The KES 100 six-month pass is a fee for access to Kazi Hub's job-listing service
 </div>
 </section>
 
+<!-- MEMBER REGISTRATION AND SIGN IN -->
+<section class="auth">
+<h3>Member Registration & Sign In</h3>
+<p>Create an account or sign in to access job applications.</p>
+
+<input id="memberEmail" type="email" placeholder="Your email address" autocomplete="email">
+<br>
+<input id="memberPassword" type="password" placeholder="Password (at least 6 characters)" autocomplete="current-password">
+<br>
+
+<button type="button" onclick="registerMember()">Create Account</button>
+<button type="button" onclick="signInMember()">Sign In</button>
+<button type="button" class="secondary" onclick="signOutMember()">Sign Out</button>
+
+<div class="auth-status">
+<p id="memberMessage">Please register or sign in.</p>
+<p id="accessMessage">Application access: Not signed in.</p>
+</div>
+</section>
+
 <div style="padding:14px">
 <h2>Featured Job Openings</h2>
 <p><small>Check each vacancy and deadline on the employer's official website before applying.</small></p>
@@ -53,7 +79,25 @@ The KES 100 six-month pass is a fee for access to Kazi Hub's job-listing service
 
 <div id="jobs"></div>
 
+<a class="wa" href="https://wa.me/254724109252?text=Hi%20Kazi%20Hub">💬</a>
+
+<!-- Supabase connection -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <script>
+const SUPABASE_URL = "https://gnwgoseulftonxtxnrye.supabase.co";
+const SUPABASE_KEY = "sb_publishable_kRcIex4g_LZ__m9WdaXl4g__jjNtKjw";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+let currentUser = null;
+let currentAccess = false;
+let accessChecked = false;
+
+// EXISTING JOB LISTINGS
 const jobs = [
 {
 title:"Internship Programme 2027",
@@ -105,71 +149,213 @@ link:"https://ppra.go.ke/vacancies-nov-2026/"
 }
 ];
 
-function showJobs(list){
-document.getElementById("jobs").innerHTML=list.map(job=>`
-<div class="job">
-<h3>${job.title}</h3>
-<b>${job.company}</b>
-<p>📍 ${job.location}</p>
-<p>⏰ Deadline: ${job.deadline}</p>
-<p>${job.description}</p>
-<a class="apply" href="javascript:void(0)"
-   onclick="return checkApplyAccess(event, '${job.link}')">
-   🔒 Apply
-</a>
-</a>
-</div>
-`).join("");async function checkApplyAccess(event, jobLink) {
-  event.preventDefault();
+// DISPLAY JOBS WITHOUT HIDING UNPAID USERS' LISTINGS
+function showJobs(list) {
+  document.getElementById("jobs").innerHTML = list.map(job => `
+    <div class="job">
+      <h3>${job.title}</h3>
+      <b>${job.company}</b>
+      <p>📍 ${job.location}</p>
+      <p>⏰ Deadline: ${job.deadline}</p>
+      <p>${job.description}</p>
+      <button class="apply ${currentAccess ? "" : "locked"}"
+        onclick='return checkApplyAccess(event, ${JSON.stringify(job.link)})'>
+        ${currentAccess ? "Apply" : "🔒 Apply"}
+      </button>
+    </div>
+  `).join("");
+}
 
-  const { data: { user } } = await supabase.auth.getUser();
+function filterJobs() {
+  const q = document.getElementById("search").value.toLowerCase();
+  showJobs(jobs.filter(j =>
+    (j.title + " " + j.company + " " + j.location)
+      .toLowerCase().includes(q)
+  ));
+}
 
-  if (!user) {
-    alert("Please sign in first to apply.");
-    return false;
+// MEMBER REGISTRATION
+async function registerMember() {
+  const email = document.getElementById("memberEmail").value.trim();
+  const password = document.getElementById("memberPassword").value;
+
+  if (!email || password.length < 6) {
+    alert("Enter a valid email and a password of at least 6 characters.");
+    return;
   }
 
-  const { data: access, error } = await supabase
-    .from("user_access")
-    .select("expires_at")
-    .eq("user_id", user.id)
-    .maybeSingle();
+  const { data, error } = await supabaseClient.auth.signUp({
+    email: email,
+    password: password
+  });
 
   if (error) {
-    alert("Unable to verify payment. Please try again.");
+    alert(error.message);
+    return;
+  }
+
+  if (data.session) {
+    alert("Account created. You are signed in.");
+    await refreshAccess();
+  } else {
+    alert("Account created. Check your email for a confirmation link, then sign in.");
+  }
+}
+
+// MEMBER SIGN IN
+async function signInMember() {
+  const email = document.getElementById("memberEmail").value.trim();
+  const password = document.getElementById("memberPassword").value;
+
+  if (!email || !password) {
+    alert("Enter your email and password.");
+    return;
+  }
+
+  const { error } = await supabaseClient.auth.signInWithPassword({
+    email: email,
+    password: password
+  });
+
+  if (error) {
+    alert(error.message);
+    return;
+  }
+
+  await refreshAccess();
+  alert("You are signed in.");
+}
+
+// MEMBER SIGN OUT
+async function signOutMember() {
+  const { error } = await supabaseClient.auth.signOut();
+
+  if (error) {
+    alert(error.message);
+    return;
+  }
+
+  currentUser = null;
+  currentAccess = false;
+  accessChecked = true;
+  updateMemberDisplay();
+  showJobs(jobs);
+  alert("You have signed out.");
+}
+
+// CHECK PAYMENT AND OWNER ACCESS
+async function refreshAccess() {
+  const message = document.getElementById("accessMessage");
+
+  currentAccess = false;
+  accessChecked = false;
+
+  const { data: userData, error: userError } =
+    await supabaseClient.auth.getUser();
+
+  if (userError || !userData.user) {
+    currentUser = null;
+    accessChecked = true;
+    updateMemberDisplay();
+    showJobs(jobs);
+    return;
+  }
+
+  currentUser = userData.user;
+
+  const { data: owner, error: ownerError } = await supabaseClient
+    .from("site_owners")
+    .select("user_id")
+    .eq("user_id", currentUser.id)
+    .maybeSingle();
+
+  const { data: access, error: accessError } = await supabaseClient
+    .from("user_access")
+    .select("expires_at")
+    .eq("user_id", currentUser.id)
+    .maybeSingle();
+
+  if (ownerError || accessError) {
+    message.textContent = "Could not verify access. Please try again.";
+    accessChecked = true;
+    updateMemberDisplay();
+    showJobs(jobs);
+    return;
+  }
+
+  const isOwner = !!owner;
+  const isPaid = !!access?.expires_at &&
+    new Date(access.expires_at).getTime() > Date.now();
+
+  currentAccess = isOwner || isPaid;
+  accessChecked = true;
+
+  updateMemberDisplay();
+  showJobs(jobs);
+
+  if (isOwner) {
+    message.textContent = "Owner account: Free access active.";
+  } else if (isPaid) {
+    message.textContent = "Paid access active until " +
+      new Date(access.expires_at).toLocaleDateString();
+  } else {
+    message.textContent =
+      "Access locked. Pay KES 100 and contact our WhatsApp desk for activation.";
+  }
+}
+
+// UPDATE MEMBER STATUS ON SCREEN
+function updateMemberDisplay() {
+  const memberMessage = document.getElementById("memberMessage");
+  const accessMessage = document.getElementById("accessMessage");
+
+  if (currentUser) {
+    memberMessage.textContent = "Signed in as: " + currentUser.email;
+    if (!accessChecked) {
+      accessMessage.textContent = "Checking your access...";
+    }
+  } else {
+    memberMessage.textContent = "Please register or sign in.";
+    accessMessage.textContent = "Application access: Not signed in.";
+  }
+}
+
+// APPLY BUTTON ACCESS CHECK
+async function checkApplyAccess(event, jobLink) {
+  event.preventDefault();
+
+  if (!currentUser) {
+    alert("Please register or sign in before applying.");
     return false;
   }
 
-  const isOwner = await supabase
-    .from("site_owners")
-    .select("user_id")
-    .eq("user_id", user.id)
-    .maybeSingle();
+  await refreshAccess();
 
-  const owner = isOwner.data;
-
-  const paid = access?.expires_at &&
-    new Date(access.expires_at) > new Date();
-
-  if (owner || paid) {
-    window.open(jobLink, "_blank", "noopener");
-  } else {
-    alert("Please pay for Kazi Hub access before applying.");
+  if (!currentAccess) {
+    alert("Your Kazi Hub access is not active yet. Pay KES 100 and contact WhatsApp 0724 109 252 for confirmation.");
+    return false;
   }
 
+  window.location.href = jobLink;
   return false;
 }
+
+// RESTORE SESSION WHEN THE PAGE OPENS
+supabaseClient.auth.onAuthStateChange((_event, session) => {
+  currentUser = session?.user || null;
+  updateMemberDisplay();
+  setTimeout(() => refreshAccess(), 0);
+});
+
+async function startKaziHub() {
+  showJobs(jobs);
+  const { data } = await supabaseClient.auth.getSession();
+  currentUser = data.session?.user || null;
+  await refreshAccess();
 }
 
-function filterJobs(){
-const q=document.getElementById("search").value.toLowerCase();
-showJobs(jobs.filter(j=>
-(j.title+" "+j.company+" "+j.location).toLowerCase().includes(q)
-));
-}
-showJobs(jobs);
+startKaziHub();
 </script>
 
-<a class="wa" href="https://wa.me/254724109252?text=Hi%20Kazi%20Hub">💬</a>
 </body>
 </html>
