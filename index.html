@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -9,7 +10,9 @@ body{font-family:Arial;margin:0;background:#f2f4f8;color:#222}
 .desk{background:#25D366;color:white;text-align:center;padding:10px}
 .top{background:white;padding:15px;font-weight:bold;font-size:22px}
 .hero{background:#0a2e1a;color:white;padding:22px;text-align:center}
-.pass{background:#00c853;color:white;border:0;padding:14px;width:100%;border-radius:10px;font-weight:bold}
+.payment{background:white;margin:14px;padding:16px;border-radius:12px;line-height:1.5}
+.payment h3{color:#0b7a3e}
+.disclaimer{background:#fff8df;border-left:4px solid #d49b00;padding:12px;margin-top:12px;font-size:14px}
 .job{background:white;margin:12px;padding:16px;border-radius:12px}
 .job h3{color:#0b7a3e;margin-top:0}
 .apply{display:block;background:#0b7a3e;color:white;text-align:center;padding:12px;border-radius:8px;text-decoration:none;font-weight:bold;margin-top:12px}
@@ -25,16 +28,26 @@ input{padding:13px;width:90%;border:1px solid #ccc;border-radius:8px}
 
 <div class="hero">
 <h2>Verified Jobs in Kenya & Overseas</h2>
+<p>We aim to publish genuine job opportunities from identifiable employers and trusted recruitment sources.</p>
 <p>Find opportunities and apply directly to employers.</p>
-<button class="pass" onclick="window.open('https://wa.me/254724109252?text=I want the 6-Month Kazi Hub Pass for KES 100')">
-Get 6-Month Pass – KES 100
-</button>
-<p>Job applications are made through the employer's website.</p>
 </div>
+
+<section class="payment">
+<h3>Kazi Hub 6-Month Access Pass – KES 100</h3>
+<p><b>Payment method:</b> M-Pesa Buy Goods</p>
+<p><b>Till number:</b> 1992851</p>
+<p><b>Payee name:</b> Eunice Mwangi</p>
+<p>Contact our WhatsApp desk on <b>0724 109 252</b> for payment confirmation and access activation.</p>
+
+<div class="disclaimer">
+<b>Payment & Job Listing Disclaimer</b><br>
+The KES 100 six-month pass is a fee for access to Kazi Hub's job-listing service only. It is not an employer's application fee. Kazi Hub aims to publish only genuine job opportunities from identifiable employers and trusted recruitment sources, with application links wherever available. Jobseekers apply directly through the employer's official application channel. Kazi Hub does not guarantee employment. Always verify application details before submitting personal information or documents.
+</div>
+</section>
 
 <div style="padding:14px">
 <h2>Featured Job Openings</h2>
-<p><small>Checked 7 December 2026. Check deadlines before applying.</small></p>
+<p><small>Check each vacancy and deadline on the employer's official website before applying.</small></p>
 <input id="search" placeholder="Search jobs or employers..." oninput="filterJobs()">
 </div>
 
@@ -100,7 +113,7 @@ document.getElementById("jobs").innerHTML=list.map(job=>`
 <p>📍 ${job.location}</p>
 <p>⏰ Deadline: ${job.deadline}</p>
 <p>${job.description}</p>
-<a class="apply" href="${job.link}" target="_blank" rel="noopener">Apply / View Official Advert</a>
+<a class="apply" href="${job.link}" target="_blank" rel="noopener">View Official Advert / Apply</a>
 </div>
 `).join("");
 }
@@ -114,6 +127,6 @@ showJobs(jobs.filter(j=>
 showJobs(jobs);
 </script>
 
-<a class="wa" href="https://wa.me/254724109252?text=Hi Kazi Hub">💬</a>
+<a class="wa" href="https://wa.me/254724109252?text=Hi%20Kazi%20Hub">💬</a>
 </body>
-  </html>
+</html>
