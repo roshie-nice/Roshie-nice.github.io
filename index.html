@@ -1,54 +1,76 @@
 <!DOCTYPE html>
-<html><head><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>NICE-ICE JOBS</title>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jobs in Kenya - Verified Only</title>
 <style>
-body{font-family:sans-serif;background:#f0f9ff;margin:0;padding:15px}
-.box{background:#fff;padding:20px;border-radius:12px;text-align:center;box-shadow:0 2px 10px #ccc}
-h1{color:#0ea5e9;margin:5px}.pay{background:#fef08a;padding:12px;border-radius:8px;font-size:18px;font-weight:bold}
-.jobs{display:none}.job{background:#fff;padding:12px;margin:10px 0;border-radius:8px;box-shadow:0 1px 5px #ccc}
-input,button{width:100%;padding:12px;margin:5px 0;border-radius:8px;border:1px solid #ccc;font-size:16px}
-button{background:#0ea5e9;color:#fff;border:none;font-weight:bold}
-.float-wa{position:fixed;bottom:20px;right:20px;background:#25D366;color:#fff;width:55px;height:55px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;text-decoration:none;box-shadow:0 4px 12px rgba(0,0,0,.3);z-index:999}
-</style></head><body>
-<div class="box">
-<h1>🧊 NICE-ICE JOBS</h1>
-<p>Real Jobs. Daily Pay. No Scam.</p>
-<div class="pay">Only KSh 100 - One Time<br>Pay to Till: <b>1991832</b></div>
-<p>✅ Ice Delivery, Shop, Boda, Farm Jobs<br>✅ Get Unlock Code after paying</p>
-</div><div style="background:#dcfce7;padding:12px;border-radius:8px;margin-top:10px;text-align:center;font-size:13px;line-height:1.5">
-<b>✅ AFTER YOU PAY, DO THIS:</b><br>
-1. Pay 100 to Till <b>1991832</b><br>
-2. Screenshot your M-Pesa message<br>
-3. WhatsApp me on <b>0724109252</b><br>
-4. I will send you the Unlock Code immediately<br><br>
-<a href="https://wa.me/254724109252?text=Hi%20I%20have%20paid%20100%20for%20NICE-ICE%20JOBS.%20Here%20is%20my%20M-Pesa%20message" style="background:#25D366;color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none;font-weight:bold;display:inline-block">📱 WhatsApp Me After Paying - 0724109252</a><br><br>
-<small>⚠️ Code changes every week. Do NOT share your code, it will stop working.</small>
+body{font-family:Arial;padding:12px;background:#f5f5f5}
+h1{text-align:center}
+.search{width:100%;padding:12px;font-size:16px;border-radius:10px;border:1px solid #ccc}
+.job{background:#fff;padding:12px;margin:10px 0;border-radius:10px}
+.btn{display:block;text-align:center;background:#000;color:#fff;padding:14px;margin:10px 0;border-radius:10px;text-decoration:none;font-weight:bold}
+.warn{background:#fff3cd;padding:10px;border-radius:10px}
+</style>
+</head>
+<body>
+
+<h1>Jobs in Kenya 🇰🇪</h1>
+<p style="text-align:center">Verified Only - We Never Ask You To Pay</p>
+
+<input class="search" id="search" placeholder="Search job... e.g. Driver, Accountant, Security" onkeyup="filter()">
+
+<div class="warn"><b>⚠️ WARNING:</b> Real employers NEVER ask you to pay to apply. If someone asks for money / Till Number, it is a SCAM.</div>
+
+<a class="btn" href="https://www.corporatestaffing.co.ke" target="_blank">Corporate Staffing - 100+ Jobs →</a>
+<a class="btn" href="https://www.brightermonday.co.ke/jobs" target="_blank">BrighterMonday - 4000+ Jobs →</a>
+<a class="btn" href="https://www.myjobmag.co.ke" target="_blank">MyJobMag - 1000+ Jobs →</a>
+
+<div id="jobs">
+
+<div class="job"><b>1. Corporate Driver - 40K - Corporate Staffing - Nairobi</b><br>Apply: vacancies@corporatestaffing.co.ke</div>
+<div class="job"><b>2. Sales Rep Maize Flour & Detergents - 35-45K - Corporate Staffing - Nairobi</b><br>Apply: vacancies@corporatestaffing.co.ke</div>
+<div class="job"><b>3. Procurement Officer Manufacturing - 80K - Corporate Staffing - Nairobi</b><br>Apply: vacancies@corporatestaffing.co.ke</div>
+<div class="job"><b>4. Front Office Admin - 36-40K - Corporate Staffing - Kiambu</b><br>Apply: vacancies@corporatestaffing.co.ke</div>
+<div class="job"><b>5. Accountant Manufacturing - 60-75K - Corporate Staffing - Nairobi</b><br>Apply: vacancies@corporatestaffing.co.ke</div>
+<div class="job"><b>6. School Bus Driver - 40K - Corporate Staffing - Nairobi</b><br>Apply: vacancies@corporatestaffing.co.ke</div>
+<div class="job"><b>7. Accountant Retail - 65K - Corporate Staffing - Nairobi</b><br>Apply: vacancies@corporatestaffing.co.ke</div>
+<div class="job"><b>8. Senior HR Officer - 130-150K - Corporate Staffing - Nairobi</b><br>Apply: vacancies@corporatestaffing.co.ke</div>
+<div class="job"><b>9. People Operations Partner - 200-230K - Corporate Staffing - Nairobi</b><br>Apply: vacancies@corporatestaffing.co.ke</div>
+<div class="job"><b>10. Senior Off-Plan Property Sales Advisor - 80K - Corporate Staffing - Nairobi</b><br>Apply: vacancies@corporatestaffing.co.ke</div>
+<div class="job"><b>11. Sales Executive - 40K - Corporate Staffing - Nairobi</b><br>Apply: vacancies@corporatestaffing.co.ke</div>
+<div class="job"><b>12. Structural Design Engineer - 150-170K - Corporate Staffing - Nairobi</b><br>Apply: vacancies@corporatestaffing.co.ke</div>
+<div class="job"><b>13. HR & Operations Officer - 100K - Corporate Staffing - Nairobi</b><br>Apply: vacancies@corporatestaffing.co.ke</div>
+<div class="job"><b>14. Sales Administrator Engineering - 50-60K - Corporate Staffing - Nairobi</b><br>Apply: vacancies@corporatestaffing.co.ke</div>
+<div class="job"><b>15. Supermarket Merchandiser - Peoplelink - Kisumu / Nyanza / Rift Valley</b><br>Apply: jobs@peoplelink.co.ke</div>
+<div class="job"><b>16. Sales Rep HORECA - Peoplelink - Nairobi</b><br>Apply: jobs@peoplelink.co.ke</div>
+<div class="job"><b>17. Delivery Sales Person - Peoplelink - Ngara, Nairobi</b><br>Apply: jobs@peoplelink.co.ke</div>
+<div class="job"><b>18. Supermarket Merchandiser - Talent Grid Africa - Kisumu</b><br>Apply: jobs@talentgridafrica.com</div>
+<div class="job"><b>19. Sales Merchandiser - Bridge Talent - Nairobi</b><br>Apply: On MyJobMag - Bridge Talent listing</div>
+<div class="job"><b>20. Supermarket Merchandiser - Brites Management - Kisumu</b><br>Pay: 22,000 + Commission<br>Apply: jobs@britesmanagement.com</div>
+<div class="job"><b>21. Nanny Childcare Assistant - Topcare - Dandora, Nairobi</b><br>Apply: Via Career.zycto - Topcare listing</div>
+<div class="job"><b>22. Nanny / House Manager / Cook / Cleaner / Driver / Security - Bestcare Manpower - Nairobi</b><br>Call: 0709 004 600 - Email: info@bestcaremanpowerservices.co.ke</div>
+<div class="job"><b>23. School Driver - Mustard Seed - Nairobi</b><br>Apply: admin@mustardseedschools.co.ke</div>
+<div class="job"><b>24. School Driver - Mirema School - Nairobi</b><br>Apply: recruitment@miremaschool.ac.ke</div>
+<div class="job"><b>25. Accountant - Ace Med Staffing - Westlands, Nairobi</b><br>Pay: 30,000-50,000<br>Apply: medstaffingace@gmail.com</div>
+<div class="job"><b>26. Accountant - CGA Consult - Nairobi</b><br>Apply: recruit@cgaconsult.co.ke</div>
+<div class="job"><b>27. Security Officers - BM Security - Nairobi, Mombasa, Kisumu, Eldoret, Nakuru, Nyeri</b><br>Walk-in: BM HQ Jamhuri Rd, Nairobi Mon-Sat 7am-4pm</div>
+<div class="job"><b>28. Security Guard - Twyford Tile - Kisumu</b><br>Apply: hrkisumu@twyfordtile.com</div>
+<div class="job"><b>29. Live-In House Help - Lavington - via House Girls Village Bureau</b><br>Pay: 24,000 + House + Meals<br>WhatsApp: +254 726 699 446</div>
+<div class="job"><b>30. Cashier - Powerstar Supermarket - Naivasha</b><br>Walk-in: Powerstar Naivasha Branch with CV</div>
+<div class="job"><b>31. Cashier / Stocker / Packer - Carrefour Kenya - Countrywide</b><br>Apply: ONLY on Majid Al Futtaim / Carrefour Official Careers</div>
+<div class="job"><b>32. House Manager - Powervision - Kenya</b><br>Apply: jobs@powervision.co.ke</div>
+
 </div>
-<div id="codebox">
-<p style="text-align:center;margin-top:15px"><b>Enter Unlock Code:</b></p>
-<input id="code" placeholder="Enter code here">
-<button onclick="unlock()">🔓 UNLOCK JOBS</button>
-<p id="msg" style="text-align:center;color:red"></p>
-</div>
-<div id="jobs" class="jobs">
-<h3>✅ Today's Jobs - Unlocked!</h3>
-<div class="job"><b>1. Ice Delivery Helper - Nairobi</b><br>Pay: KSh 1,200/day<br>📞 Call: 0724109252</div>
-<div class="job"><b>2. Shop Assistant - Eldoret</b><br>Pay: KSh 800/day<br>📞 Call: 0724109252</div>
-<div class="job"><b>3. Boda Rider - Kapsabet</b><br>Pay: KSh 1,500/day<br>📞 Call: 0724109252</div>
-<div class="job"><b>4. Farm Worker - Nandi Hills</b><br>Pay: KSh 700/day<br>📞 Call: 0724109252</div>
-</div>
-<a class="float-wa" href="https://wa.me/254724109252?text=Hi%20I%20want%20NICE-ICE%20JOBS">💬</a>
+
 <script>
-function unlock(){
-var c=document.getElementById('code').value.trim();
-if(c==="ICE100"){
-document.getElementById('jobs').style.display='block';
-document.getElementById('msg').style.color='green';
-document.getElementById('msg').innerText='Unlocked! Scroll down to see jobs.';
-}else{
-document.getElementById('msg').innerText='Wrong code. WhatsApp 0724109252 after paying.';
-}
+function filter(){
+let q=document.getElementById("search").value.toLowerCase();
+let jobs=document.querySelectorAll(".job");
+jobs.forEach(j=>{
+j.style.display=j.textContent.toLowerCase().includes(q)?"block":"none";
+});
 }
 </script>
+
 </body>
-</html>
+                   </html>
