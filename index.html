@@ -1,112 +1,15 @@
 <!DOCTYPE html>
 <html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>KAZI LEGIT - 34 Jobs Kenya</title>
+<title>KAZI LEGIT</title>
 <style>
-body{font-family:Arial;margin:0;background:#f2f2f2}
-.top{background:#0b7a3e;color:#fff;padding:16px;text-align:center}
-.top h1{margin:0;font-size:22px}.top p{margin:4px 0 0}
-.box{background:#fff;margin:12px;padding:14px;border-radius:12px;text-align:center}
-input{width:90%;padding:12px;font-size:18px;text-align:center;text-transform:uppercase;border:2px solid #0b7a3e;border-radius:8px}
-button{background:#0b7a3e;color:#fff;border:0;padding:12px 20px;font-size:16px;border-radius:8px;margin-top:10px;width:95%}
-.pay{background:#fff3cd}.job{background:#fff;margin:10px;padding:12px;border-radius:10px;border-left:5px solid #0b7a3e}
-.job b{font-size:16px}.tag{background:#e8f5e9;padding:3px 8px;border-radius:10px;font-size:12px}
-.filt button{width:auto;background:#fff;color:#0b7a3e;border:1px solid #0b7a3e;padding:7px 10px;margin:3px}
-.locked{filter:blur(3px)}
-</style></head>
-<body>
-<div class="top"><h1>💼 KAZI LEGIT</h1><p>34 Real Jobs - Sales | Data Entry | Inventory | Manager - All Kenya</p><p>Updated Today - 7 Dec 2026</p></div>
-
-<div class="box pay">
-<b>🔒 Unlock All 34 Jobs - KSh 100 Only</b><br>
-1. Pay <b>100</b> to Till <b>1992851</b><br>
-2. Tap I Have Paid, send screenshot on WhatsApp<br>
-3. We send you the code<br><br>
-<a href="https://wa.me/254724109252?text=I%20Have%20Paid%20100%20for%20Jobs" style="background:#25D366;color:#fff;padding:10px 16px;border-radius:8px;text-decoration:none;display:inline-block">I Have Paid - WhatsApp</a>
-</div>
-
-<div class="box" id="unlockBox">
-<b>Enter Unlock Code:</b><br><br>
-<input id="codeInput" placeholder="ENTER CODE HERE"><br>
-<button onclick="unlock()">UNLOCK JOBS ✅</button>
-<p id="msg" style="color:red"></p>
-<p style="font-size:12px">No code? Pay 100 above and we will send it.</p>
-</div>
-
-<div class="box">
-<b>Filter:</b><br>
-<div class="filt">
-<button onclick="show('all')">ALL</button>
-<button onclick="show('SALES')">SALES</button>
-<button onclick="show('DATA')">DATA ENTRY</button>
-<button onclick="show('STORE')">INVENTORY</button>
-<button onclick="show('MANAGER')">MANAGER</button>
-</div>
-</div>
-
-<div id="jobs"></div>
-
-<script>
-let jobs=[
-["SALES","Sales & Marketing Executive (5) - Nyumba-Link","Kenya | BrighterMonday"],
-["SALES","Regional Sales Rep (12) - Airmars Kenya","Nairobi, Thika, Machakos, Kiambu"],
-["SALES","National Sales Manager - J&I Consult","Kenya | KSh 100,000 + Commission | Deadline 15 Dec"],
-["SALES","Sales Executive (26) - Distribution Company","Kenya | BrighterMonday"],
-["SALES","LPG Salesman - TukTuk Wholesale","Mombasa | KSh 15,000-30,000"],
-["SALES","Sales & Marketing Exec - Motor Garage","Nairobi | KSh 15,000-30,000"],
-["SALES","Telesales Agent","Nairobi | Sales"],
-["SALES","Sales Associate - Clothing","Nairobi | Sales"],
-["DATA","Data Entry Clerk - Brites Management","Westlands, Nairobi | KSh 25,000"],
-["DATA","Data Entry & Admin Intern - Nairobi Central Hardware","Nairobi | Deadline 31 Jan 2027"],
-["DATA","Data Entry & Logistics Executive - Peoplelink","Nairobi | jobs@peoplelink.co.ke"],
-["DATA","Data & Research Clerk - Alternate Doors (Remote)","Kenya - Work From Home | jobs@alternatedoors.co.ke"],
-["DATA","Data Entry & Monitoring Clerk - Summit","Nairobi | 24/7 Operation"],
-["DATA","Data Officer - Aga Khan Hospital Kisumu","Kisumu | Degree + 3 Years"],
-["DATA","Data Entry Officer - KEMRI","Kenya | Research"],
-["DATA","Data Entry - AMANI Study","Kisumu / Homa Bay"],
-["STORE","Store Keeper - Excelon Limited","Meru | Deadline 25 Dec | recruitment@excelon.co.ke"],
-["STORE","Storekeeper - Tatu City","Tatu City, Kiambu | Deadline 7 Dec"],
-["STORE","Store Clerk - TakaTaka Solutions","Kiambu | Deadline 10 Dec"],
-["STORE","Store Keeper - Standard Arena","Kenya | Procurement"],
-["STORE","Inventory Clerk - Brites","Nairobi"],
-["STORE","Stores Assistant","Kenya"],
-["MANAGER","Branch Manager - Hakki Africa","Mombasa | KSh 90,000-105,000"],
-["MANAGER","National Sales Manager","Kenya | KSh 100,000"],
-["MANAGER","Field Manager - Frank Management","Nairobi | FMCG"],
-["MANAGER","General Manager - Chamiachi Hotel","Mombasa"],
-["MANAGER","Front Office Manager - Hotel Westlands","Nairobi"],
-["MANAGER","Project Manager - AVSI Foundation","Eldoret | Deadline 9 Dec"],
-["MANAGER","Finance Officer - Kaiboi Polytechnic","Kaiboi, Nandi | Deadline 16 Dec"],
-["MANAGER","Secretary II - Kaiboi Polytechnic","Kaiboi, Nandi | Deadline 16 Dec"],
-["MANAGER","Internal Audit Assistant II - Kaiboi","Kaiboi | Deadline 16 Dec"],
-["MANAGER","Supply Chain Officer I - Kaiboi","Kaiboi | Deadline 16 Dec"],
-["MANAGER","Operations Manager","Kenya"],
-["MANAGER","Store Manager","Kenya"]
-];
-let unlocked = localStorage.getItem('kazi_unlocked')=='yes';
-let cur='all';
-function hash(s){let h=0;for(let i=0;i<s.length;i++){h=((h<<5)-h)+s.charCodeAt(i);h=h|0}return h}
-function unlock(){
-let v=document.getElementById('codeInput').value.trim().toUpperCase();
-if(hash(v)==hash('KAZILEGIT')){
-localStorage.setItem('kazi_unlocked','yes');unlocked=true;
-document.getElementById('msg').style.color='green';
-document.getElementById('msg').innerText='Unlocked ✅ Welcome!';
-render();
-}else{
-document.getElementById('msg').innerText='Wrong code. Pay 100 and we will send you the correct code.';
-}
-}
-function show(f){cur=f;render()}
-function render(){
-let h='';
-jobs.forEach((j,i)=>{
-if(cur!='all' && j[0]!=cur) return;
-let isLocked = !unlocked && i>=3;
-h+=`<div class="job ${isLocked?'locked':''}"><span class="tag">${j[0]}</span><br><b>${j[1]}</b><br>${j[2]}<br>${isLocked?'<small>🔒 Pay 100 to Unlock</small>':'<small>✅ <a href="https://wa.me/254724109252?text=I%20want%20to%20apply%20for%20'+encodeURIComponent(j[1])+'">Apply on WhatsApp</a></small>'}</div>`;
-});
-document.getElementById('jobs').innerHTML=h;
-if(unlocked) document.getElementById('unlockBox').innerHTML='<b style="color:green">✅ Unlocked - All 34 Jobs Open</b>';
-}
-render();
-</script>
-</body></html>
+body{font-family:Arial;margin:0;background:#f2f2f2;padding:10px}
+.yellow{background:#fff8dc;border:2px solid #f5c518;border-radius:14px;padding:14px;text-align:center}
+.yellow b{font-size:17px}
+.green{background:#0b7a3e;color:#fff;border:0;width:100%;padding:14px;font-size:16px;border-radius:10px;font-weight:bold}
+input{width:100%;padding:12px;font-size:15px;border:1px solid #ddd;border-radius:10px;box-sizing:border-box}
+.pill{display:inline-block;background:#fff;border:1px solid #ddd;padding:8px 14px;border-radius:20px;margin:4px 3px;font-size:14px}
+.pill.on{background:#0b7a3e;color:#fff}
+.job{background:#fff;border-radius:12px;padding:14px;margin-top:12px}
+.job b{font-size:18px}
+.red{background:#ffe4e4;color:#c00;padding:4px 8px;border-radius:6px;font-size:12px;font-weight:bold;display:inline-block;margin-top:6px}
+.blur{filter:blur(5
