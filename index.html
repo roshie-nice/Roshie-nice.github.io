@@ -10,20 +10,36 @@ body{font-family:sans-serif;background:#f6f6f6;margin:0}
 .top span{color:#ffd700;font-weight:bold}
 .wrap{padding:14px}
 .card{background:#fff;border-radius:14px;padding:14px;margin-bottom:12px}
-.btn{display:block;text-align:center;background:#25D366;color:#fff;padding:12px;border-radius:10px;text-decoration:none;font-weight:bold;margin-top:10px}
 input{width:100%;padding:12px;margin:8px 0;border:1px solid #ccc;border-radius:8px;box-sizing:border-box}
 button{width:100%;padding:12px;background:#111;color:#fff;border:0;border-radius:8px;font-weight:bold}
+.paybox{background:#fffbe6;border:1px solid #ffd700;padding:12px;border-radius:10px;margin-top:10px}
 </style>
 </head>
 <body>
 <div class="top"><b>Nice-ice</b><span>Pay 50 to Apply</span></div>
 <div class="wrap">
 <h2>Available Jobs</h2>
-<div class="card"><h3>House Help - Kileleshwa</h3><p>6,000 / month</p><a class="btn" href="https://wa.me/254798609719?text=Hello%20Nice-ice%2C%20I%20want%20House%20Help%20job.%20I%20will%20pay%2050">Apply - Pay 50 KES</a></div>
-<div class="card"><h3>Shop Attendant - CBD</h3><p>8,000 / month</p><a class="btn" href="https://wa.me/254798609719?text=Hello%20Nice-ice%2C%20I%20want%20Shop%20Attendant%20job.%20I%20will%20pay%2050">Apply - Pay 50 KES</a></div>
-<div class="card"><h3>Nanny - Westlands</h3><p>7,500 / month</p><a class="btn" href="https://wa.me/254798609719?text=Hello%20Nice-ice%2C%20I%20want%20Nanny%20job.%20I%20will%20pay%2050">Apply - Pay 50 KES</a></div>
-<div class="card"><h3>Cleaner - Kilimani</h3><p>400 / day</p><a class="btn" href="https://wa.me/254798609719?text=Hello%20Nice-ice%2C%20I%20want%20Cleaner%20job.%20I%20will%20pay%2050">Apply - Pay 50 KES</a></div>
-<p>Pay 50 KES to Pochi: <b>0798609719</b> then send M-Pesa code on WhatsApp.</p>
+
+<div class="card"><h3>House Help - Kileleshwa</h3><p>6,000 / month</p>
+<div class="paybox"><b>Step 1: Send 50 KES to Pochi: 0798609719</b><br>Step 2: Paste M-Pesa Code<input id="code1" placeholder="e.g. QK12345678"><button onclick="go('House Help - Kileleshwa','code1')">Verify & Apply</button></div></div>
+
+<div class="card"><h3>Shop Attendant - CBD</h3><p>8,000 / month</p>
+<div class="paybox"><b>Step 1: Send 50 KES to Pochi: 0798609719</b><br>Step 2: Paste M-Pesa Code<input id="code2" placeholder="e.g. QK12345678"><button onclick="go('Shop Attendant - CBD','code2')">Verify & Apply</button></div></div>
+
+<div class="card"><h3>Nanny - Westlands</h3><p>7,500 / month</p>
+<div class="paybox"><b>Step 1: Send 50 KES to Pochi: 0798609719</b><br>Step 2: Paste M-Pesa Code<input id="code3" placeholder="e.g. QK12345678"><button onclick="go('Nanny - Westlands','code3')">Verify & Apply</button></div></div>
+
+<div class="card"><h3>Cleaner - Kilimani</h3><p>400 / day</p>
+<div class="paybox"><b>Step 1: Send 50 KES to Pochi: 0798609719</b><br>Step 2: Paste M-Pesa Code<input id="code4" placeholder="e.g. QK12345678"><button onclick="go('Cleaner - Kilimani','code4')">Verify & Apply</button></div></div>
+
 </div>
+<script>
+function go(job, id){
+let c=document.getElementById(id).value.trim();
+if(c.length<6){alert("Paste your M-Pesa code first");return}
+let msg="Hello Nice-ice, I paid 50 KES for "+job+". My M-Pesa Code: "+c+". Please send me details.";
+window.open("https://wa.me/254798609719?text="+encodeURIComponent(msg),"_blank")
+}
+</script>
 </body>
 </html>
