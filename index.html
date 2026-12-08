@@ -1,4 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kazi Hub - Jobs</title>
+<style>
+body{font-family:Arial,sans-serif;margin:0;background:#f2f4f8;color:#222}
+.desk{background:#25D366;color:white;text-align:center;padding:10px}
+.top{background:white;padding:15px;font-weight:bold;font-size:22px}
+.hero{background:#0a2e1a;color:white;padding:22px;text-align:center}
+.payment,.auth{background:white;margin:14px;padding:16px;border-radius:12px;line-height:1.5}
+.payment h3,.auth h3{color:#0b7a3e}
+.disclaimer{background:#fff8df;border-left:4px solid #d49b00;padding:12px;margin-top:12px;font-size:14px}
+.job{background:white;margin:12px;padding:16px;border-radius:12px}
+.job h3{color:#0b7a3e;margin-top:0}
+.apply{display:block;background:#0b7a3e;color:white;text-align:center;padding:12px;border-radius:8px;text-decoration:none;font-weight:bold;margin-top:12px;border:0;width:100%;box-sizing:border-box;font-size:16px;cursor:pointer}
+.locked{background:#777}
+small{color:#666}
+input{padding:13px;width:90%;max-width:400px;border:1px solid #ccc;border-radius:8px;margin:6px 0;box-sizing:border-box}
+.auth button{padding:12px;margin:5px 4px 5px 0;border:0;border-radius:7px;background:#0b7a3e;color:white;font-weight:bold}
+.auth button.secondary{background:#555}
+.auth-status{background:#eef7f0;padding:10px;border-radius:8px;margin-top:10px;overflow-wrap:anywhere}
+.job-meta{color:#555;font-size:14px}
+details{background:#f7f9f8;border-radius:8px;padding:11px;margin-top:12px}
+summary{color:#0b7a3e;font-weight:bold;cursor:pointer}
+details h4{margin-bottom:5px;color:#234}
+details ul{padding-left:20px}
+.wa{position:fixed;right:14px;bottom:14px;background:#25D366;color:white;padding:15px;border-radius:50%;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="desk">WhatsApp Desk: 0724 109 252</div>
+<div class="top">🟢 Kazi Hub</div>
+<div class="hero">
+<h2>Verified Jobs in Kenya & Overseas</h2>
+<p>We aim to publish genuine job opportunities from identifiable employers and trusted recruitment sources.</p>
+<p>Find opportunities and apply directly to employers.</p>
+</div>
 
+<section class="payment">
+<h3>Kazi Hub 6-Month Access Pass – KES 100</h3>
+<p><b>Payment method:</b> M-Pesa Buy Goods</p>
+<p><b>Till number:</b> 1992851</p>
+<p><b>Payee name:</b> Eunice Mwangi</p>
+<p>Contact our WhatsApp desk on <b>0724 109 252</b> for payment confirmation and access activation.</p>
+<div class="disclaimer">
+<b>Payment & Job Listing Disclaimer</b><br>
+The KES 100 six-month pass is a fee for access to Kazi Hub's job-listing service only. It is not an employer's application fee. Kazi Hub aims to publish genuine job opportunities from identifiable employers and trusted recruitment sources, with application links wherever available. Jobseekers apply directly through the employer's official application channel. Kazi Hub does not guarantee employment. Always verify application details before submitting personal information or documents.
+</div>
+</section>
+
+<section class="auth">
+<h3>Member Registration & Sign In</h3>
+<p>Create an account or sign in to access job applications.</p>
+<input id="memberEmail" type="email" placeholder="Your email address" autocomplete="email"><br>
+<input id="memberPassword" type="password" placeholder="Password (at least 6 characters)" autocomplete="current-password"><br>
+<button type="button" onclick="registerMember()">Create Account</button>
+<button type="button" onclick="signInMember()">Sign In</button>
+<button type="button" class="secondary" onclick="signOutMember()">Sign Out</button>
+<div class="auth-status">
+<p id="memberMessage">Please register or sign in.</p>
+<p id="accessMessage">Application access: Not signed in.</p>
+</div>
+</section>
+
+<div style="padding:14px">
+<h2>Featured Job Openings</h2>
+<p><small>Open “View full details” for qualifications and application instructions. Always check the employer's advert before applying.</small></p>
+<input id="search" placeholder="Search jobs or employers..." oninput="filterJobs()">
+</div>
+<div id="jobs"></div>
+<a class="wa" href="https://wa.me/254724109252?text=Hi%20Kazi%20Hub" aria-label="Chat with Kazi Hub on WhatsApp">💬</a>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = "https://gnwgoseulftonxtxnrye.supabase.co";
+const SUPABASE_KEY = "sb_publishable_kRcIex4g_LZ__m9WdaXl4g__jjNtKjw";
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+let currentUser = null;
+let currentAccess = false;
+let accessChecked = false;
+
+const jobs = [
+{
+title:"Internship Programme 2027",company:"Kenya Revenue Authority (KRA)",location:"Kenya",deadline:"14 December 2026",
+description:"KRA internship opportunities for the January–December 2027 intake. Check the official advert for qualifications and eligibility.",
+link:"https://www.kra.go.ke/index.php/careers"
+},
+{
+title:"Pupillage Programme",company:"Kenya Revenue Authority (KRA)",location:"Kenya",deadline:"14 December 2026",
+description:"KRA pupillage opportunity. Review the official advert for academic and professional requirements.",
+link:"https://www.kra.go.ke/index.php/careers"
+},
+{
+title:"Industrial Attachment 2027",company:"Kenya Revenue Authority (KRA)",location:"Kenya",deadline:"14 December 2026",
+description:"Industrial attachment opportunities for the January–March 2027 intake. Check the official advert for eligibility.",
+link:"https://www.kra.go.ke/index.php/careers"
+},
+{
+title:"Deployment Officer – SDE",company:"Médecins Sans Frontières (MSF)",location:"Nairobi, Kenya",deadline:"8 December 2026",
+description:"MSF Eastern Africa vacancy. Check the employer's careers page to confirm whether applications are still being accepted.",
+link:"https://careers.msf.or.ke/jobs"
+},
+{
+title:"Procurement Team Leader",company:"Médecins Sans Frontières (MSF)",location:"Nairobi, Kenya",deadline:"10 December 2026",
+description:"Procurement leadership opportunity. Check the official listing for qualifications and experience.",
+link:"https://careers.msf.or.ke/jobs"
+},
+{
+title:"35 Vacancies – 21 Positions",company:"Public Procurement Regulatory Authority (PPRA)",location:"Kenya",deadline:"10 December 2026, 5:00 PM EAT",
+description:"Multiple positions are advertised. Open the full details to view the accounting and ICT posts, or read the full employer notice.",
+link:"https://ppra.go.ke/vacancies-nov-2026/",
+qualifications:["The notice covers 35 posts across 21 roles. Each role has its own qualifications and experience requirements; use the employer's job descriptions before applying."],
+duties:["Permanent and pensionable positions, subject to the employer's terms."],
+howToApply:["Apply online through the PPRA recruitment portal: https://erp.ppra.go.ke","Complete all required sections; incomplete applications will not be considered.","Shortlisted applicants must present original certificates for verification."],
+documents:["Academic and professional certificates and any documents requested in the online application."],
+reference:"Multiple references – see the official vacancy notice"
+},
+
+/* ACCOUNTING & FINANCE */
+{
+title:"Accountant I",company:"Kenya Industrial Estates (KIE)",location:"Nairobi, Kenya",deadline:"9 December 2026, 5:00 PM EAT",
+description:"One permanent position. Reference KIE/022/2026. Finance and accounts role.",
+qualifications:["At least 3 years served as Accountant II or in a comparable position.","Bachelor's degree in Accounts, Finance, Commerce (Accounts or Finance option), Business Administration (Accounts or Finance option), Banking, or equivalent from a recognised and accredited institution.","Proficiency in computer applications.","Demonstrated merit and ability through work performance and results."],
+duties:["Prepare payment vouchers and cheques; maintain petty cash and bank records.","Reconcile bank accounts and maintain creditor, debtor, general and fixed-asset records.","Process receipts and payments, maintain imprest records and prepare audit schedules.","Handle statutory deductions, VAT and withholding tax returns."],
+howToApply:["Download and complete the mandatory applicant Bio-Data Form from the KIE careers page.","Send the completed form, application letter, detailed CV and copies of academic/professional certificates and National ID to hr@kie.go.ke.","Include current remuneration, contact details and three referees (names, telephone numbers and email addresses).","Put reference KIE/022/2026 in the email subject line. Hand delivery is also accepted at KIE Headquarters, 2nd Floor, along Likoni/Lusingeti Road."],
+documents:["Completed KIE Bio-Data Form (mandatory)","Application letter and detailed CV","Copies of academic and professional certificates","Copy of National ID","Three referees' contacts and current remuneration details"],
+reference:"KIE/022/2026",link:"https://kenyaindustrialestates.go.ke/a-position/"
+},
+{
+title:"Manager, Finance and Accounts",company:"Kenya Industrial Estates (KIE)",location:"Nairobi, Kenya",deadline:"9 December 2026, 5:00 PM EAT",
+description:"One permanent management position. Reference KIE/004/2026.",
+qualifications:["At least 15 years' cumulative relevant service, including 3 years at Assistant Manager, Finance and Accounts level or a comparable position.","Bachelor's and Master's degree in Accounts, Finance, Commerce, Business Administration, Banking or a related listed field.","CPA, ACCA or equivalent professional qualification.","Membership of ICPAK or a relevant professional body in good standing.","Leadership course of at least 4 weeks and proficiency in computer applications."],
+duties:["Lead finance and accounting policies, systems, internal controls and compliance.","Oversee financial reporting, budgets, cash-flow projections, audits and statutory obligations.","Advise the Managing Director on finance and accounts matters."],
+howToApply:["Download and complete the mandatory KIE Bio-Data Form from the KIE careers page.","Send the completed form, application letter, detailed CV and copies of academic/professional certificates and National ID to hr@kie.go.ke.","Include current remuneration, contact details and three referees' names and contacts.","Use reference KIE/004/2026 in the email subject line. Hand delivery is also accepted at KIE Headquarters, 2nd Floor, along Likoni/Lusingeti Road."],
+documents:["Completed KIE Bio-Data Form (mandatory)","Application letter and detailed CV","Copies of academic and professional certificates","Copy of National ID","Three referees' contacts and current remuneration details"],
+reference:"KIE/004/2026",link:"https://kenyaindustrialestates.go.ke/manager-finance-and-accounts/"
+},
+{
+title:"Accountant II",company:"Public Procurement Regulatory Authority (PPRA)",location:"Nairobi or regional office, Kenya",deadline:"10 December 2026, 5:00 PM EAT",
+description:"One permanent and pensionable position. Reference PPRA/AII/8/2026.",
+qualifications:["The position is listed in the PPRA November 2026 recruitment notice. Exact academic, professional and experience requirements are in the official job-description PDF; check it before applying."],
+duties:["Accounting and finance duties as specified in the official PPRA job description."],
+howToApply:["Apply online through https://erp.ppra.go.ke.","Complete all required fields and submit before the deadline.","Shortlisted candidates must bring original certificates for verification."],
+documents:["Upload the certificates and supporting documents requested in the online recruitment portal."],
+reference:"PPRA/AII/8/2026",link:"https://ppra.go.ke/vacancies-nov-2026/"
+},
+{
+title:"Accounts Assistant III",company:"Public Procurement Regulatory Authority (PPRA)",location:"Nairobi or regional office, Kenya",deadline:"10 December 2026, 5:00 PM EAT",
+description:"One permanent and pensionable position. Reference PPRA/AAIII/9/2026.",
+qualifications:["The position is listed in the PPRA November 2026 recruitment notice. Confirm the exact diploma, professional and experience requirements in the official job-description PDF."],
+duties:["Accounting support duties as specified in the official PPRA job description."],
+howToApply:["Apply online through https://erp.ppra.go.ke.","Complete all required fields and submit before the deadline.","Shortlisted candidates must bring original certificates for verification."],
+documents:["Upload the certificates and supporting documents requested in the online recruitment portal."],
+reference:"PPRA/AAIII/9/2026",link:"https://ppra.go.ke/vacancies-nov-2026/"
+},
+
+/* ICT */
+{
+title:"ICT Officer II",company:"Public Procurement Regulatory Authority (PPRA)",location:"Nairobi Head Office or regional office, Kenya",deadline:"10 December 2026, 5:00 PM EAT",
+description:"One permanent and pensionable position in Digital Transformation. Reference PPRA/ICTOII/8/2026.",
+qualifications:["The official job description covers Business Applications, ICT Infrastructure and ICT Security. Check the linked PPRA job-description PDF for the exact degree, professional certification and experience requirements."],
+duties:["Implement ICT policies, procedures, frameworks, strategies and standards.","The role may be deployed in business applications, ICT infrastructure or ICT security."],
+howToApply:["Apply online through https://erp.ppra.go.ke.","Complete all required fields and submit before 10 December 2026 at 5:00 PM EAT.","Shortlisted candidates must bring original certificates for verification."],
+documents:["Upload academic, professional and other supporting documents requested by the recruitment portal."],
+reference:"PPRA/ICTOII/8/2026",link:"https://ppra.go.ke/vacancies-nov-2026/"
+},
+{
+title:"ICT Assistant III",company:"Public Procurement Regulatory Authority (PPRA)",location:"Kenya",deadline:"10 December 2026, 5:00 PM EAT",
+description:"One permanent and pensionable position. Reference PPRA/ICTAIII/9/2026.",
+qualifications:["Check the official PPRA job-description PDF for the exact diploma, technical skills and experience requirements for this role."],
+duties:["ICT support duties as set out in the official PPRA job description."],
+howToApply:["Apply online through https://erp.ppra.go.ke.","Complete all required fields and submit before the deadline.","Shortlisted candidates must bring original certificates for verification."],
+documents:["Upload the certificates and supporting documents requested in the online recruitment portal."],
+reference:"PPRA/ICTAIII/9/2026",link:"https://ppra.go.ke/vacancies-nov-2026/"
+},
+
+/* MANAGEMENT */
+{
+title:"Manager, Business Development – Incubation Services",company:"Kenya Industrial Estates (KIE)",location:"Nairobi, Kenya",deadline:"9 December 2026, 5:00 PM EAT",
+description:"One permanent management position. Reference KIE/001/2026. See the official advert for the detailed qualification and experience criteria.",
+qualifications:["The official KIE detailed job description sets the mandatory education, professional experience and leadership requirements. Download and check the advert before applying."],
+duties:["Lead the Incubation Services and Entrepreneurship Capacity Development function as described in the KIE job description."],
+howToApply:["Download and complete the mandatory KIE Bio-Data Form.","Email the application, detailed CV and supporting certificates to hr@kie.go.ke.","Put reference KIE/001/2026 in the email subject line. Hand delivery is also accepted at KIE Headquarters."],
+documents:["Completed KIE Bio-Data Form","Application letter and detailed CV","Academic and professional certificates","National ID and three referees' contact details"],
+reference:"KIE/001/2026",link:"https://kenyaindustrialestates.go.ke/careers/"
+},
+{
+title:"Manager, Business Development – Regional Office Coordination",company:"Kenya Industrial Estates (KIE)",location:"Kenya",deadline:"9 December 2026, 5:00 PM EAT",
+description:"One permanent management position. Reference KIE/002/2026. Consult the detailed employer advert for full requirements.",
+qualifications:["Refer to the official KIE detailed job description for required degree, experience, professional qualifications and leadership criteria."],
+duties:["Coordinate regional office business development functions as specified in the official job description."],
+howToApply:["Download and complete the mandatory KIE Bio-Data Form.","Email the application, detailed CV and supporting certificates to hr@kie.go.ke.","Put reference KIE/002/2026 in the email subject line."],
+documents:["Completed KIE Bio-Data Form","Application letter and detailed CV","Academic and professional certificates","National ID and three referees' contact details"],
+reference:"KIE/002/2026",link:"https://kenyaindustrialestates.go.ke/careers/"
+},
+{
+title:"Manager, Marketing & Corporate Communications",company:"Kenya Industrial Estates (KIE)",location:"Nairobi, Kenya",deadline:"9 December 2026, 5:00 PM EAT",
+description:"One permanent management position. Reference KIE/003/2026. Consult the detailed employer advert for full requirements.",
+qualifications:["Refer to the official KIE detailed job description for required degree, experience, professional qualifications and leadership criteria."],
+duties:["Lead marketing and corporate communications functions as specified in the official job description."],
+howToApply:["Download and complete the mandatory KIE Bio-Data Form.","Email the application, detailed CV and supporting certificates to hr@kie.go.ke.","Put reference KIE/003/2026 in the email subject line."],
+documents:["Completed KIE Bio-Data Form","Application letter and detailed CV","Academic and professional certificates","National ID and three referees' contact details"],
+reference:"KIE/003/2026",link:"https://kenyaindustrialestates.go.ke/careers/"
+},
+{
+title:"Manager, Supply Chain Management",company:"Kenya Industrial Estates (KIE)",location:"Nairobi, Kenya",deadline:"9 December 2026, 5:00 PM EAT",
+description:"One permanent management position. Reference KIE/005/2026. Consult the detailed employer advert for full requirements.",
+qualifications:["Refer to the official KIE detailed job description for required degree, professional qualifications, procurement membership and experience."],
+duties:["Lead supply chain management functions as specified in the official job description."],
+howToApply:["Download and complete the mandatory KIE Bio-Data Form.","Email the application, detailed CV and supporting certificates to hr@kie.go.ke.","Put reference KIE/005/2026 in the email subject line."],
+documents:["Completed KIE Bio-Data Form","Application letter and detailed CV","Academic and professional certificates","National ID and three referees' contact details"],
+reference:"KIE/005/2026",link:"https://kenyaindustrialestates.go.ke/careers/"
+},
+{
+title:"Assistant Manager, Internal Audit",company:"Kenya Industrial Estates (KIE)",location:"Nairobi, Kenya",deadline:"9 December 2026, 5:00 PM EAT",
+description:"One permanent position. Reference KIE/008/2026. Consult the detailed employer advert for full requirements.",
+qualifications:["Refer to the official KIE detailed job description for required degree, audit/accounting professional qualifications and experience."],
+duties:["Support management of internal audit and assurance functions as set out in the official job description."],
+howToApply:["Download and complete the mandatory KIE Bio-Data Form.","Email the application, detailed CV and supporting certificates to hr@kie.go.ke.","Put reference KIE/008/2026 in the email subject line."],
+documents:["Completed KIE Bio-Data Form","Application letter and detailed CV","Academic and professional certificates","National ID and three referees' contact details"],
+reference:"KIE/008/2026",link:"https://kenyaindustrialestates.go.ke/careers/"
+}
+];
+
+function escapeHtml(value) {
+  return String(value ?? "").replace(/[&<>"']/g, ch => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[ch]));
+}
+
+function renderList(items) {
+  
 <!DOCTYPE html>
 <html lang="en">
 <head>
