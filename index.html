@@ -3,44 +3,47 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>body{font-family:Arial;margin:0;background:#f2f4f8}.desk{background:#25D366;color:#fff;text-align:center;padding:8px;font-weight:bold}.top{background:#fff;padding:10px;display:flex;justify-content:space-between;align-items:center}.k{background:#0b7a3e;color:#fff;width:44px;height:44px;border-radius:10px;text-align:center;line-height:44px;font-size:24px;font-weight:bold}.login{background:#ffcc00;border:0;padding:10px 14px;border-radius:10px;font-weight:bold}.hero{background:#0a2e1a;color:#fff;padding:18px;text-align:center}.big{background:#ffcc00;border:0;width:100%;padding:14px;border-radius:10px;font-weight:bold;margin-top:12px}.pass{background:#00c853;color:#fff;border:0;width:100%;padding:14px;border-radius:10px;font-weight:bold;margin-top:10px}.job{background:#fff;margin:12px;padding:14px;border-radius:12px}.view{background:#e8f0ff;border:0;width:100%;padding:11px;border-radius:10px;font-weight:bold;margin-top:8px}.g{background:#0b7a3e;color:#fff;border:0;width:100%;padding:12px;border-radius:10px;font-weight:bold;margin-top:8px}.popup{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.6);display:none;z-index:99}.box{background:#fff;margin:40px 14px;padding:16px;border-radius:14px}.wa{position:fixed;right:14px;bottom:14px;background:#25D366;color:#fff;width:60px;height:60px;border-radius:50%;text-align:center;line-height:60px;font-size:30px;text-decoration:none}input,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;box-sizing:border-box;margin-top:6px}</style></head><body>
 <div class="desk">💬 WhatsApp Desk: 0724 109 252</div>
-<div class="top"><div style="display:flex;gap:8px;align-items:center"><div class="k">K</div><div><b style="font-size:19px">Kazi Hub</b><br><small>VERIFIED JOBS & WORKERS</small></div></div><button class="login">Member Login</button></div>
+<div class="top"><div style="display:flex;gap:8px;align-items:center"><div class="k">K</div><div><b style="font-size:19px">Kazi Hub</b><br><small>VERIFIED JOBS & WORKERS</small></div></div><button class="login" onclick="openLogin()">Member Login</button></div>
 <div class="hero"><b>Verified Jobs in Kenya, Gulf & Overseas</b><p style="color:#cfe2d8">Pay 100 to view all jobs. Till: 1991832</p><div><input id="c" placeholder="ENTER PASSCODE" style="text-align:center;text-transform:uppercase;font-weight:bold"><br><button class="big" onclick="u()">🔑 Already Paid? Unlock Jobs (Enter Passcode)</button><p id="m" style="color:#ffcc00"></p></div><button class="pass" onclick="window.open('https://wa.me/254724109252?text=I want 6-Month Pass 199')">Get 6-Month Pass (KES 199)</button></div>
 <div style="padding:12px"><b>Featured Openings</b> <span id="count"></span></div>
 <div id="jobs">Loading jobs...</div>
 <div style="background:#fff;margin:12px;padding:14px;border-radius:12px"><b>➕ Add Job (Admin)</b><input id="t" placeholder="Job Title e.g School Driver"><input id="l" placeholder="Location e.g Nairobi"><input id="s" placeholder="Salary e.g KES 30,000"><textarea id="d" placeholder="Requirements"></textarea><button class="g" onclick="addJob()">Add Job to Supabase</button><p id="am"></p></div>
 <div class="popup" id="pop"><div class="box"><h3 id="pt"></h3><p id="pd"></p><button class="g" onclick="ap2()">Apply with Profile</button><br><br><button onclick="document.getElementById('pop').style.display='none'" style="width:100%;padding:10px;border-radius:10px">Close</button></div></div>
+<div class="popup" id="loginPop"><div class="box"><h3>Member Login / Register</h3><p>New? Register below. Already member? Enter phone + passcode.</p><input id="mName" placeholder="Full Name"><input id="mPhone" placeholder="Phone e.g 0724..."><input id="mPass" placeholder="Passcode e.g KAZI100" style="text-transform:uppercase"><button class="g" onclick="register()">✅ Register / Login</button><p id="lm"></p><button onclick="document.getElementById('loginPop').style.display='none'" style="width:100%;padding:10px;border-radius:10px;margin-top:8px">Close</button></div></div>
 <a class="wa" href="https://wa.me/254724109252?text=Hi Kazi Hub">💬</a>
 <script>
 var SB_URL="https://gnwgoseulftonxtxnrye.supabase.co";
 var SB_KEY="sb_publishable_kRcIex4g_LZ__m9WdaXl4g__jjNtKjw";
 var supa=supabase.createClient(SB_URL,SB_KEY);
 var J=[
-["School Driver - Braeburn","Nairobi | KES 30,000","Valid DL, PSV, 3 years school driving. Defensive driving."],
+["School Driver - Braeburn","Nairobi | KES 30,000","Valid DL, PSV, 3 years school driving."],
 ["School Driver - Mustard Seed","Nairobi | KES 35,000","D1/D2/D3, School vehicle licence, 5 years."],
-["School Driver - Mirema School","Nairobi | KES 32,000","Class D2, PSV Badge, Good Conduct, 3+ years. Apply: recruitment@miremaschool.ac.ke"],
+["School Driver - Mirema School","Nairobi | KES 32,000","Class D2, PSV Badge, Good Conduct, 3+ years."],
 ["School Driver - Nova Pioneer Athi River","Athi River | KES 30,000","2+ years, Diploma, school transport. Start Jan 2027."],
-["School Driver - Urafiki Carovana","Nairobi | KES 28,000","KCSE, Class D3, PSV, Grade Test 1 or 3, 2 years. Deadline 15 Dec."],
+["School Driver - Urafiki Carovana","Nairobi | KES 28,000","KCSE, Class D3, PSV, 2 years. Deadline 15 Dec."],
 ["Accountant","Nairobi | KES 45,000","CPA, QuickBooks, 2 years."],
-["Accountant - Westlands","Nairobi | KES 30,000 - 50,000","3-5 years, CPA. Full-time."],
-["Accountant - Syokimau","Nairobi | KES 120,000 - 150,000","Immediate placement. Apply: recruit@esquireconsultants.co.ke"],
-["Retail Accountant - One Stop Greenmart","Ruiru | KES 40,000","CPA 4, 2 years retail, stocktaking, VAT, bookkeeping."],
-["Security Guard - BM Security","Nairobi | KES 18,000","KCSE D Plain, Good Conduct. Men 5'8 / Ladies 5'6. Walk-in Mon-Sat Jamhuri Rd."],
-["Security Guard - Kajiado West TVC","Kajiado | KES 18,000","KCSE, protect students/property. 4 posts. Deadline 9 Dec."],
-["Security Guard - Twyford Tile","Kisumu | KES 18,000","NYS training / Discharge Certificate. Apply: hrkisumu@twyfordtile.com"],
-["Security Officer - Consolidated Bank","Nairobi | KES 45,000","Degree Criminology, 6 years, Police/Military course. Deadline 14 Dec."],
-["Gardener - Sunset Hotel","Kisumu | KES 21,705","KCSE D Plain, 3 years gardening. Permanent & Pensionable. Deadline 22 Dec."],
-["Gardener - Kenya Utalii College","Nairobi | KES 30,000","HND, 2-3 years, supervise gardeners. Deadline 7 Dec."],
-["Gardener - Residential","Kakamega / Roysambu | KES 18,000","Horticulture cert, plant care, mowing, pruning."],
-["Nanny / Househelp - Lavington","Nairobi | KES 24,000","Childcare, cleaning, laundry, meals. Live-in + accommodation + meals."],
-["Nanny - Donholm","Nairobi | KES 20,000","ECD cert advantage, first aid/CPR, live-in option."],
-["Nanny Childcare - Dandora","Nairobi | KES 18,000","1+ year nanny experience, first aid."],
-["Family Cook - Karen","Nairobi | KES 25,000","Kenyan dishes, meal planning, kitchen hygiene. Live-out."]
+["Accountant - Westlands","Nairobi | KES 30,000 - 50,000","3-5 years, CPA."],
+["Accountant - Syokimau","Nairobi | KES 120,000 - 150,000","Immediate placement."],
+["Retail Accountant - One Stop Greenmart","Ruiru | KES 40,000","CPA 4, 2 years retail, VAT."],
+["Security Guard - BM Security","Nairobi | KES 18,000","KCSE D Plain, Good Conduct. Men 5'8 / Ladies 5'6."],
+["Security Guard - Kajiado West TVC","Kajiado | KES 18,000","KCSE, 4 posts. Deadline 9 Dec."],
+["Security Guard - Twyford Tile","Kisumu | KES 18,000","NYS / Discharge Certificate."],
+["Security Officer - Consolidated Bank","Nairobi | KES 45,000","Degree Criminology, 6 years. Deadline 14 Dec."],
+["Gardener - Sunset Hotel","Kisumu | KES 21,705","KCSE D Plain, 3 years. Deadline 22 Dec."],
+["Gardener - Kenya Utalii College","Nairobi | KES 30,000","HND, 2-3 years. Deadline 7 Dec."],
+["Gardener - Residential","Kakamega / Roysambu | KES 18,000","Horticulture, mowing, pruning."],
+["Nanny / Househelp - Lavington","Nairobi | KES 24,000","Childcare, cleaning, laundry, meals. Live-in."],
+["Nanny - Donholm","Nairobi | KES 20,000","ECD, first aid, live-in option."],
+["Nanny Childcare - Dandora","Nairobi | KES 18,000","1+ year nanny, first aid."],
+["Family Cook - Karen","Nairobi | KES 25,000","Kenyan dishes, meal planning."]
 ];
 var U=localStorage.getItem("k")=="y";var cur=0;
 function u(){var v=document.getElementById("c").value.trim().toUpperCase();if(v=="KAZI100"){localStorage.setItem("k","y");U=true;r()}else{document.getElementById("m").innerHTML="Wrong passcode. Get Pass KES 199"}}
 function view(i){cur=i;document.getElementById("pt").innerHTML=J[i][0];document.getElementById("pd").innerHTML="<b>"+J[i][1]+"</b><br><br>"+J[i][2];document.getElementById("pop").style.display="block"}
 function ap2(){if(!U){alert("LOCKED - Pay 100 - Till 1991832");return}window.open("https://wa.me/254724109252?text=I want to apply for "+J[cur][0])}
 function ap(i){cur=i;ap2()}
+function openLogin(){document.getElementById("loginPop").style.display="block"}
+async function register(){var n=document.getElementById("mName").value,p=document.getElementById("mPhone").value,pc=document.getElementById("mPass").value.trim().toUpperCase();if(!p||!pc){document.getElementById("lm").innerHTML="Enter phone + passcode";return}let {data}=await supa.from("members").select("*").eq("phone",p).eq("passcode",pc);if(data&&data.length>0){localStorage.setItem("k","y");U=true;localStorage.setItem("member",data[0].name);document.getElementById("lm").innerHTML="✅ Welcome back "+data[0].name+"! Unlocked.";r();return}let {error}=await supa.from("members").insert([{name:n||"Member",phone:p,passcode:pc}]);if(error){document.getElementById("lm").innerHTML="Error: "+error.message}else{if(pc=="KAZI100"){localStorage.setItem("k","y");U=true;r();document.getElementById("lm").innerHTML="✅ Registered! Welcome "+(n||"Member")+" - Unlocked!"}else{document.getElementById("lm").innerHTML="✅ Registered! But passcode not KAZI100 - Get Pass KES 199 to unlock."}}}
 function r(){var h="";for(var i=0;i<J.length;i++){var btn=U?'<button class="g" onclick="ap('+i+')">Apply with Profile</button>':'<button class="g" style="background:grey" onclick="ap('+i+')">🔒 LOCKED - Pay 100 to Apply</button>';h+='<div class="job"><b>'+J[i][0]+'</b><br><small>'+J[i][1]+'</small><button class="view" onclick="view('+i+')">👁 View Requirements</button>'+btn+'</div>'}document.getElementById("jobs").innerHTML=h;document.getElementById("count").innerHTML="("+J.length+" jobs)";if(U)document.getElementById("m").innerHTML="✅ Unlocked - Member"}
 async function loadJobs(){try{let {data}=await supa.from("jobs").select("*").order("id",{ascending:false});if(data&&data.length>0){J=data.map(x=>[x.title,x.location+" | "+x.salary,x.description]);r()}}catch(e){}}
 async function addJob(){var t=document.getElementById("t").value,l=document.getElementById("l").value,s=document.getElementById("s").value,d=document.getElementById("d").value;if(!t||!l){document.getElementById("am").innerHTML="Fill Title + Location";return}let {error}=await supa.from("jobs").insert([{title:t,location:l,salary:s,description:d}]);if(error){document.getElementById("am").innerHTML="Error: "+error.message}else{document.getElementById("am").innerHTML="✅ Job Added! Reloading...";loadJobs()}}
