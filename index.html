@@ -73,3 +73,10 @@ else{alert('Wrong code. Pay 100 via WhatsApp');}
 }
 function u(){unlockJobs();}
  </script>
+function unlockJobs(){
+var c=document.getElementById('codeInput').value;
+if(c==""){alert("Enter code");return;}
+document.body.classList.add('unlocked');
+alert("Unlocked!");
+}
+   </script>
