@@ -48,3 +48,11 @@
 <div class="j"><b>ACC 16. Accounts Assistant - Climate and Health Connect</b><br><small>NAIROBI - ACTIVE</small><p>QUALIFICATIONS: CPA Intermediate Minimum, Accounts, Reconciliations</p><p class="a">APPLY EMAIL: hr@clahc.org - Subject: Accounts Assistant</p></div>
 <div class="j"><b>ACC 17. Accountant - Jemtrac Limited</b><br><small>NAIROBI - Eastern Bypass - 16,000-30,000</small><p>QUALIFICATIONS: Diploma Accounting, CPA, 2-4yrs, Tax Compliance, Reporting</p><p class="a">APPLY EMAIL: hr@jemtrac.co.ke - Subject: Accountant</p></div>
 <div class="j"><b>ACC 18. Accountant - Medprime Training College</b><br><small>NAIROBI - 30,000-50,000</small><p>QUALIFICATIONS: Degree/Diploma Accounting, 3yrs</p><p class="a">APPLY EMAIL: medstaffingace@gmail.com - Subject: Accountant</p></div>
+<div id="installBox" style="background:#22c55e;margin:12px;padding:14px;border-radius:14px;text-align:center;display:none"><b style="color:#fff">📱 Get NICE-ICE as an App</b><br><button id="installBtn" style="background:#fff;color:#000;border:0;padding:12px 20px;border-radius:10px;font-weight:bold;margin-top:8px;width:100%">INSTALL APP - FREE</button><p style="color:#fff;font-size:12px;margin:6px 0 0">If button does not show, Chrome > 3 dots > Add to Home Screen</p></div>
+<script>
+var mani={"name":"NICE-ICE JOBS","short_name":"NICE-ICE","start_url":"./?v=129","display":"standalone","background_color":"#f2f4f8","theme_color":"#111111","icons":[{"src":"https://cdn-icons-png.flaticon.com/512/1946/1946488.png","sizes":"512x512","type":"image/png"}]};
+var blob=new Blob([JSON.stringify(mani)],{type:"application/json"});var ml=document.createElement("link");ml.rel="manifest";ml.href=URL.createObjectURL(blob);document.head.appendChild(ml);
+var deferred=null;window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();deferred=e;document.getElementById("installBox").style.display="block"});
+document.getElementById("installBtn").onclick=function(){if(deferred){deferred.prompt()}else{alert("On Chrome: Tap 3 dots at top right > Add to Home Screen > Install")}};
+if(window.matchMedia("(display-mode: standalone)").matches){document.getElementById("installBox").style.display="none"}
+</script>
