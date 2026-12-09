@@ -1,31 +1,103 @@
+
 <!DOCTYPE html>
-<html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>NICE-ICE JOBS</title>
-<style>*{box-sizing:border-box}body{font-family:Arial;margin:0;background:#f2f4f8}.top{background:#ffcc00;padding:14px;text-align:center}.top b{font-size:22px}.unlock{background:#fff;margin:12px;padding:14px;border-radius:12px;text-align:center}.unlock input{width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;text-align:center}.unlock button{background:#ffcc00;border:0;width:100%;padding:13px;border-radius:10px;font-weight:bold;margin-top:8px}.search{padding:0 12px}.search input{width:100%;padding:12px;border-radius:10px;border:1px solid #ddd}.job{background:#fff;margin:12px;padding:14px;border-radius:12px}.blur{filter:blur(5px)}.apply{background:#0b7a3e;color:#fff;border:0;width:100%;padding:12px;border-radius:10px;font-weight:bold;margin-top:8px}.lock{background:grey;color:#fff;border:0;width:100%;padding:12px;border-radius:10px;font-weight:bold;margin-top:8px}</style></head><body>
-<div class="top"><b>NICE-ICE JOBS</b><br>Verified Jobs - Pay 100 to Unlock All Jobs</div>
-<div class="unlock"><b>Unlock All Jobs - Pay 100</b><p>Till: 1991832 | Pay then get code on WhatsApp</p><input id="c" placeholder="Enter code"><button onclick="u()">Unlock</button><p id="m"></p><button onclick="w()" style="background:#25D366;color:#fff">Get Code via WhatsApp - 100</button></div>
-<div class="search"><input id="s" oninput="r()" placeholder="Search jobs..."></div>
-<div id="jobs"></div>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NICE-ICE JOBS</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f4f8;font-family:Arial,sans-serif;color:#222}
+header{background:#ffcc00;text-align:center;padding:20px 10px}
+header h1{margin:0;font-size:25px}
+header p{margin:7px 0 0}
+.access,.search,.job{background:white;margin:12px;padding:15px;border-radius:12px}
+.access{text-align:center}
+.access button,.apply{width:100%;padding:13px;border:0;border-radius:9px;font-weight:bold}
+.access button{background:#ffcc00}
+.search input{width:100%;padding:13px;border:1px solid #ccc;border-radius:9px;font-size:16px}
+.job h3{margin:0 0 8px}
+.job p{line-height:1.5}
+.apply{background:#087a3d;color:white}
+.status{font-size:13px;color:#666}
+footer{text-align:center;padding:20px;font-size:13px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>NICE-ICE JOBS</h1>
+<p>Find job opportunities in Kenya</p>
+</header>
+
+<section class="access">
+<h3>4-Month Job Access Pass</h3>
+<p><b>KSh 100 for four months</b></p>
+<p>Payment instructions are temporarily unavailable.</p>
+<p>Payment is for NICE-ICE's service, not an employer's application fee.</p>
+</section>
+
+<section class="search">
+<input id="search" type="search" placeholder="Search jobs or categories..." oninput="showJobs()">
+</section>
+
+<main id="jobs"></main>
+
+<footer>
+NICE-ICE JOBS | Kenya<br>
+Always confirm a vacancy with the employer before applying.
+</footer>
+
 <script>
-var J=[];
-J.push(["ICT Officer II","PPRA | Closing 10 Dec 2026","EMPLOYER: PPRA. APPLY: PPRA Portal."]);
-J.push(["ICT Assistant III","PPRA | Closing 10 Dec 2026","EMPLOYER: PPRA. APPLY: PPRA Portal."]);
-J.push(["Accounts Assistant III","PPRA | Closing 10 Dec 2026","EMPLOYER: PPRA. APPLY: PPRA Portal."]);
-J.push(["Driver III","PPRA | Closing 10 Dec 2026","EMPLOYER: PPRA. APPLY: PPRA Portal."]);
-J.push(["Mustard Seed School Driver","Nairobi | KES 35,000","REQ: D1 D2 D3, 5 yrs. APPLY: admin@mustardseedschools.co.ke"]);
-J.push(["Urafiki Carovana School Driver","Nairobi | KES 28,000","REQ: KCSE, D3, PSV, 2 yrs. APPLY: hr@ucschool.ke"]);
-J.push(["School Driver - Mirema","Nairobi | KES 32,000","REQ: D2, PSV, Good Conduct. APPLY: recruitment@miremaschool.ac.ke"]);
-J.push(["Security Guard - BM Security","Nairobi | KES 18,000","REQ: KCSE D, Good Conduct. APPLY: BM HQ Jamhuri Rd."]);
-J.push(["Nanny Househelp - Lavington","Nairobi | KES 24,000","REQ: Childcare, cleaning. APPLY: WhatsApp 0726 699 446."]);
-J.push(["Family Cook - Karen","Nairobi | KES 25,000","REQ: Kenyan dishes. APPLY: WhatsApp 0726 699 446."]);
-J.push(["Teacher - Primary CBC","Nairobi | KES 28,000","REQ: P1 / Diploma, TSC. APPLY: Via WhatsApp."]);
-J.push(["Nurse - Clinic","Nairobi | KES 40,000","REQ: Diploma Nursing, NCK. APPLY: Via WhatsApp."]);
-J.push(["Cleaner - Office","Westlands | KES 16,000","REQ: KCSE. APPLY: Via WhatsApp."]);
-J.push(["Shop Attendant","Nairobi | KES 18,000","REQ: KCSE, Mpesa. APPLY: Via WhatsApp."]);
-J.push(["Waiter Waitress","Nairobi | KES 20,000","REQ: KCSE, hotel exp. APPLY: Via WhatsApp."]);
-var U=localStorage.getItem("nice")=="y";
-function w(){window.open("https://wa.me/254724109252?text=I want NICE-ICE Pass 100")}
-function a(i){window.open("https://wa.me/254724109252?text=I want to apply for "+J[i][0])}
-function u(){var v=document.getElementById("c").value;if(btoa(v)=="Nzc4OA=="){localStorage.setItem("nice","y");U=true;document.getElementById("m").innerHTML="Unlocked";r()}else{document.getElementById("m").innerHTML="Wrong code. Pay 100 to get code."}}
-function r(){var q=document.getElementById("s").value.toLowerCase();var h="";for(var i=0;i<J.length;i++){if(q&&J[i][0].toLowerCase().indexOf(q)<0&&J[i][1].toLowerCase().indexOf(q)<0)continue;var d=U?J[i][2]:"<div class=blur>"+J[i][2]+"</div>";var b=U?"<button class=apply onclick=a("+i+")>Apply</button>":"<button class=lock>LOCKED - Pay 100</button>";h+="<div class=job><b>"+(i+1)+". "+J[i][0]+"</b><br><small>"+J[i][1]+"</small><p>"+d+"</p>"+b+"</div>"}document.getElementById("jobs").innerHTML=h}
-r();
-</script></body></html>
+/* Existing job entries retained from the current website.
+   Confirm each vacancy before publishing it as open. */
+
+const jobs = [
+["ICT Officer II","PPRA","Existing listing — verify vacancy and deadline."],
+["ICT Assistant III","PPRA","Existing listing — verify vacancy and deadline."],
+["Accounts Assistant III","PPRA","Existing listing — verify vacancy and deadline."],
+["Driver III","PPRA","Existing listing — verify vacancy and deadline."],
+["Mustard Seed School Driver","Nairobi","Existing listing — verify vacancy and application contact."],
+["Urafiki Carovana School Driver","Nairobi","Existing listing — verify vacancy and application contact."],
+["School Driver - Mirema","Nairobi","Existing listing — verify vacancy and application contact."],
+["Security Guard - BM Security","Nairobi","Existing listing — verify vacancy and application contact."],
+["Nanny / Househelp","Lavington, Nairobi","Existing listing — verify vacancy and application contact."],
+["Family Cook","Karen, Nairobi","Existing listing — verify vacancy and application contact."],
+["Teacher - Primary CBC","Nairobi","Existing listing — verify vacancy and application contact."],
+["Nurse - Clinic","Nairobi","Existing listing — verify vacancy and application contact."],
+["Cleaner - Office","Westlands, Nairobi","Existing listing — verify vacancy and application contact."],
+["Shop Attendant","Nairobi","Existing listing — verify vacancy and application contact."],
+["Waiter / Waitress","Nairobi","Existing listing — verify vacancy and application contact."]
+];
+
+function showJobs(){
+ const query=document.getElementById("search").value.toLowerCase();
+ const container=document.getElementById("jobs");
+ container.innerHTML="";
+ const filtered=jobs.filter(job=>
+   job.join(" ").toLowerCase().includes(query)
+ );
+ if(!filtered.length){
+   container.innerHTML="<section class='job'>No matching jobs found.</section>";
+   return;
+ }
+ filtered.forEach(job=>{
+   const card=document.createElement("section");
+   card.className="job";
+   const title=document.createElement("h3");
+   title.textContent=job[0];
+   const location=document.createElement("p");
+   location.textContent=job[1];
+   const details=document.createElement("p");
+   details.textContent=job[2];
+   const status=document.createElement("p");
+   status.className="status";
+   status.textContent="Vacancy status not yet verified.";
+   card.append(title,location,details,status);
+   container.appendChild(card);
+ });
+}
+showJobs();
+</script>
+</body>
+</html>
