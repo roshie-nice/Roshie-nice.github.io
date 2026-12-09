@@ -68,10 +68,9 @@
  <script>
 function unlockJobs(){
 var c=document.getElementById('codeInput').value.trim();
-if(c=="7788"){
-var c=inp?inp.value.trim():"";
-if(c=="7788"){document.body.classList.add('unlocked');localStorage.setItem('unlocked','yes');alert("Unlocked!");}
-else{alert("Wrong code. Pay 100 via WhatsApp");}
+if(c=="7788"){document.body.classList.add('unlocked');alert("Unlocked!");}
+else{alert("Wrong code");}
 }
+ </script>
 if(localStorage.getItem('unlocked')=='yes'){document.body.classList.add('unlocked');}
  </script>
