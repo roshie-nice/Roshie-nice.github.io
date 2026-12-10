@@ -584,16 +584,17 @@ applyJobsUnlock();
   });
   document.body.insertBefore(nav, document.body.firstChild);
 })();
-      </script>
-<script>
-// LOCK EMAILS - hide email text, show only on Apply tap
+    <script>
 document.querySelectorAll('.j').forEach(function(job){
-  job.innerHTML = job.innerHTML.replace(/APPLY:<\/b>\s*[^<]+/g, 'APPLY:</b> <span style="color:#888">🔒 Locked - Tap Apply Below</span>');
-});
-document.querySelectorAll('.apply-lock').forEach(function(btn){
-  btn.addEventListener('click', function(){
-    var email = btn.getAttribute('data-email');
-    if(email) window.location.href = 'mailto:' + email + '?subject=' + encodeURIComponent(btn.getAttribute('data-subject') || 'Job Application');
-  });
+  var m = job.innerHTML.match(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/);
+  if(!m || job.querySelector('.apply-btn')) return;
+  var email = m[0];
+  job.innerHTML = job.innerHTML.replace(email, '🔒 Locked');
+  var b = document.createElement('a');
+  b.className = 'apply-btn';
+  b.textContent = 'APPLY NOW';
+  b.style.cssText = 'display:block;text-align:center;background:#16a34a;color:#fff;padding:12px;border-radius:10px;margin-top:12px;font-weight:800;text-decoration:none';
+  b.href = 'mailto:' + email + '?subject=Job Application';
+  job.appendChild(b);
 });
 </script>
