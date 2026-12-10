@@ -321,3 +321,34 @@ job.innerHTML=html;
 makeEmailsClickable();applyJobsUnlock();
 </script>
 </body></html>
+<script>
+// FINAL REPAIR - runs LAST, fixes corrupt PRIVATE 1 + 2
+function fixCorrupt(){
+document.querySelectorAll('.j').forEach(job=>{
+var m = job.innerHTML.match(/mailto:([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})/);
+if(!m) return;
+var email = m[1];
+// Keep only title + qualifications, throw away ALL leaked code
+var titlePart = job.innerHTML.split('APPLY:')[0];
+// Remove any broken <a> tags that leaked into title
+titlePart = titlePart.replace(/<a[^>]*>/gi,'').replace(/<\/a>/gi,'');
+var subjMatch = titlePart.match(/Subject:\s*([^<]+)/i);
+var subject = "Job Application - Via Roshie Jobs";
+if(job.innerText.includes('Waiter')) subject = "Waiter / Cook";
+if(job.innerText.includes('Security Guard')) subject = "Security Guard";
+if(job.innerText.includes('Housekeeping')) subject = "Hotel Housekeeping/Cleaner";
+job.dataset.fixed="1";
+job.innerHTML = titlePart + 'APPLY: <a href="mailto:'+email+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent('Hello,\n\nI am applying for '+subject+'. Please find my CV attached.\n\nThank you.')+'" style="background:#22c55e;color:#fff;padding:10px 16px;border-radius:20px;text-decoration:none;font-weight:bold;display:inline-block;margin:6px 0">📧 Tap to Apply via Email</a>';
+});
+// Re-apply lock - only blur button, not leaked text (leaked text is now gone)
+var exp=localStorage.getItem('niceice_jobs_unlock');
+var locked=!(exp && Date.now()<parseInt(exp));
+document.querySelectorAll('a[href^="mailto:"]').forEach(a=>{
+if(locked){a.style.filter='blur(6px)';a.style.pointerEvents='none';}
+else{a.style.filter='none';a.style.pointerEvents='auto';}
+});
+}
+setTimeout(fixCorrupt, 300);
+setTimeout(fixCorrupt, 1000);
+setTimeout(fixCorrupt, 2000);
+</script>
