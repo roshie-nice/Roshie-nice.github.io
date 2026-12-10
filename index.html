@@ -564,73 +564,64 @@ applyJobsUnlock();
 <div class="j"><b>LOG - AGENCY 3. CDL - 10 Wheeler / Semi Trailer Driver</b><br>NAIROBI - AGENCY<br><br><b>QUALIFICATION:</b> Valid Heavy Licence, 10 Wheeler / Semi Trailer Experience, Good Conduct<br><b>DEADLINE:</b> Dec 2026 - Apply Early<br><b>APPLY:</b> CDL Portal<br><span class="apply-lock" data-text="Apply on CDL Portal - Truck Driver"></span></div>
 
 <div class="j"><b>LOG - AGENCY 4. Niles HR - Truck Driver</b><br>KENYA - AGENCY<br><br><b>QUALIFICATION:</b> Valid Licence, 3yrs, KCSE, 30yrs+<br><b>DEADLINE:</b> Dec 2026 - Apply Early<br><b>APPLY:</b> info@niles.co.ke | 0727 929 930<br><span class="apply-lock" data-email="info@niles.co.ke" data-subject="Truck Driver - Niles HR"></span></div><script>
-<script>
-document.querySelectorAll('div').forEach(function(box){
-  if(box.querySelector('div')) return;
-  if(!box.textContent.includes('APPLY:')) return;
-  if(box.querySelector('.apply-btn')) return;
-  var m = box.innerHTML.match(/APPLY:\s*([^<]+)/);
-  if(!m) return;
-  var dest = m[1].trim();
-  box.innerHTML = box.innerHTML.replace(dest, '🔒 Locked');
-  var b = document.createElement('a');
-  b.className = 'apply-btn';
-  b.textContent = 'APPLY NOW';
-  b.style.cssText = 'display:block;text-align:center;background:#16a34a;color:#fff;padding:12px;border-radius:10px;margin-top:12px;font-weight:800;text-decoration:none';
-  b.href = dest.includes('@') ? 'mailto:' + dest + '?subject=Job Application' : '#';
-  if(!dest.includes('@')) b.onclick = function(){ alert('Apply via: ' + dest); return false; };
-  box.appendChild(b);
-});
-</script>
 
 <script>
-function applyJobsUnlock() {
-  var exp = localStorage.getItem('niceice_jobs_unlock');
-  var locked = !(exp && Date.now() < Number(exp));
+(function () {
+  function lockApplications() {
+    var expiry = Number(
+      localStorage.getItem('niceice_jobs_unlock') || 0
+    );
+    var locked = Date.now() >= expiry;
 
-  document.querySelectorAll('.j').forEach(function(job) {
-    var labels = job.querySelectorAll('b');
+    document.querySelectorAll('.j').forEach(function(job) {
+      var label = Array.from(job.querySelectorAll('b'))
+        .find(function(b) {
+          return b.textContent.trim() === 'APPLY:';
+        });
 
-    labels.forEach(function(label) {
-      if (label.textContent.trim() !== 'APPLY:') return;
+      var button = job.querySelector('.apply-lock');
 
-      var node = label.nextSibling;
+      if (!label || !button) return;
 
-      if (!node || node.nodeType !== 3) return;
+      var email = button.getAttribute('data-email') || '';
+      var destination = button.getAttribute('data-text') || '';
+      var subject = button.getAttribute('data-subject') ||
+                    'Job Application - Roshie Jobs';
 
-      if (!node.dataset.original) {
-        node.dataset.original = node.nodeValue;
+      var next = label.nextSibling;
+
+      if (locked) {
+        if (next && next.nodeType === 3) {
+          next.nodeValue = ' 🔒 PAY TO VIEW APPLICATION DETAILS';
+        }
+
+        button.innerHTML =
+          '<button onclick="document.getElementById(\'jobs-paywall\').scrollIntoView()" style="width:100%;padding:12px;background:#777;color:white;border:0;border-radius:10px;font-weight:bold">🔒 LOCKED - PAY TO VIEW</button>';
+
+      } else {
+        if (next && next.nodeType === 3) {
+          next.nodeValue = ' ' + (email || destination);
+        }
+
+        if (email) {
+          button.innerHTML =
+            '<a href="mailto:' + email +
+            '?subject=' + encodeURIComponent(subject) +
+            '" style="display:block;padding:12px;background:#16834b;color:white;text-align:center;text-decoration:none;border-radius:10px;font-weight:bold">APPLY VIA EMAIL</a>';
+        } else {
+          button.innerHTML =
+            '<span style="display:block;padding:12px;background:#16834b;color:white;text-align:center;border-radius:10px;font-weight:bold">' +
+            destination + '</span>';
+        }
       }
-
-      node.nodeValue = locked
-        ? ' 🔒 Application details hidden until payment'
-        : node.dataset.original;
     });
-  });
+  }
 
-  document.querySelectorAll('.apply-lock').forEach(function(el) {
-    var email = el.getAttribute('data-email');
-    var subject = el.getAttribute('data-subject') ||
-                  'Job Application - Roshie Jobs';
-    var destination = el.getAttribute('data-text') || '';
-
-    if (locked) {
-      el.innerHTML =
-        '<button class="apply-now" style="width:100%;padding:14px;background:#777;color:white;border:0;border-radius:10px;font-weight:bold">' +
-        '🔒 APPLY NOW - LOCKED</button>';
-    } else if (email) {
-      el.innerHTML =
-        '<a class="apply-now" style="display:block;text-align:center;padding:14px;background:#16834b;color:white;border-radius:10px;text-decoration:none;font-weight:bold" href="mailto:' +
-        email + '?subject=' + encodeURIComponent(subject) +
-        '">📧 APPLY NOW VIA EMAIL</a>';
-    } else {
-      el.innerHTML =
-        '<span style="display:block;padding:12px;background:#16834b;color:white;border-radius:10px;text-align:center;font-weight:bold">' +
-        destination + '</span>';
-    }
-  });
-}
-
-applyJobsUnlock();
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', lockApplications);
+  } else {
+    lockApplications();
+  }
+})();
 </script>
   
