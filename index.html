@@ -49,7 +49,30 @@ function submitRoshie(){var n=document.getElementById('r_name').value;var m=docu
 <div style="background:#fff;padding:18px;text-align:center"><b style="font-size:32px">🚌 NICE-ICE JOBS</b><br>All Government + Private Jobs in Kenya - FREE To View</div>
 <div style="background:#eaffea;margin:12px;padding:14px;border-radius:12px;border:2px solid #22c55e;text-align:center">🔓 <b>ALL JOBS BELOW ARE FREE</b><br>View emails + Apply FREE. No code. No payment needed to view jobs.</div>
 <div style="background:#fff;margin:12px;padding:12px;border-radius:14px"><input id="s" oninput="var q=this.value.toLowerCase();var a=document.getElementsByClassName('j');for(var i=0;i<a.length;i++){a[i].style.display=a[i].innerText.toLowerCase().indexOf(q)>-1?'':'none'}" placeholder="Search jobs... Security, Driver, Nurse" style="width:100%;padding:14px;border:2px solid black;border-radius:12px;font-size:16px;box-sizing:border-box"></div>
-<div class="j"><b>GOVT 1. TSC - 20,000 Intern Teachers</b><br><small>ALL KENYA - Deadline 21 Dec 2026 - Stipend 20,000</small><p>QUALIFICATIONS: Diploma Education, C+ KCSE, TSC Registered</p><p class="a">APPLY: TSC Portal tsc.go.ke</p></div>
+</div>
+<script>
+function unlockJobsList(){
+var c=document.getElementById('jobsCode').value.trim();
+if(c==="7788"){
+var exp=Date.now()+182*24*60*60*1000;
+localStorage.setItem('niceice_jobs_unlock',exp);
+applyJobsUnlock();
+alert('Unlocked! Jobs list access for 6 months.');
+}else{alert('Wrong code. Pay 100 to Pochi 0724109252 and WhatsApp receipt to get code.');}
+}
+function applyJobsUnlock(){
+var exp=localStorage.getItem('niceice_jobs_unlock');
+var locked = !(exp && Date.now()<parseInt(exp));
+document.querySelectorAll('.blur').forEach(e=>{
+if(locked){e.style.filter='blur(6px)';e.style.pointerEvents='none';}
+else{e.style.filter='none';e.style.pointerEvents='auto';}
+});
+var m=document.getElementById('jobs-paywall-msg');
+if(m && !locked) m.innerHTML='✅ Unlocked - Access until '+new Date(parseInt(exp)).toDateString();
+}
+applyJobsUnlock();
+</script>
+  <div class="j"><b>GOVT 1. TSC - 20,000 Intern Teachers</b><br><small>ALL KENYA - Deadline 21 Dec 2026 - Stipend 20,000</small><p>QUALIFICATIONS: Diploma Education, C+ KCSE, TSC Registered</p><p class="a">APPLY: TSC Portal tsc.go.ke</p></div>
 <div class="j"><b>GOVT 2. IEBC - 107 Permanent Jobs</b><br><small>ALL KENYA - Deadline 21 Dec 2026</small><p>QUALIFICATIONS: Deputy Director Degree + 8yrs, Election Officer Degree, Asst Elections Officer Diploma, ICT Asst Diploma, Accountant CPA</p><p class="a">APPLY: jobs.iebc.or.ke</p></div>
 <div class="j"><b>GOVT 3. KDF - Cadets / Specialists / Tradesmen</b><br><small>ALL KENYA - Online 12 Dec / Recruits 14-28 Dec</small><p>QUALIFICATIONS: Cadet Degree, Specialist Degree, Tradesmen Cert, Recruit D Plain 18-26 yrs</p><p class="a">APPLY: mod.go.ke - FREE</p></div>
 <div class="j"><b>GOVT 4. Police Constables</b><br><small>ALL SUB-COUNTIES - 10 Dec 2026 8am-5pm</small><p>QUALIFICATIONS: Kenyan ID, 18-28 yrs, KCSE D+ and D+ English/Kiswahili</p><p class="a">APPLY: Sub-County Centre 10 Dec - FREE</p></div>
