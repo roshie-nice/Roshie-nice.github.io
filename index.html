@@ -61,3 +61,30 @@ if(c==="7788"){var exp=Date.now()+182*24*60*60*1000;localStorage.setItem('niceic
 else{alert('Wrong code. Pay 100 to Pochi 0724109252 and WhatsApp receipt to get code.');}
 };
 </script>
+<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Roshie Jobs Test</title></head><body style="font-family:Arial;background:#f2f4f8;margin:0;padding:15px">
+<h1>Roshie Jobs - TEST</h1>
+<div style="background:#111;color:#fff;padding:15px;border-radius:12px;text-align:center">
+<b>Pay 100 To View Apply</b><br><br>
+<input id="jobsCode" placeholder="Enter code" style="padding:10px;width:60%"><br><br>
+<button onclick="unlockJobsList()" style="background:#22c55e;color:#fff;padding:10px 20px;border:0;border-radius:8px">Unlock</button>
+<p id="jobs-paywall-msg" style="font-size:12px;color:#ffcc00">Pay 100 to Pochi 0724109252</p>
+</div>
+
+<div style="background:#fff;margin:12px 0;padding:15px;border-radius:12px">
+<b>TEST 1. Hotel - Waiter</b><br>NAIROBI<br>QUALIFICATIONS: KCSE<br><br>APPLY: <span class="apply-lock" data-email="hoteljobs@gmail.com" data-subject="Waiter"></span>
+</div>
+
+<div style="background:#fff;margin:12px 0;padding:15px;border-radius:12px">
+<b>TEST 2. Accountant - CDL</b><br>NAIROBI<br>QUALIFICATIONS: Degree, CPA<br><br>APPLY: <span class="apply-lock" data-text="Career Directions Ltd - CDL Portal"></span>
+</div>
+
+<div style="background:#fff;margin:12px 0;padding:15px;border-radius:12px">
+<b>TEST 3. Security Guard</b><br>NAIROBI<br>QUALIFICATIONS: KCSE<br><br>APPLY: <span class="apply-lock" data-email="securityjobs@gmail.com" data-subject="Security Guard"></span>
+</div>
+
+<script>
+function unlockJobsList(){var c=document.getElementById('jobsCode').value.trim();if(c==="7788"){localStorage.setItem('niceice_jobs_unlock',Date.now()+182*24*60*60*1000);applyJobsUnlock();alert('Unlocked!');}else{alert('Wrong code. Pay 100 to Pochi 0724109252');}}
+function applyJobsUnlock(){var exp=localStorage.getItem('niceice_jobs_unlock');var locked=!(exp && Date.now()<parseInt(exp));document.querySelectorAll('.apply-lock').forEach(function(el){var email=el.getAttribute('data-email');var txt=el.getAttribute('data-text');var subj=el.getAttribute('data-subject')||'Job Application';if(locked){el.style.display='none';}else{el.style.display='inline-block';if(email){el.innerHTML='<a href="mailto:'+email+'?subject='+encodeURIComponent(subj)+'" style="background:#22c55e;color:#fff;padding:10px 14px;border-radius:20px;text-decoration:none;font-weight:bold">📧 Tap to Apply</a>';}else{el.innerHTML='<span style="background:#e8f5e9;padding:10px;border-radius:10px;font-weight:bold">'+txt+'</span>';}}});document.getElementById('jobs-paywall-msg').innerHTML=locked?'Pay 100 to Pochi 0724109252':'✅ Unlocked';}
+applyJobsUnlock();
+</script>
+</body></html>
