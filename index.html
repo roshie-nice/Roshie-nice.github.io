@@ -7,3 +7,40 @@
 <div style="background:#FFF9C4;padding:14px;border-radius:14px;margin:16px 0">⚠️ <b>NOTE:</b> Pay 100 is ONLY for NICE-ICE list, NOT for the job itself. Government jobs are FREE. Never pay anyone for a job.</div>
 <div id="jobs-paywall" style="background:#111;color:#fff;padding:18px;border-radius:18px;margin:16px 0;text-align:center"><div style="font-size:20px;font-weight:bold">🔒 Pay 100 To View Apply Details</div><div style="background:#fff;color:#000;padding:14px;border-radius:12px;margin:14px 0"><b>LIPA NA M-PESA<br>POCHI LA BIASHARA: 0724109252</b><br>M-Pesa > Lipa Na M-Pesa > Pochi La Biashara > 0724109252 > Amount 100</div><div style="display:flex;gap:8px;justify-content:center"><input id="jobsCode" placeholder="Enter code" style="padding:12px;border-radius:20px;border:0;width:60%;text-align:center"><button onclick="unlockJobsList()" style="background:#22c55e;color:#fff;border:0;padding:12px 20px;border-radius:20px;font-weight:bold">Unlock</button></div><a href="https://wa.me/254724109252?text=Hi%20I%20paid%20100%20to%20Pochi%200724109252%20for%20jobs%20list" target="_blank"><button style="background:#22c55e;color:#fff;border:0;padding:14px;width:100%;border-radius:14px;margin-top:14px;font-weight:bold;font-size:16px">Get Code via WhatsApp - 100</button></a><div id="jobs-paywall-msg" style="font-size:12px;margin-top:10px;color:#ffcc00">Pay 100 to Pochi 0724109252 then WhatsApp receipt to get your unlock code</div></div>
 <div style="background:#fff;margin:12px;padding:12px;border-radius:14px"><input id="s" oninput="var q=this.value.toLowerCase();var a=document.getElementsByClassName('j');for(var i=0;i<a.length;i++){a[i].style.display=a[i].innerText.toLowerCase().indexOf(q)>-1?'':'none'}" placeholder="Search jobs... Security, Driver, Nurse" style="width:100%;padding:14px;border:2px solid black;border-radius:12px;font-size:16px;box-sizing:border-box"></div>
+<script>
+function unlockJobsList(){
+var c=document.getElementById('jobsCode').value.trim();
+if(c==="7788"){
+var exp=Date.now()+182*24*60*60*1000;
+localStorage.setItem('niceice_jobs_unlock',exp);
+applyJobsUnlock();
+alert('Unlocked! Jobs list access for 6 months.');
+}else{
+alert('Wrong code. Pay 100 to Pochi 0724109252 and WhatsApp receipt to get code.');
+}
+}
+function applyJobsUnlock(){
+var exp=localStorage.getItem('niceice_jobs_unlock');
+var locked=!(exp && Date.now()<parseInt(exp));
+document.querySelectorAll('.apply-lock').forEach(function(el){
+var email=el.getAttribute('data-email');
+var txt=el.getAttribute('data-text');
+var subj=el.getAttribute('data-subject')||'Job Application - Via Roshie Jobs';
+var extra=el.getAttribute('data-extra')||'';
+if(locked){
+el.style.display='none';
+}else{
+el.style.display='inline-block';
+if(email){
+el.innerHTML='<a href="mailto:'+email+'?subject='+encodeURIComponent(subj)+'" style="background:#22c55e;color:#fff;padding:10px 16px;border-radius:20px;text-decoration:none;font-weight:bold;display:inline-block">📧 Tap to Apply via Email</a>'+extra;
+}else{
+el.innerHTML='<span style="background:#e8f5e9;padding:10px 14px;border-radius:12px;display:inline-block;font-weight:bold">'+txt+'</span>';
+}
+}
+});
+var m=document.getElementById('jobs-paywall-msg');
+if(m){m.innerHTML=locked?'Pay 100 to Pochi 0724109252 then WhatsApp receipt to get code':'✅ Unlocked - Access until '+new Date(parseInt(exp)).toDateString();}
+}
+applyJobsUnlock();
+</script>
+</body></html>
