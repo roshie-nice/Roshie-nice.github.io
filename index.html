@@ -582,3 +582,62 @@ document.querySelectorAll('div').forEach(function(box){
   box.appendChild(b);
 });
 </script>
+
+<style>
+.apply-lock {
+  display: block !important;
+  margin-top: 12px;
+}
+.apply-now {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px;
+  border: 0;
+  border-radius: 10px;
+  background: #16834b;
+  color: white;
+  text-align: center;
+  font-size: 16px;
+  font-weight: bold;
+  text-decoration: none;
+  margin-top: 10px;
+}
+.apply-locked {
+  background: #777;
+}
+</style>
+
+<script>
+function applyJobsUnlock() {
+  var exp = localStorage.getItem('niceice_jobs_unlock');
+  var locked = !(exp && Date.now() < Number(exp));
+
+  document.querySelectorAll('.apply-lock').forEach(function(el) {
+    var email = el.getAttribute('data-email');
+    var subject = el.getAttribute('data-subject') ||
+                  'Job Application - Roshie Jobs';
+    var destination = el.getAttribute('data-text') || '';
+
+    if (locked) {
+      el.innerHTML =
+        '<button class="apply-now apply-locked" ' +
+        'onclick="document.getElementById(\'jobs-paywall\').scrollIntoView()">' +
+        '🔒 APPLY NOW - LOCKED</button>';
+    } else if (email) {
+      el.innerHTML =
+        '<a class="apply-now" href="mailto:' +
+        email + '?subject=' + encodeURIComponent(subject) +
+        '">📧 APPLY NOW VIA EMAIL</a>';
+    } else {
+      el.innerHTML =
+        '<button class="apply-now" onclick="alert(' +
+        JSON.stringify('Apply through: ' + destination) +
+        ')">APPLY NOW</button>';
+    }
+  });
+}
+
+document.addEventListener('DOMContentLoaded', applyJobsUnlock);
+applyJobsUnlock();
+</script>
