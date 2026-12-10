@@ -564,64 +564,28 @@ applyJobsUnlock();
 <div class="j"><b>LOG - AGENCY 3. CDL - 10 Wheeler / Semi Trailer Driver</b><br>NAIROBI - AGENCY<br><br><b>QUALIFICATION:</b> Valid Heavy Licence, 10 Wheeler / Semi Trailer Experience, Good Conduct<br><b>DEADLINE:</b> Dec 2026 - Apply Early<br><b>APPLY:</b> CDL Portal<br><span class="apply-lock" data-text="Apply on CDL Portal - Truck Driver"></span></div>
 
 <div class="j"><b>LOG - AGENCY 4. Niles HR - Truck Driver</b><br>KENYA - AGENCY<br><br><b>QUALIFICATION:</b> Valid Licence, 3yrs, KCSE, 30yrs+<br><b>DEADLINE:</b> Dec 2026 - Apply Early<br><b>APPLY:</b> info@niles.co.ke | 0727 929 930<br><span class="apply-lock" data-email="info@niles.co.ke" data-subject="Truck Driver - Niles HR"></span></div><script>
-
 <script>
-(function () {
-  function lockApplications() {
-    var expiry = Number(
-      localStorage.getItem('niceice_jobs_unlock') || 0
-    );
+(function(){
+  function lockAll(){
+    var expiry = Number(localStorage.getItem('niceice_jobs_unlock') || 0);
     var locked = Date.now() >= expiry;
 
-    document.querySelectorAll('.j').forEach(function(job) {
-      var label = Array.from(job.querySelectorAll('b'))
-        .find(function(b) {
-          return b.textContent.trim() === 'APPLY:';
-        });
-
-      var button = job.querySelector('.apply-lock');
-
-      if (!label || !button) return;
-
-      var email = button.getAttribute('data-email') || '';
-      var destination = button.getAttribute('data-text') || '';
-      var subject = button.getAttribute('data-subject') ||
-                    'Job Application - Roshie Jobs';
-
-      var next = label.nextSibling;
-
-      if (locked) {
-        if (next && next.nodeType === 3) {
-          next.nodeValue = ' 🔒 PAY TO VIEW APPLICATION DETAILS';
-        }
-
-        button.innerHTML =
-          '<button onclick="document.getElementById(\'jobs-paywall\').scrollIntoView()" style="width:100%;padding:12px;background:#777;color:white;border:0;border-radius:10px;font-weight:bold">🔒 LOCKED - PAY TO VIEW</button>';
-
+    document.querySelectorAll('*').forEach(function(el){
+      if(el.children.length) return;
+      if(!el.textContent.includes('APPLY:')) return;
+      // Save original first time only, so unlock can bring it back
+      if(!el.getAttribute('data-orig')){
+        el.setAttribute('data-orig', el.textContent);
+      }
+      var orig = el.getAttribute('data-orig');
+      if(locked){
+        el.textContent = 'APPLY: 🔒 PAY TO VIEW APPLICATION DETAILS';
       } else {
-        if (next && next.nodeType === 3) {
-          next.nodeValue = ' ' + (email || destination);
-        }
-
-        if (email) {
-          button.innerHTML =
-            '<a href="mailto:' + email +
-            '?subject=' + encodeURIComponent(subject) +
-            '" style="display:block;padding:12px;background:#16834b;color:white;text-align:center;text-decoration:none;border-radius:10px;font-weight:bold">APPLY VIA EMAIL</a>';
-        } else {
-          button.innerHTML =
-            '<span style="display:block;padding:12px;background:#16834b;color:white;text-align:center;border-radius:10px;font-weight:bold">' +
-            destination + '</span>';
-        }
+        el.textContent = orig;
       }
     });
   }
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', lockApplications);
-  } else {
-    lockApplications();
-  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', lockAll);
+  else lockAll();
 })();
 </script>
-  
