@@ -583,35 +583,30 @@ document.querySelectorAll('div').forEach(function(box){
 });
 </script>
 
-<style>
-.apply-lock {
-  display: block !important;
-  margin-top: 12px;
-}
-.apply-now {
-  display: block;
-  width: 100%;
-  box-sizing: border-box;
-  padding: 13px;
-  border: 0;
-  border-radius: 10px;
-  background: #16834b;
-  color: white;
-  text-align: center;
-  font-size: 16px;
-  font-weight: bold;
-  text-decoration: none;
-  margin-top: 10px;
-}
-.apply-locked {
-  background: #777;
-}
-</style>
-
 <script>
 function applyJobsUnlock() {
   var exp = localStorage.getItem('niceice_jobs_unlock');
   var locked = !(exp && Date.now() < Number(exp));
+
+  document.querySelectorAll('.j').forEach(function(job) {
+    var labels = job.querySelectorAll('b');
+
+    labels.forEach(function(label) {
+      if (label.textContent.trim() !== 'APPLY:') return;
+
+      var node = label.nextSibling;
+
+      if (!node || node.nodeType !== 3) return;
+
+      if (!node.dataset.original) {
+        node.dataset.original = node.nodeValue;
+      }
+
+      node.nodeValue = locked
+        ? ' 🔒 Application details hidden until payment'
+        : node.dataset.original;
+    });
+  });
 
   document.querySelectorAll('.apply-lock').forEach(function(el) {
     var email = el.getAttribute('data-email');
@@ -621,23 +616,21 @@ function applyJobsUnlock() {
 
     if (locked) {
       el.innerHTML =
-        '<button class="apply-now apply-locked" ' +
-        'onclick="document.getElementById(\'jobs-paywall\').scrollIntoView()">' +
+        '<button class="apply-now" style="width:100%;padding:14px;background:#777;color:white;border:0;border-radius:10px;font-weight:bold">' +
         '🔒 APPLY NOW - LOCKED</button>';
     } else if (email) {
       el.innerHTML =
-        '<a class="apply-now" href="mailto:' +
+        '<a class="apply-now" style="display:block;text-align:center;padding:14px;background:#16834b;color:white;border-radius:10px;text-decoration:none;font-weight:bold" href="mailto:' +
         email + '?subject=' + encodeURIComponent(subject) +
         '">📧 APPLY NOW VIA EMAIL</a>';
     } else {
       el.innerHTML =
-        '<button class="apply-now" onclick="alert(' +
-        JSON.stringify('Apply through: ' + destination) +
-        ')">APPLY NOW</button>';
+        '<span style="display:block;padding:12px;background:#16834b;color:white;border-radius:10px;text-align:center;font-weight:bold">' +
+        destination + '</span>';
     }
   });
 }
 
-document.addEventListener('DOMContentLoaded', applyJobsUnlock);
 applyJobsUnlock();
 </script>
+  
