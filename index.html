@@ -231,3 +231,23 @@ applyJobsUnlock();makeEmailsClickable();
 <div class="j"><b>MECHANIC 5. Sign of Hope - Driver-cum-Mechanic - Turkana / Marsabit</b><br>TURKANA / MARSABIT<br><br>QUALIFICATIONS: Cert Vehicle Mechanics, Driving Licence, Auto Electrician advantage<br><br><span class="blur">Email: recruitment@sign-of-hope.org - Subject: Driver-cum-Mechanic Vacancy + Expected Salary | Deadline: Apply ASAP</span></div>
 <div class="j"><b>MECHANIC 6. Regent Automobile - Motor Vehicle Pre-Purchase Inspection Specialist</b><br>NAIROBI / MOMBASA<br><br>QUALIFICATIONS: Diploma Automotive, 5yrs, 3yrs Diagnosis / Inspection<br><br><span class="blur">Email: Patrick@regentautovaluers.co.ke - Subject: Inspection Specialist | Deadline: Apply ASAP</span></div>
 <div class="j"><b>MECHANIC 7. MSVL Group - Senior Technician - Heavy Equipment Service - Excavators / Loaders</b><br>NAIROBI<br><br>QUALIFICATIONS: Diploma Mechanical / Auto, 10yrs, Hydraulics / Engines / Overhaul<br><br><span class="blur">Email: careers@msvlgroup.com - Subject: Senior Technician Heavy Equipment | Deadline: Apply ASAP</span></div>
+<script>
+function unlockJobsList(){var c=document.getElementById('jobsCode').value.trim();if(c==="7788"){var exp=Date.now()+182*24*60*60*1000;localStorage.setItem('niceice_jobs_unlock',exp);applyJobsUnlock();alert('Unlocked! Jobs list access for 6 months.');}else{alert('Wrong code. Pay 100 to Pochi 0724109252 and WhatsApp receipt to get code.');}}
+function applyJobsUnlock(){var exp=localStorage.getItem('niceice_jobs_unlock');var locked=!(exp && Date.now()<parseInt(exp));document.querySelectorAll('.blur').forEach(e=>{if(locked){e.style.filter='blur(6px)';e.style.pointerEvents='none';}else{e.style.filter='none';e.style.pointerEvents='auto';}});var m=document.getElementById('jobs-paywall-msg');if(m && !locked) m.innerHTML='✅ Unlocked - Access until '+new Date(parseInt(exp)).toDateString();}
+function makeEmailsClickable(){
+document.querySelectorAll('.j').forEach(job=>{
+if(job.dataset.fixed) return; job.dataset.fixed="1";
+var html=job.innerHTML;
+// Find Subject: xxx | or <br>
+var subjMatch=html.match(/Subject:\s*([^|<]+)/i);
+var subject=subjMatch?subjMatch[1].trim():"Job Application - Via Roshie Jobs";
+html=html.replace(/([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})/g, function(email){
+return '<a href="mailto:'+email+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent('Hello,\n\nI am applying for '+subject+'. Please find my CV attached.\n\nThank you.')+'" style="background:#22c55e;color:#fff;padding:10px 16px;border-radius:20px;text-decoration:none;font-weight:bold;display:inline-block;margin:6px 0">📧 Tap to Apply via Email</a>';
+});
+// Hide the raw "Email:" label text but keep Subject + Deadline visible
+html=html.replace(/Email:\s*/gi,'APPLY: ');
+job.innerHTML=html;
+});
+}
+applyJobsUnlock();makeEmailsClickable();
+</script>
