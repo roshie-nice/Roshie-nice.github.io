@@ -39,6 +39,13 @@
 function showForm(type){document.getElementById('registerForm').style.display='block';if(type=='seeker') document.getElementById('formTitle').innerText='Roshie Jobs - Register Profile - KES 100 / 6 Months';if(type=='cv') document.getElementById('formTitle').innerText='Roshie Jobs - Order CV Revamp - KES 100';if(type=='employer') document.getElementById('formTitle').innerText='Roshie Jobs - Employer - Unlock 20 Contacts - KES 600';document.getElementById('registerForm').scrollIntoView();}
 function submitRoshie(){var n=document.getElementById('r_name').value;var m=document.getElementById('r_mpesa').value;if(!n || !m){document.getElementById('r_msg').innerText='Please fill name + M-Pesa code';return;}document.getElementById('r_msg').innerText='Thank you '+n+'! Roshie Jobs received your profile. We will confirm '+m+' on WhatsApp 0724109252 in 24-48hrs.';}
 </script>
+  <div style="background:#FFF9C4;padding:14px;border-radius:14px;margin:16px 0">
+⚠️ <b>NOTE:</b> Pay 100 is ONLY for NICE-ICE list, NOT for the job itself. Government jobs are FREE. Never pay anyone for a job.
+</div>
+<div id="jobs-paywall" style="background:#111;color:#fff;padding:18px;border-radius:18px;margin:16px 0;text-align:center">
+<div style="font-size:20px;font-weight:bold">🔒 Pay 100 To View Apply Details</div>
+<div style="background:#fff;color:#000;padding:14px;border-radius:12px;margin:14px 0"><b>LIPA NA M-PESA<br>POCHI LA BIASHARA: 0724109252</b><br>M-Pesa > Lipa Na M-Pesa > Pochi La Biashara > 0724109252 > Amount 100</div>
+<div style="display:flex;gap:8px;justify-content:center"><input id="jobsCode" placeholder="Enter code" style="padding:12px;border-radius:20px;border:0;width:60%;text-align:center"><button onclick="unlockJobsList()" style="background:#22c
 <div style="background:#fff;padding:18px;text-align:center"><b style="font-size:32px">🚌 NICE-ICE JOBS</b><br>All Government + Private Jobs in Kenya - FREE To View</div>
 <div style="background:#eaffea;margin:12px;padding:14px;border-radius:12px;border:2px solid #22c55e;text-align:center">🔓 <b>ALL JOBS BELOW ARE FREE</b><br>View emails + Apply FREE. No code. No payment needed to view jobs.</div>
 <div style="background:#fff;margin:12px;padding:12px;border-radius:14px"><input id="s" oninput="var q=this.value.toLowerCase();var a=document.getElementsByClassName('j');for(var i=0;i<a.length;i++){a[i].style.display=a[i].innerText.toLowerCase().indexOf(q)>-1?'':'none'}" placeholder="Search jobs... Security, Driver, Nurse" style="width:100%;padding:14px;border:2px solid black;border-radius:12px;font-size:16px;box-sizing:border-box"></div>
