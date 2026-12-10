@@ -1,11 +1,8 @@
 <!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>NICE-ICE JOBS</title><style>.j{background:#fff;margin:12px;padding:16px;border-radius:14px}.a,.blur{filter:none}body{font-family:Arial;margin:0;background:#f2f4f8}</style></head><body style="font-family:Arial;margin:0;background:#f2f4f8" id="b">
-<!-- ROSHIE JOBS - TOP NAV - FIXED -->
 <div style="background:white; padding:12px 12px; display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #ddd; position:sticky; top:0; z-index:99;">
   <b style="color:#0a3d2e; font-size:22px; font-weight:900; white-space:nowrap; line-height:1;">Roshie Jobs</b>
   <button onclick="showForm('seeker')" style="background:#0a7a4a; color:white; border:none; padding:10px 14px; border-radius:8px; font-weight:900; font-size:14px; white-space:nowrap;">Register Profile (KES 100)</button>
 </div>
-
-<!-- ROSHIE JOBS - HERO -->
 <div style="background:#0a3d2e; color:white; padding:30px 15px; text-align:center;">
   <p style="background:#14532d; display:block; padding:6px; border-radius:20px; font-size:12px; margin:0 20px;">Backed by Job Seekers & Verified Employers</p>
   <p style="font-size:20px; font-weight:900; letter-spacing:3px; margin:18px 0 0 0; color:#facc15;">🚌 NICE-ICE</p>
@@ -15,8 +12,6 @@
   <button onclick="showForm('cv')" style="background:#facc15; color:black; border:none; padding:14px 18px; border-radius:8px; font-weight:900; font-size:16px; width:100%; margin:5px 0;">Order CV Revamp (KES 100)</button>
   <p style="font-size:11px; margin-top:10px; opacity:0.8;">Payment is for Profile + CV Service only. No job guaranteed.</p>
 </div>
-
-<!-- ROSHIE JOBS - EMPLOYER CV BANK -->
 <div style="padding:20px;">
   <p style="font-size:11px; color:green; margin:0;">FOR RECRUITERS & AGENCIES</p>
   <h2 style="margin:5px 0;">Search Verified Candidate CV Bank</h2>
@@ -24,9 +19,81 @@
   <button onclick="showForm('employer')" style="background:#0a7a4a; color:white; border:none; padding:10px 15px; border-radius:6px;">Unlock 20 Contacts (KES 600)</button>
   <br><br>
   <div style="display:flex; gap:10px;">
-    <div style="border:1px solid #ddd; padding:12px; border-radius:8px; flex:1;">
-      <b>Faith W. (Verified)</b><br><small>Certified Nurse / Caregiver</small><br><small>KRCHN Registered, First Aid certified.</small><br><br>
-      <button onclick="showForm('employer')" style="width:100%; padding:8px;">Unlock Full Profile</button>
-    </div>
-    <div style="border:1px solid #ddd; padding:12px; border-radius:8px; flex:1;">
-      <b>David K. (Verified)</b><br><small>Commercial Driver (BCE)</small><br><small>
+    <div style="border:1px solid #ddd; padding:12px; border-radius:8px; flex:1;"><b>Faith W. (Verified)</b><br><small>Certified Nurse / Caregiver</small><br><small>KRCHN Registered, First Aid certified.</small><br><br><button onclick="showForm('employer')" style="width:100%; padding:8px;">Unlock Full Profile</button></div>
+    <div style="border:1px solid #ddd; padding:12px; border-radius:8px; flex:1;"><b>David K. (Verified)</b><br><small>Commercial Driver (BCE)</small><br><small>Clean 7-year record, defensive driving.</small><br><br><button onclick="showForm('employer')" style="width:100%; padding:8px;">Unlock Full Profile</button></div>
+  </div>
+</div>
+<div id="registerForm" style="display:none; padding:20px; border:2px solid #0a7a4a; border-radius:12px; margin:15px;">
+  <h3 id="formTitle">Register Profile - Roshie Jobs</h3>
+  <p style="font-size:13px;"><b>Step 1:</b> Pay via M-Pesa Send Money to: <b>0724109252 - Roshie Jobs</b><br><b>Step 2:</b> Fill form below with M-Pesa code</p>
+  <input id="r_name" type="text" placeholder="Full Name" style="width:100%; padding:10px; margin:5px 0;">
+  <input id="r_phone" type="text" placeholder="Phone / WhatsApp 07XX" style="width:100%; padding:10px; margin:5px 0;">
+  <input id="r_job" type="text" placeholder="Job you want - e.g Driver, Nurse, Cleaner" style="width:100%; padding:10px; margin:5px 0;">
+  <input id="r_mpesa" type="text" placeholder="M-Pesa Code e.g QK123..." style="width:100%; padding:10px; margin:5px 0;">
+  <button onclick="submitRoshie()" style="background:green; color:white; padding:12px; width:100%; border:none; border-radius:8px; font-weight:bold;">Submit Profile</button>
+  <p id="r_msg" style="font-size:13px; color:green;"></p>
+  <p style="font-size:11px;">By registering you agree: Payment is for profile + CV service. No job guaranteed. WhatsApp us on <b>0724109252</b> for confirmation.</p>
+  <a href="https://wa.me/254724109252?text=Hi%20Roshie%20Jobs%2C%20I%20have%20paid%20for%20profile" style="display:block; text-align:center; background:#25D366; color:white; padding:12px; border-radius:8px; text-decoration:none; font-weight:bold; margin-top:10px;">Confirm on WhatsApp - 0724109252</a>
+</div>
+<script>
+function showForm(type){document.getElementById('registerForm').style.display='block';if(type=='seeker') document.getElementById('formTitle').innerText='Roshie Jobs - Register Profile - KES 100 / 6 Months';if(type=='cv') document.getElementById('formTitle').innerText='Roshie Jobs - Order CV Revamp - KES 100';if(type=='employer') document.getElementById('formTitle').innerText='Roshie Jobs - Employer - Unlock 20 Contacts - KES 600';document.getElementById('registerForm').scrollIntoView();}
+function submitRoshie(){var n=document.getElementById('r_name').value;var m=document.getElementById('r_mpesa').value;if(!n || !m){document.getElementById('r_msg').innerText='Please fill name + M-Pesa code';return;}document.getElementById('r_msg').innerText='Thank you '+n+'! Roshie Jobs received your profile. We will confirm '+m+' on WhatsApp 0724109252 in 24-48hrs.';}
+</script>
+<div style="background:#fff;padding:18px;text-align:center"><b style="font-size:32px">🚌 NICE-ICE JOBS</b><br>All Government + Private Jobs in Kenya - FREE To View</div>
+<div style="background:#eaffea;margin:12px;padding:14px;border-radius:12px;border:2px solid #22c55e;text-align:center">🔓 <b>ALL JOBS BELOW ARE FREE</b><br>View emails + Apply FREE. No code. No payment needed to view jobs.</div>
+<div style="background:#fff;margin:12px;padding:12px;border-radius:14px"><input id="s" oninput="var q=this.value.toLowerCase();var a=document.getElementsByClassName('j');for(var i=0;i<a.length;i++){a[i].style.display=a[i].innerText.toLowerCase().indexOf(q)>-1?'':'none'}" placeholder="Search jobs... Security, Driver, Nurse" style="width:100%;padding:14px;border:2px solid black;border-radius:12px;font-size:16px;box-sizing:border-box"></div>
+<div class="j"><b>GOVT 1. TSC - 20,000 Intern Teachers</b><br><small>ALL KENYA - Deadline 21 Dec 2026 - Stipend 20,000</small><p>QUALIFICATIONS: Diploma Education, C+ KCSE, TSC Registered</p><p class="a">APPLY: TSC Portal tsc.go.ke</p></div>
+<div class="j"><b>GOVT 2. IEBC - 107 Permanent Jobs</b><br><small>ALL KENYA - Deadline 21 Dec 2026</small><p>QUALIFICATIONS: Deputy Director Degree + 8yrs, Election Officer Degree, Asst Elections Officer Diploma, ICT Asst Diploma, Accountant CPA</p><p class="a">APPLY: jobs.iebc.or.ke</p></div>
+<div class="j"><b>GOVT 3. KDF - Cadets / Specialists / Tradesmen</b><br><small>ALL KENYA - Online 12 Dec / Recruits 14-28 Dec</small><p>QUALIFICATIONS: Cadet Degree, Specialist Degree, Tradesmen Cert, Recruit D Plain 18-26 yrs</p><p class="a">APPLY: mod.go.ke - FREE</p></div>
+<div class="j"><b>GOVT 4. Police Constables</b><br><small>ALL SUB-COUNTIES - 10 Dec 2026 8am-5pm</small><p>QUALIFICATIONS: Kenyan ID, 18-28 yrs, KCSE D+ and D+ English/Kiswahili</p><p class="a">APPLY: Sub-County Centre 10 Dec - FREE</p></div>
+<div class="j"><b>GOVT 5. PPRA - 35 Posts</b><br><small>NAIROBI - Deadline 10 Dec 2026 5pm</small><p>QUALIFICATIONS: Compliance Degree, ICT Degree, ICT Asst Diploma, Accounts Diploma CPA1, Driver KCSE + BCE + 4yrs</p><p class="a">APPLY: erp.ppra.go.ke</p></div>
+<div class="j"><b>GOVT 6. KIE - 39 Posts</b><br><small>NAIROBI - Deadline 9 Dec 2026 5pm</small><p>QUALIFICATIONS: Managers Degree + 5yrs, Officers Degree, Drivers KCSE + BCE</p><p class="a">APPLY: kie.co.ke</p></div>
+<div class="j"><b>GOVT 7. National Lottery Board - 37 Posts</b><br><small>NAIROBI - Deadline 21 Dec 2026</small><p>QUALIFICATIONS: Managers Degree + 5yrs, Officers Degree, Drivers KCSE + BCE</p><p class="a">APPLY: nlb.go.ke</p></div>
+<div class="j"><b>GOVT 8. BRS - 28 Posts</b><br><small>NAIROBI - Deadline 4 Jan 2027</small><p>QUALIFICATIONS: Registrar Degree Law/Business + 3yrs, Officer Diploma</p><p class="a">APPLY: brs.go.ke</p></div>
+<div class="j"><b>GOVT 9. KRA - Internship + Pupillage</b><br><small>NAIROBI - Deadline 14 Dec 2026</small><p>QUALIFICATIONS: Internship Degree/Diploma, Pupillage Law Degree</p><p class="a">APPLY: kra.go.ke</p></div>
+<div class="j"><b>GOVT 10. PSC National Internship</b><br><small>ALL KENYA - Deadline 14 Dec 2026</small><p>QUALIFICATIONS: Degree/Diploma Graduates</p><p class="a">APPLY: publicservice.go.ke</p></div>
+<div class="j"><b>GOVT 11. Nakuru County - 153 Health + Water</b><br><small>NAKURU - Deadline 24 Dec 2026</small><p>QUALIFICATIONS: Nurses Diploma NCK, Clinical Officer Diploma, Water Diploma</p><p class="a">APPLY: nakuru.go.ke</p></div>
+<div class="j"><b>GOVT 12. Bukura College - 11 Posts</b><br><small>KAKAMEGA - Deadline 14 Dec 2026</small><p>QUALIFICATIONS: Directors Degree + 5yrs, Lecturers Degree Agriculture</p><p class="a">APPLY: bukura.ac.ke</p></div>
+<div class="j"><b>GOVT 13. UFAA - 10 Jobs</b><br><small>NAIROBI - Deadline 29 Dec 2026</small><p>QUALIFICATIONS: Degree Comms/Compliance/ICT/Finance + 2yrs</p><p class="a">APPLY: ufaa.go.ke</p></div>
+<div class="j"><b>GOVT 14. Sunset Hotel Kisumu - 23 Posts</b><br><small>KISUMU - Deadline 22 Dec 2026</small><p>QUALIFICATIONS: CEO Degree + 8yrs, Managers Degree, Waiters Hotel Cert</p><p class="a">APPLY: Sunset Hotel Kisumu</p></div>
+<div class="j"><b>GOVT 15. EBK Engineers Internship</b><br><small>NAIROBI - Deadline 15 Dec 2026 5pm</small><p>QUALIFICATIONS: Engineering Degree, EBK Graduate</p><p class="a">APPLY: ebk.go.ke</p></div>
+<div class="j"><b>GOVT 16. NDMA CEO - 1 Post</b><br><small>NAIROBI - Deadline 22 Dec 2026</small><p>QUALIFICATIONS: Masters + 10yrs Senior Management</p><p class="a">APPLY: ndma.go.ke</p></div>
+<div class="j"><b>GOVT 17. NCIA - 7 Posts</b><br><small>NAIROBI - Deadline 23 Dec 2026 5pm</small><p>QUALIFICATIONS: Degree Law/ICT/Admin + 2yrs</p><p class="a">APPLY: ncia.or.ke</p></div>
+<div class="j"><b>GOVT 18. Laikipia University - Deputy Registrar</b><br><small>LAIKIPIA - Deadline 31 Dec 2026</small><p>QUALIFICATIONS: Masters + 5yrs Admin</p><p class="a">APPLY: laikipia.ac.ke</p></div>
+<div class="j"><b>PRIVATE 1. Mustard Seed - School Driver</b><br><small>NAIROBI</small><p>QUALIFICATIONS: KCSE, D1 D2 D3, PSV, 5yrs, Good Conduct</p><p class="a">APPLY: admin@mustardseedschools.co.ke - 35,000</p></div>
+<div class="j"><b>PRIVATE 2. Urafiki Carovana - School Bus Driver</b><br><small>NAIROBI - Deadline 15 Dec 2026</small><p>QUALIFICATIONS: KCSE, D3, PSV, Grade Test 1/3, 2yrs</p><p class="a">APPLY: hr@ucschool.ke - 28,000</p></div>
+<div class="j"><b>PRIVATE 3. Mirema - School Driver</b><br><small>NAIROBI</small><p>QUALIFICATIONS: KCSE, D Licence + PSV, 3yrs, Good Conduct</p><p class="a">APPLY: Mirema School - Apply via School</p></div>
+<div class="j"><b>SECURITY 10. Securex - Security Officers</b><br><small>NAIROBI - KENYA</small><p>QUALIFICATIONS: KCSE D Plain, Good Conduct, Security Training, 1yr exp</p><p class="a">APPLY: Securex Careers securex.co.ke / BrighterMonday</p></div>
+<div class="j"><b>SECURITY 11. Securex - Controller / Radio Controller</b><br><small>NAIROBI - Eldoret</small><p>QUALIFICATIONS: Degree IT / Security Management, Diploma Customer Service, 3yrs Call Centre</p><p class="a">APPLY: Securex Careers securex.co.ke</p></div>
+<div class="j"><b>SECURITY 12. KK Security - Patrol Officer</b><br><small>MOMBASA</small><p>QUALIFICATIONS: KCSE D+, Security Training, Patrol Exp, Local Laws</p><p class="a">APPLY: KK Security Careers kksecurity.com</p></div>
+<div class="j"><b>SECURITY 13. 【entity-Wells Fargo¦canonical_name=Wells Fargo】 - Security Guards</b><br><small>NAIROBI - KENYA</small><p>QUALIFICATIONS: KCSE D+, Police Clearance, NSSF, SHA, KRA PIN, Chief Letter, 3 Referees</p><p class="a">APPLY: info@fargo.co.ke</p></div>
+<div class="j"><b>SECURITY 14. Pwani University - Security Guard II Grade 3 - 4 Posts</b><br><small>KILIFI - Pwani</small><p>QUALIFICATIONS: KCSE, Security Training, Good Conduct</p><p class="a">APPLY: Pwani University Portal pwani.ac.ke</p></div>
+<div class="j"><b>DRIVER 1. Tender Care Junior Academy - School Driver</b><br>NAIROBI<br><br>QUALIFICATIONS: KCSE, D Licence + PSV, 5yrs accident-free, Good Conduct<br><br><span class="blur">Email: Tender Care - Apply via School</span></div>
+<div class="j"><b>DRIVER 2. Urafiki Carovana School - School Bus Driver</b><br>NAIROBI<br><br>QUALIFICATIONS: D3 + PSV, 2yrs school driving, Good Conduct, KCSE<br><br><span class="blur">Email: hr@ucschool.ke</span></div>
+<div class="j"><b>DRIVER 3. St Stephen's Kengatuny - School Bus Driver</b><br>AMAGORO<br><br>QUALIFICATIONS: Age 30-45, D1/D2/D3 + PSV, 5yrs, Good Conduct<br><br><span class="blur">Contact: stephensst53@gmail.com | WhatsApp: 0115829496</span></div>
+<div class="j"><b>DRIVER 4. East Park Academy - School Driver</b><br>NAIROBI<br><br>QUALIFICATIONS: D1/D2/D3 + PSV, 3yrs, Good Conduct, Interview Sat 12 Dec 9am<br><br><span class="blur">Email: eastparkjobs@gmail.com | Call: 0701954380</span></div>
+<div class="j"><b>DRIVER 5. Nova Pioneer - School Driver</b><br>ATHI RIVER + TATU<br><br>QUALIFICATIONS: D Licence + PSV, School experience, Good Conduct, Start Jan 2027<br><br><span class="blur">Email: talent.ke@novapioneer.com</span></div>
+<div class="j"><b>DRIVER 6. Mustard Seed International - School Driver</b><br>NAIROBI<br><br>QUALIFICATIONS: 5yrs driving, D1/D2/D3, School vehicle licence<br><br><span class="blur">Email: admin@mustardseedschools.co.ke</span></div>
+<div class="j"><b>DRIVER 7. Kiambu National Polytechnic - Driver x2</b><br>KIAMBU<br><br>QUALIFICATIONS: KCSE, D Licence + PSV, 3yrs, Good Conduct<br><br><span class="blur">Apply: P.O Box - Kiambu Polytechnic | Deadline 22 Dec</span></div>
+<div class="j"><b>DRIVER 8. TARO Links AGENT - School Bus Driver</b><br>SYOKIMAU<br><br>QUALIFICATIONS: KCSE, Licence + PSV, 3yrs, Good Conduct<br><br><span class="blur">Email: jobs@tarolinks.co.ke | Deadline 10 Dec</span></div>
+<div class="j"><b>ACC 5. Accountant - Retail - AGENCY</b><br><small>NAIROBI - Deadline 11 Dec 2026 - 65,000</small><p>QUALIFICATIONS: Degree Accounting/Finance, CPA IV, 4-5yrs, POS + VAT + 【entity-QuickBooks¦canonical_name=QuickBooks】</p><p class="a">APPLY: jobs@corporatestaffing.co.ke - Subject: Accountant – Retail</p></div>
+<div class="j"><b>ACC 6. Accountant - CDL - AGENCY</b><br><small>NAIROBI - Posted 8 Dec 2026</small><p>QUALIFICATIONS: Degree Accounting, CPA Pursuing, 2-3yrs, 【entity-QuickBooks¦canonical_name=QuickBooks】 Mandatory</p><p class="a">APPLY: Career Directions Ltd - CDL Portal</p></div>
+<div class="j"><b>ACC 7. Senior Accountant - CDL - AGENCY</b><br><small>NAIROBI - Posted 8 Dec 2026</small><p>QUALIFICATIONS: Degree Accounting/Finance, CPA(K)/ACCA, 5yrs, Odoo</p><p class="a">APPLY: Career Directions Ltd - CDL Portal</p></div>
+<div class="j"><b>ACC 8. Accountant - Bridge Talent - DIRECT</b><br><small>NAIROBI - Closes 12 Dec 2026</small><p>QUALIFICATIONS: Degree Accounting/Finance, CPA/ACCA, 3-5yrs</p><p class="a">APPLY: Bridge Talent Management Portal</p></div>
+<div class="j"><b>ACC 9. Senior Accountant - FairChain - DIRECT</b><br><small>NAIROBI - On-site - Immediate</small><p>QUALIFICATIONS: CPA-K Completed, Ex-Audit Big 4, Senior Associate / Assistant Manager</p><p class="a">APPLY: people@fairchainworkforce.com - Subject: Senior Accountant Dutch Clients</p></div>
+<div class="j"><b>LEGIT 1. IEBC - ICT Assistant III - 11 Posts</b><br><small>KENYA - Deadline 21 Dec 2026 - FREE - Permanent</small><p>QUALIFICATIONS: Diploma ICT / Computer Science</p><p class="a">APPLY: Portal ONLY - jobs.iebc.or.ke - DO NOT email, DO NOT pay - Enquiries: info@iebc.or.ke</p></div>
+<div class="j"><b>LEGIT 2. IEBC - Deputy Director Corporate Communications - 1 Post</b><br><small>NAIROBI - Deadline 21 Dec 2026 - FREE - Permanent</small><p>QUALIFICATIONS: Degree Communications / PR / Journalism + Masters</p><p class="a">APPLY: Portal ONLY - jobs.iebc.or.ke - Enquiries: info@iebc.or.ke</p></div>
+<div class="j"><b>LEGIT 3. IEBC - Assistant Elections Officer III - 65 Posts</b><br><small>YOUR CONSTITUENCY - Deadline 21 Dec 2026 - FREE - Permanent</small><p>QUALIFICATIONS: Diploma + Must be from that Constituency (ID)</p><p class="a">APPLY: Portal ONLY - jobs.iebc.or.ke - DO NOT pay</p></div>
+<div class="j"><b>LEGIT 4. IEBC - Elections Officer II - 18 Posts</b><br><small>18 CONSTITUENCIES - Deadline 21 Dec 2026 - FREE - Permanent</small><p>QUALIFICATIONS: Degree + Must be from that Constituency (ID)</p><p class="a">APPLY: Portal ONLY - jobs.iebc.or.ke</p></div>
+<div class="j"><b>LEGIT 5. IEBC - Legal Assistant III - 3 Posts</b><br><small>NAIROBI - Deadline 21 Dec 2026 - FREE - Permanent</small><p>QUALIFICATIONS: Diploma Law / Paralegal</p><p class="a">APPLY: Portal ONLY - jobs.iebc.or.ke</p></div>
+<div class="j"><b>LEGIT 6. NCIA - Senior ICT Officer + 5 Others - 7 Posts</b><br><small>NAIROBI - Deadline 23 Dec 2026 at 5pm</small><p>QUALIFICATIONS: Degree ICT / Law / Admin - Check advert for each post</p><p class="a">APPLY: Portal recruitment.ncia.or.ke AND Email hr@ncia.or.ke</p></div>
+<div class="j"><b>LEGIT 7. Living Goods - Regional Communications Manager</b><br><small>NAIROBI - NGO</small><p>QUALIFICATIONS: Degree Communications, 7yrs NGO Experience</p><p class="a">APPLY: Portal livinggoods.applytojob.com - Enquiries: talentacquisition@livinggoods.org</p></div>
+<div class="j"><b>LEGIT 8. Life Care Hospital - Support Services Manager</b><br><small>NAIROBI - Deadline 10 Dec 2026 - URGENT</small><p>QUALIFICATIONS: Bachelor's + 5yrs Facilities / Operations</p><p class="a">APPLY: Email CV + Cover Letter to career@lchafrica.com - Subject: Support Services Manager</p></div>
+<div class="j"><b>LEGIT 9. RCK - Consortium Project Coordinator</b><br><small>KENYA - NGO - Haki House, Kilimani</small><p>QUALIFICATIONS: Degree Project Management / Social Sciences, NGO Experience</p><p class="a">APPLY: Email CV + Cover Letter + Expected Salary + 3 Referees to careers@rckkenya.org - Subject: Application for Consortium Project Coordinator</p></div>
+<div class="j"><b>DRIVER 1. Lizzie Wanyoike - School Drivers</b><br>NAIROBI<br><br>QUALIFICATIONS: D3, Over 35yrs, KCSE D+, 2yrs school<br><br><span class="blur">Email: recruitment@lwps.sc.ke | Deadline: 30 Nov 2026</span></div>
+<div class="j"><b>DRIVER 2. Mustard Seed - School Driver</b><br>NAIROBI<br><br>QUALIFICATIONS: D1/D2/D3, 5yrs, School vehicle licence<br><br><span class="blur">Email: admin@mustardseedschools.co.ke | Deadline: Apply ASAP</span></div>
+<div class="j"><b>DRIVER 3. German School Nairobi - Driver</b><br>NAIROBI<br><br>QUALIFICATIONS: School Bus Driver, Clean record 5yrs, Commercial Licence<br><br><span class="blur">Email: applications@germanschool.co.ke | Deadline: Apply ASAP</span></div>
+<div class="j"><b>DRIVER 4. Mowlem Creek - School Driver</b><br>NAIROBI<br><br>QUALIFICATIONS: School Bus Licence, PSV Badge, Good Conduct<br><br><span class="blur">Email: admin@mowlemcreekpremier.sc.ke | Deadline: Apply ASAP</span></div>
+<div class="j"><b>DRIVER 5. Strathmore University - Driver</b><br>NAIROBI - Madaraka<br><br>QUALIFICATIONS: KCSE, PSV D1 D2 D3, 2yrs<br><br><span class="blur">Email: recruitment@strathmore.edu - Subject: Driver | Deadline: Apply ASAP</span></div>
+<div class="j"><b>DRIVER 6. Haco - Delivery Truck Driver</b><br>NAIROBI<br><br>QUALIFICATIONS: KCSE C+, BCE, 3yrs FMCG Truck<br><br><span class="blur">Email: jobs@haco.co.ke | Deadline: 16 Dec 2026</span></div>
+<div class="j"><b>DRIVER 7. Haco - Hauler Driver</b><br>NAIROBI<br><br>QUALIFICATIONS: KCSE C-, CE, Hauler 
