@@ -39,39 +39,29 @@
 function showForm(type){document.getElementById('registerForm').style.display='block';if(type=='seeker') document.getElementById('formTitle').innerText='Roshie Jobs - Register Profile - KES 100 / 6 Months';if(type=='cv') document.getElementById('formTitle').innerText='Roshie Jobs - Order CV Revamp - KES 100';if(type=='employer') document.getElementById('formTitle').innerText='Roshie Jobs - Employer - Unlock 20 Contacts - KES 600';document.getElementById('registerForm').scrollIntoView();}
 function submitRoshie(){var n=document.getElementById('r_name').value;var m=document.getElementById('r_mpesa').value;if(!n || !m){document.getElementById('r_msg').innerText='Please fill name + M-Pesa code';return;}document.getElementById('r_msg').innerText='Thank you '+n+'! Roshie Jobs received your profile. We will confirm '+m+' on WhatsApp 0724109252 in 24-48hrs.';}
 </script>
-  <div style="background:#FFF9C4;padding:14px;border-radius:14px;margin:16px 0">
-⚠️ <b>NOTE:</b> Pay 100 is ONLY for NICE-ICE list, NOT for the job itself. Government jobs are FREE. Never pay anyone for a job.
-</div>
+<div style="background:#FFF9C4;padding:14px;border-radius:14px;margin:16px 0">⚠️ <b>NOTE:</b> Pay 100 is ONLY for NICE-ICE list, NOT for the job itself. Government jobs are FREE. Never pay anyone for a job.</div>
 <div id="jobs-paywall" style="background:#111;color:#fff;padding:18px;border-radius:18px;margin:16px 0;text-align:center">
 <div style="font-size:20px;font-weight:bold">🔒 Pay 100 To View Apply Details</div>
 <div style="background:#fff;color:#000;padding:14px;border-radius:12px;margin:14px 0"><b>LIPA NA M-PESA<br>POCHI LA BIASHARA: 0724109252</b><br>M-Pesa > Lipa Na M-Pesa > Pochi La Biashara > 0724109252 > Amount 100</div>
-<div style="display:flex;gap:8px;justify-content:center"><input id="jobsCode" placeholder="Enter code" style="padding:12px;border-radius:20px;border:0;width:60%;text-align:center"><button onclick="unlockJobsList()" style="background:#22c
-<div style="background:#fff;padding:18px;text-align:center"><b style="font-size:32px">🚌 NICE-ICE JOBS</b><br>All Government + Private Jobs in Kenya - FREE To View</div>
-<div style="background:#eaffea;margin:12px;padding:14px;border-radius:12px;border:2px solid #22c55e;text-align:center">🔓 <b>ALL JOBS BELOW ARE FREE</b><br>View emails + Apply FREE. No code. No payment needed to view jobs.</div>
-<div style="background:#fff;margin:12px;padding:12px;border-radius:14px"><input id="s" oninput="var q=this.value.toLowerCase();var a=document.getElementsByClassName('j');for(var i=0;i<a.length;i++){a[i].style.display=a[i].innerText.toLowerCase().indexOf(q)>-1?'':'none'}" placeholder="Search jobs... Security, Driver, Nurse" style="width:100%;padding:14px;border:2px solid black;border-radius:12px;font-size:16px;box-sizing:border-box"></div>
+<div style="display:flex;gap:8px;justify-content:center"><input id="jobsCode" placeholder="Enter code" style="padding:12px;border-radius:20px;border:0;width:60%;text-align:center"><button onclick="unlockJobsList()" style="background:#22c55e;color:#fff;border:0;padding:12px 20px;border-radius:20px;font-weight:bold">Unlock</button></div>
+<a href="https://wa.me/254724109252?text=Hi%20I%20paid%20100%20to%20Pochi%200724109252%20for%20jobs%20list" target="_blank"><button style="background:#22c55e;color:#fff;border:0;padding:14px;width:100%;border-radius:14px;margin-top:14px;font-weight:bold;font-size:16px">Get Code via WhatsApp - 100</button></a>
+<div id="jobs-paywall-msg" style="font-size:12px;margin-top:10px;color:#ffcc00">Pay 100 to Pochi 0724109252 then WhatsApp receipt to get your unlock code</div>
 </div>
+<div style="background:#fff;margin:12px;padding:12px;border-radius:14px"><input id="s" oninput="var q=this.value.toLowerCase();var a=document.getElementsByClassName('j');for(var i=0;i<a.length;i++){a[i].style.display=a[i].innerText.toLowerCase().indexOf(q)>-1?'':'none'}" placeholder="Search jobs... Security, Driver, Nurse" style="width:100%;padding:14px;border:2px solid black;border-radius:12px;font-size:16px;box-sizing:border-box"></div>
+
+<div class="j"><b>GOVT 1. TSC - 20,000 Intern Teachers</b><br>ALL KENYA - Deadline 21 Dec 2026 - Stipend 20,000<br><br>QUALIFICATIONS: Diploma Education, C+ KCSE, TSC Registered<br><br>APPLY: <a href="https://tsc.go.ke" target="_blank">TSC Portal tsc.go.ke</a></div>
+<div class="j"><b>GOVT 2. IEBC - 107 Permanent Jobs</b><br>ALL KENYA - Deadline 21 Dec 2026<br><br>QUALIFICATIONS: Deputy Director Degree + 8yrs, Election Officer Degree, Asst Elections Officer Diploma, ICT Asst Diploma, Accountant CPA<br><br>APPLY: <a href="https://jobs.iebc.or.ke" target="_blank">jobs.iebc.or.ke</a></div>
+<div class="j"><b>GOVT 3. KDF - Cadets / Specialists / Tradesmen</b><br>ALL KENYA - Online 12 Dec / Recruits 14-28 Dec<br><br>QUALIFICATIONS: Cadet Degree, Specialist Degree, Tradesmen Cert, Recruit D Plain 18-26 yrs<br><br>APPLY: <a href="https://mod.go.ke" target="_blank">mod.go.ke - FREE</a></div>
+<div class="j"><b>PRIVATE 1. Hotel - Waiter / Cook</b><br>NAIROBI - Deadline 20 Dec 2026<br><br>QUALIFICATIONS: KCSE, Hotel Experience<br><br>APPLY: <span class="blur">hoteljobs@gmail.com</span></div>
+<div class="j"><b>PRIVATE 2. Security Guard</b><br>NAIROBI / MOMBASA - Deadline 22 Dec 2026<br><br>QUALIFICATIONS: KCSE, Physically Fit<br><br>APPLY: <span class="blur">securityjobs@gmail.com</span></div>
+
 <script>
-function unlockJobsList(){
-var c=document.getElementById('jobsCode').value.trim();
-if(c==="7788"){
-var exp=Date.now()+182*24*60*60*1000;
-localStorage.setItem('niceice_jobs_unlock',exp);
-applyJobsUnlock();
-alert('Unlocked! Jobs list access for 6 months.');
-}else{alert('Wrong code. Pay 100 to Pochi 0724109252 and WhatsApp receipt to get code.');}
-}
-function applyJobsUnlock(){
-var exp=localStorage.getItem('niceice_jobs_unlock');
-var locked = !(exp && Date.now()<parseInt(exp));
-document.querySelectorAll('.blur').forEach(e=>{
-if(locked){e.style.filter='blur(6px)';e.style.pointerEvents='none';}
-else{e.style.filter='none';e.style.pointerEvents='auto';}
-});
-var m=document.getElementById('jobs-paywall-msg');
-if(m && !locked) m.innerHTML='✅ Unlocked - Access until '+new Date(parseInt(exp)).toDateString();
-}
-applyJobsUnlock();
+function unlockJobsList(){var c=document.getElementById('jobsCode').value.trim();if(c==="7788"){var exp=Date.now()+182*24*60*60*1000;localStorage.setItem('niceice_jobs_unlock',exp);applyJobsUnlock();alert('Unlocked! Jobs list access for 6 months.');}else{alert('Wrong code. Pay 100 to Pochi 0724109252 and WhatsApp receipt to get code.');}}
+function applyJobsUnlock(){var exp=localStorage.getItem('niceice_jobs_unlock');var locked=!(exp && Date.now()<parseInt(exp));document.querySelectorAll('.blur').forEach(e=>{if(locked){e.style.filter='blur(6px)';e.style.pointerEvents='none';}else{e.style.filter='none';e.style.pointerEvents='auto';}});var m=document.getElementById('jobs-paywall-msg');if(m && !locked) m.innerHTML='✅ Unlocked - Access until '+new Date(parseInt(exp)).toDateString();}
+function makeEmailsClickable(){document.querySelectorAll('.blur').forEach(e=>{var txt=e.textContent.trim();if(txt.includes('@') && !e.dataset.done){e.dataset.done="1";e.innerHTML='<a href="mailto:'+txt+'?subject=Job Application - Via Roshie Jobs&body=Hello,%0A%0AI am applying for this position. Please find my CV attached.%0A%0AThank you." style="background:#22c55e;color:#fff;padding:10px 16px;border-radius:20px;text-decoration:none;font-weight:bold;display:inline-block">📧 Tap to Apply via Email</a>';}});}
+applyJobsUnlock();makeEmailsClickable();
 </script>
+</body></html>
   <div class="j"><b>GOVT 1. TSC - 20,000 Intern Teachers</b><br><small>ALL KENYA - Deadline 21 Dec 2026 - Stipend 20,000</small><p>QUALIFICATIONS: Diploma Education, C+ KCSE, TSC Registered</p><p class="a">APPLY: TSC Portal tsc.go.ke</p></div>
 <div class="j"><b>GOVT 2. IEBC - 107 Permanent Jobs</b><br><small>ALL KENYA - Deadline 21 Dec 2026</small><p>QUALIFICATIONS: Deputy Director Degree + 8yrs, Election Officer Degree, Asst Elections Officer Diploma, ICT Asst Diploma, Accountant CPA</p><p class="a">APPLY: jobs.iebc.or.ke</p></div>
 <div class="j"><b>GOVT 3. KDF - Cadets / Specialists / Tradesmen</b><br><small>ALL KENYA - Online 12 Dec / Recruits 14-28 Dec</small><p>QUALIFICATIONS: Cadet Degree, Specialist Degree, Tradesmen Cert, Recruit D Plain 18-26 yrs</p><p class="a">APPLY: mod.go.ke - FREE</p></div>
