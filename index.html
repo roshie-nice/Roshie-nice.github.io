@@ -35,3 +35,29 @@ function applyJobsUnlock(){var exp=localStorage.getItem('niceice_jobs_unlock');v
 applyJobsUnlock();
 </script>
 </body></html>
+<script>
+// HIDE Apply button when locked, show only when paid
+function applyJobsUnlock2(){
+var exp=localStorage.getItem('niceice_jobs_unlock');
+var locked=!(exp && Date.now()<parseInt(exp));
+document.querySelectorAll('.apply-lock').forEach(function(el){
+if(locked){
+el.style.display='none';
+}else{
+el.style.display='inline-block';
+}
+});
+var m=document.getElementById('jobs-paywall-msg');
+if(m){m.innerHTML=locked?'Pay 100 to Pochi 0724109252 then WhatsApp receipt to get code':'✅ Unlocked - Access until '+new Date(parseInt(exp)).toDateString();}
+}
+// Run after old script
+setTimeout(applyJobsUnlock2, 100);
+setTimeout(applyJobsUnlock2, 500);
+// Make Unlock button also re-run hide/show
+var oldUnlock = window.unlockJobsList;
+window.unlockJobsList = function(){
+var c=document.getElementById('jobsCode').value.trim();
+if(c==="7788"){var exp=Date.now()+182*24*60*60*1000;localStorage.setItem('niceice_jobs_unlock',exp);applyJobsUnlock();setTimeout(applyJobsUnlock2,100);alert('Unlocked! Jobs list access for 6 months.');}
+else{alert('Wrong code. Pay 100 to Pochi 0724109252 and WhatsApp receipt to get code.');}
+};
+</script>
