@@ -585,3 +585,15 @@ applyJobsUnlock();
   document.body.insertBefore(nav, document.body.firstChild);
 })();
       </script>
+<script>
+// LOCK EMAILS - hide email text, show only on Apply tap
+document.querySelectorAll('.j').forEach(function(job){
+  job.innerHTML = job.innerHTML.replace(/APPLY:<\/b>\s*[^<]+/g, 'APPLY:</b> <span style="color:#888">🔒 Locked - Tap Apply Below</span>');
+});
+document.querySelectorAll('.apply-lock').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    var email = btn.getAttribute('data-email');
+    if(email) window.location.href = 'mailto:' + email + '?subject=' + encodeURIComponent(btn.getAttribute('data-subject') || 'Job Application');
+  });
+});
+</script>
