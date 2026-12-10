@@ -251,3 +251,21 @@ job.innerHTML=html;
 }
 applyJobsUnlock();makeEmailsClickable();
 </script>
+  <script>
+// Fix: Unwrap jobs trapped inside blur
+document.querySelectorAll('.blur').forEach(e=>{
+if(e.innerHTML.includes('class="j"') || e.innerText.includes('SECURITY')){
+e.outerHTML=e.innerHTML;
+}
+});
+// Only blur the Apply button, NOT the whole job
+function applyJobsUnlock2(){
+var exp=localStorage.getItem('niceice_jobs_unlock');
+var locked=!(exp && Date.now()<parseInt(exp));
+document.querySelectorAll('.j a[href^="mailto:"]').forEach(a=>{
+if(locked){a.style.filter='blur(6px)';a.style.pointerEvents='none';}
+else{a.style.filter='none';a.style.pointerEvents='auto';}
+});
+}
+applyJobsUnlock2();
+  </script>
