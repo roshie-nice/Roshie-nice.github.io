@@ -564,28 +564,11 @@ applyJobsUnlock();
 <div class="j"><b>LOG - AGENCY 3. CDL - 10 Wheeler / Semi Trailer Driver</b><br>NAIROBI - AGENCY<br><br><b>QUALIFICATION:</b> Valid Heavy Licence, 10 Wheeler / Semi Trailer Experience, Good Conduct<br><b>DEADLINE:</b> Dec 2026 - Apply Early<br><b>APPLY:</b> CDL Portal<br><span class="apply-lock" data-text="Apply on CDL Portal - Truck Driver"></span></div>
 
 <div class="j"><b>LOG - AGENCY 4. Niles HR - Truck Driver</b><br>KENYA - AGENCY<br><br><b>QUALIFICATION:</b> Valid Licence, 3yrs, KCSE, 30yrs+<br><b>DEADLINE:</b> Dec 2026 - Apply Early<br><b>APPLY:</b> info@niles.co.ke | 0727 929 930<br><span class="apply-lock" data-email="info@niles.co.ke" data-subject="Truck Driver - Niles HR"></span></div><script>
-<script>
-(function(){
-  function lockAll(){
-    var expiry = Number(localStorage.getItem('niceice_jobs_unlock') || 0);
-    var locked = Date.now() >= expiry;
 
-    document.querySelectorAll('*').forEach(function(el){
-      if(el.children.length) return;
-      if(!el.textContent.includes('APPLY:')) return;
-      // Save original first time only, so unlock can bring it back
-      if(!el.getAttribute('data-orig')){
-        el.setAttribute('data-orig', el.textContent);
-      }
-      var orig = el.getAttribute('data-orig');
-      if(locked){
-        el.textContent = 'APPLY: 🔒 PAY TO VIEW APPLICATION DETAILS';
-      } else {
-        el.textContent = orig;
-      }
-    });
-  }
-  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', lockAll);
-  else lockAll();
+  <script>
+(function(){
+  var expiry = Number(localStorage.getItem('niceice_jobs_unlock') || 0);
+  if(Date.now() < expiry) return;
+  document.body.innerHTML = document.body.innerHTML.replace(/APPLY:.*?(<br|<\/div|<\/p)/gi, 'APPLY: 🔒 PAY KES 100 TO UNLOCK$1');
 })();
 </script>
