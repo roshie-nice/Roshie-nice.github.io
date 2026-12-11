@@ -559,3 +559,48 @@ applyJobsUnlock();
 <div class="j"><b>LOG - AGENCY 1. TARO Links - Transport Coordinator (Tours & Travel)</b><br>WESTLANDS - AGENCY<br><br><b>QUALIFICATION:</b> Diploma / Certificate Transport / Logistics / Travel & Tourism, 2yrs transport coordination, Tours & Travel<br><b>DEADLINE:</b> 13 Dec 2026<br><b>APPLY:</b> jobs@tarolinks.co.ke<br><span class="apply-lock" data-email="jobs@tarolinks.co.ke" data-subject="Transport Coordinator - TARO Links"></span></div>
 
 <div class="j"><b>LOG - AGENCY 2. Frank Management - Courier Manager</b><br>NAIROBI - AGENCY<br><br><b>QUALIFICATION:</b> Diploma / Degree Logistics / Business Admin, 3yrs courier / logistics / transport ops<br><b>DEADLINE:</b> 18 Dec 2026<br><b>APPLY:</b> Frank Management via MyJobMag<br><span class="apply-lock" data-text="Apply on MyJobMag - Frank Management Courier Manager"></span></div>
+
+  <script>
+function unlockJobsList(){
+  var c=document.getElementById('jobsCode').value.trim();
+  if(c==="7788"){
+    localStorage.setItem('niceice_jobs_unlock', Date.now()+182*24*60*60*1000);
+    applyJobsUnlock();
+    alert('Unlocked! You can now apply.');
+  }else{
+    alert('Wrong code. Pay 100 to Pochi 0724109252 and WhatsApp receipt to get code.');
+  }
+}
+function applyJobsUnlock(){
+  var exp=localStorage.getItem('niceice_jobs_unlock');
+  var locked=!(exp && Date.now()<parseInt(exp));
+  document.querySelectorAll('.j').forEach(function(job){
+    if(job.querySelector('.my-apply-btn')) return;
+    var lockSpan = job.querySelector('.apply-lock');
+    if(!lockSpan) return;
+    var email = lockSpan.getAttribute('data-email') || '';
+    var txt = lockSpan.getAttribute('data-text') || '';
+    var subj = lockSpan.getAttribute('data-subject') || 'Job Application - Via Roshie Jobs';
+    var btn = document.createElement('button');
+    btn.className='my-apply-btn';
+    btn.style.cssText='background:#22c55e;color:#fff;padding:12px 18px;border:0;border-radius:20px;font-weight:bold;width:100%;margin-top:10px';
+    if(locked){
+      btn.textContent='Apply Now';
+      btn.onclick=function(){
+        alert('Pay KES 100 to Pochi 0724109252 to unlock Apply. Then WhatsApp receipt to get code.');
+        document.getElementById('jobs-paywall').scrollIntoView();
+      };
+    }else{
+      btn.textContent='Apply Now - Tap to Apply';
+      btn.onclick=function(){
+        if(email){ window.location.href='mailto:'+email+'?subject='+encodeURIComponent(subj); }
+        else{ alert(txt); }
+      };
+    }
+    job.appendChild(btn);
+  });
+  var m=document.getElementById('jobs-paywall-msg');
+  if(m) m.innerHTML = locked ? 'Enter your code to unlock Apply buttons' : '✅ Unlocked';
+}
+applyJobsUnlock();
+  </script>
