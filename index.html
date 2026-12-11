@@ -559,7 +559,51 @@ applyJobsUnlock();
 <div class="j"><b>LOG - AGENCY 1. TARO Links - Transport Coordinator (Tours & Travel)</b><br>WESTLANDS - AGENCY<br><br><b>QUALIFICATION:</b> Diploma / Certificate Transport / Logistics / Travel & Tourism, 2yrs transport coordination, Tours & Travel<br><b>DEADLINE:</b> 13 Dec 2026<br><b>APPLY:</b> jobs@tarolinks.co.ke<br><span class="apply-lock" data-email="jobs@tarolinks.co.ke" data-subject="Transport Coordinator - TARO Links"></span></div>
 
 <div class="j"><b>LOG - AGENCY 2. Frank Management - Courier Manager</b><br>NAIROBI - AGENCY<br><br><b>QUALIFICATION:</b> Diploma / Degree Logistics / Business Admin, 3yrs courier / logistics / transport ops<br><b>DEADLINE:</b> 18 Dec 2026<br><b>APPLY:</b> Frank Management via MyJobMag<br><span class="apply-lock" data-text="Apply on MyJobMag - Frank Management Courier Manager"></span></div>
-
+<script>
+function unlockJobsList(){
+  var c=document.getElementById('jobsCode').value.trim();
+  if(c==="7788"){
+    var exp=Date.now()+182*24*60*60*1000;
+    localStorage.setItem('niceice_jobs_unlock',exp);
+    applyJobsUnlock();
+    alert('Unlocked! You can now apply.');
+  }else{
+    alert('Wrong code. Pay 100 to Pochi 0724109252 and WhatsApp receipt to get code.');
+  }
+}
+function applyJobsUnlock(){
+  var exp=localStorage.getItem('niceice_jobs_unlock');
+  var locked=!(exp && Date.now()<parseInt(exp));
+  document.querySelectorAll('.j').forEach(function(job){
+    if(!job.getAttribute('data-orig')) job.setAttribute('data-orig', job.innerHTML);
+    var orig = job.getAttribute('data-orig');
+    var temp = document.createElement('div');
+    temp.innerHTML = orig;
+    var lockSpan = temp.querySelector('.apply-lock');
+    if(!lockSpan) return;
+    var email = lockSpan.getAttribute('data-email') || '';
+    var txt = lockSpan.getAttribute('data-text') || '';
+    var subj = lockSpan.getAttribute('data-subject') || 'Job Application - Via Roshie Jobs';
+    var extra = lockSpan.getAttribute('data-extra') || '';
+    // Remove the APPLY: line and the old span, keep title + qualification + deadline only
+    var html = orig.split('<b>APPLY:</b>')[0];
+    var btn = '';
+    if(locked){
+      btn = '<br><button onclick="alert(\'Pay KES 100 to Pochi 0724109252 to unlock Apply. Then WhatsApp receipt to get code.\');document.getElementById(\'jobs-paywall\').scrollIntoView();" style="background:#22c55e;color:#fff;padding:12px 18px;border:0;border-radius:20px;font-weight:bold;width:100%;margin-top:10px">Apply Now</button>';
+    } else {
+      if(email){
+        btn = '<br><a href="mailto:'+email+'?subject='+encodeURIComponent(subj)+'" style="background:#22c55e;color:#fff;padding:12px 18px;border-radius:20px;text-decoration:none;font-weight:bold;display:block;text-align:center;margin-top:10px">Apply Now - Tap to Send Email</a>'+extra;
+      } else {
+        btn = '<br><div style="background:#e8f5e9;padding:12px;border-radius:12px;font-weight:bold;text-align:center;margin-top:10px">'+txt+'</div>';
+      }
+    }
+    job.innerHTML = html + btn;
+  });
+  var m=document.getElementById('jobs-paywall-msg');
+  if(m){m.innerHTML=locked?'Enter your code to unlock Apply buttons':'✅ Unlocked - Access until '+new Date(parseInt(exp)).toDateString();}
+}
+applyJobsUnlock();
+</script>
 <div class="j"><b>LOG - AGENCY 3. CDL - 10 Wheeler / Semi Trailer Driver</b><br>NAIROBI - AGENCY<br><br><b>QUALIFICATION:</b> Valid Heavy Licence, 10 Wheeler / Semi Trailer Experience, Good Conduct<br><b>DEADLINE:</b> Dec 2026 - Apply Early<br><b>APPLY:</b> CDL Portal<br><span class="apply-lock" data-text="Apply on CDL Portal - Truck Driver"></span></div>
 
 <div class="j"><b>LOG - AGENCY 4. Niles HR - Truck Driver</b><br>KENYA - AGENCY<br><br><b>QUALIFICATION:</b> Valid Licence, 3yrs, KCSE, 30yrs+<br><b>DEADLINE:</b> Dec 2026 - Apply Early<br><b>APPLY:</b> info@niles.co.ke | 0727 929 930<br><span class="apply-lock" data-email="info@niles.co.ke" data-subject="Truck Driver - Niles HR"></span></div><script>
