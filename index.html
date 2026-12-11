@@ -569,6 +569,8 @@ applyJobsUnlock();
 (function(){
   var expiry = Number(localStorage.getItem('niceice_jobs_unlock') || 0);
   if(Date.now() < expiry) return;
-  document.body.innerHTML = document.body.innerHTML.replace(/APPLY:.*?(<br|<\/div|<\/p)/gi, 'APPLY: 🔒 PAY KES 100 TO UNLOCK$1');
+  document.querySelectorAll('.j').forEach(function(job){
+    job.innerHTML = job.innerHTML.replace(/APPLY:[\s\S]*?(<br|$)/i, 'APPLY: 🔒 PAY KES 100 TO UNLOCK$1');
+  });
 })();
 </script>
