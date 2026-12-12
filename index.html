@@ -560,7 +560,7 @@ applyJobsUnlock();
 
 <div class="j"><b>LOG - AGENCY 2. Frank Management - Courier Manager</b><br>NAIROBI - AGENCY<br><br><b>QUALIFICATION:</b> Diploma / Degree Logistics / Business Admin, 3yrs courier / logistics / transport ops<br><b>DEADLINE:</b> 18 Dec 2026<br><b>APPLY:</b> Frank Management via MyJobMag<br><span class="apply-lock" data-text="Apply on MyJobMag - Frank Management Courier Manager"></span></div>
 
-  <script>
+<script>
 function unlockJobsList(){
   var c=document.getElementById('jobsCode').value.trim();
   if(c==="7788"){
@@ -575,6 +575,34 @@ function applyJobsUnlock(){
   var exp=localStorage.getItem('niceice_jobs_unlock');
   var locked=!(exp && Date.now()<parseInt(exp));
   document.querySelectorAll('.j').forEach(function(job){
+    // 1. HIDE EMAIL - only wrap the text after APPLY:
+    try{
+      job.querySelectorAll('b').forEach(function(b){
+        if(b.textContent.trim().indexOf('APPLY')===0 && !b.dataset.done){
+          b.dataset.done='1';
+          var n=b.nextSibling;
+          if(n && n.nodeType===3){
+            var wrap=document.createElement('span');
+            wrap.className='apply-email';
+            b.parentNode.insertBefore(wrap, n);
+            wrap.appendChild(n);
+            var ph=document.createElement('span');
+            ph.className='apply-ph';
+            ph.textContent=' Locked - Tap Apply Now to Unlock';
+            ph.style.color='#dc2626';
+            b.parentNode.insertBefore(ph, wrap);
+            // keep refs
+            b._emailWrap=wrap; b._ph=ph;
+          }
+        }
+        // update visibility
+        if(b._emailWrap){
+          b._emailWrap.style.display = locked ? 'none' : 'inline';
+          b._ph.style.display = locked ? 'inline' : 'none';
+        }
+      });
+    }catch(e){}
+    // 2. ADD BUTTON - only once
     if(job.querySelector('.my-apply-btn')) return;
     var lockSpan = job.querySelector('.apply-lock');
     if(!lockSpan) return;
@@ -603,4 +631,4 @@ function applyJobsUnlock(){
   if(m) m.innerHTML = locked ? 'Enter your code to unlock Apply buttons' : '✅ Unlocked';
 }
 applyJobsUnlock();
-  </script>
+</script>
