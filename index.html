@@ -566,55 +566,44 @@ applyJobsUnlock();
     var expiry = Number(localStorage.getItem('niceice_jobs_unlock') || 0);
     var locked = Date.now() >= expiry;
 
-    // 1. Lock APPLY: line - like in your screenshot
-    document.querySelectorAll('*').forEach(function(el){
-      if(el.children.length > 0) return;
-      var t = el.textContent || '';
-      if(!t.includes('APPLY:')) return;
-      if(!el.getAttribute('data-orig-apply')) el.setAttribute('data-orig-apply', el.innerHTML);
+    // Lock inside job boxes - keep QUALIFICATION, only change APPLY part
+    document.querySelectorAll('div, p, li').forEach(function(box){
+      if(box.querySelectorAll('div').length > 0) return; // only smallest boxes
+      var html = box.innerHTML;
+      if(!html.includes('APPLY:')) return;
+      if(!box.getAttribute('data-orig-html')) box.setAttribute('data-orig-html', html);
+
+      var orig = box.getAttribute('data-orig-html');
       if(locked){
-        el.innerHTML = 'APPLY: <span style="color:#dc2626">Locked - Tap Apply Now to Unlock</span>';
+        // 1. Replace APPLY: ... up to <br> or end with locked text
+        var lockedHtml = orig.replace(/APPLY:\s*.*?(<br\s*\/?>|$)/i, 'APPLY: <span style="color:#dc2626">Locked - Tap Apply Now to Unlock</span>$1');
+        // 2. Also hide any email left anywhere in this box
+        lockedHtml = lockedHtml.replace(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g, '🔒 Locked');
+        box.innerHTML = lockedHtml;
       } else {
-        el.innerHTML = el.getAttribute('data-orig-apply');
+        box.innerHTML = orig;
       }
     });
 
-    // 2. Fix Apply Now buttons
+    // Fix Apply Now buttons - when locked, ask for code, don't open email
     document.querySelectorAll('a, button').forEach(function(btn){
-      var txt = btn.textContent.toLowerCase();
-      if(!txt.includes('apply now') && !txt.includes('tap to apply')) return;
-
-      // Save original link once
-      if(!btn.getAttribute('data-orig-href') && btn.getAttribute('href')){
-        btn.setAttribute('data-orig-href', btn.getAttribute('href'));
-      }
+      if(!btn.textContent.toLowerCase().includes('apply now')) return;
+      if(!btn.getAttribute('data-orig-href') && btn.getAttribute('href')) btn.setAttribute('data-orig-href', btn.getAttribute('href'));
       if(locked){
         btn.removeAttribute('href');
         btn.style.display = 'block';
         btn.onclick = function(e){
           e.preventDefault();
-          var code = prompt('This job is locked. Pay 100 to Pochi 0724109252 then enter code:');
+          var code = prompt('Locked. Pay 100 to Pochi 0724109252 then enter code:');
           if(code && code.trim() === '7788'){
             localStorage.setItem('niceice_jobs_unlock', Date.now() + 182*24*60*60*1000);
             location.reload();
-          } else if(code){
-            alert('Wrong code. WhatsApp receipt to get code.');
-          }
+          } else if(code){ alert('Wrong code. WhatsApp receipt to get code.'); }
           return false;
         };
       } else {
         btn.onclick = null;
         if(btn.getAttribute('data-orig-href')) btn.setAttribute('href', btn.getAttribute('data-orig-href'));
-      }
-    });
-
-    // 3. Hide any raw email still showing outside APPLY line
-    document.querySelectorAll('*').forEach(function(el){
-      if(el.children.length > 0) return;
-      var t = el.textContent || '';
-      if(t.includes('@') && !t.includes('APPLY:')){
-        if(!el.getAttribute('data-orig-email')) el.setAttribute('data-orig-email', t);
-        el.textContent = locked ? el.getAttribute('data-orig-email').replace(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g, '🔒 Locked') : el.getAttribute('data-orig-email');
       }
     });
   }
