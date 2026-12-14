@@ -566,36 +566,55 @@ applyJobsUnlock();
     var expiry = Number(localStorage.getItem('niceice_jobs_unlock') || 0);
     var locked = Date.now() >= expiry;
 
-    // 1. Hide emails in TEXT - walk every text piece
-    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
-    var nodes = [];
-    while(walker.nextNode()) nodes.push(walker.currentNode);
-    nodes.forEach(function(n){
-      var t = n.nodeValue;
-      if(!t) return;
-      // Save original once
-      if(!n._orig) n._orig = t;
+    // 1. Lock APPLY: line - like in your screenshot
+    document.querySelectorAll('*').forEach(function(el){
+      if(el.children.length > 0) return;
+      var t = el.textContent || '';
+      if(!t.includes('APPLY:')) return;
+      if(!el.getAttribute('data-orig-apply')) el.setAttribute('data-orig-apply', el.innerHTML);
       if(locked){
-        // If this text has an email, replace email with LOCKED
-        if(n._orig.includes('@')){
-          n.nodeValue = n._orig.replace(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g, '🔒 PAY 100 TO VIEW');
-        }
-        // If this text has APPLY: + portal / link text, lock it too
-        if(n._orig.includes('APPLY:')){
-          // Keep APPLY: but hide what comes after
-          n.nodeValue = 'APPLY: 🔒 PAY 100 TO VIEW';
-        }
+        el.innerHTML = 'APPLY: <span style="color:#dc2626">Locked - Tap Apply Now to Unlock</span>';
       } else {
-        n.nodeValue = n._orig;
+        el.innerHTML = el.getAttribute('data-orig-apply');
       }
     });
 
-    // 2. Hide Apply buttons + hide mailto links
+    // 2. Fix Apply Now buttons
     document.querySelectorAll('a, button').forEach(function(btn){
       var txt = btn.textContent.toLowerCase();
-      var href = (btn.getAttribute('href')||'').toLowerCase();
-      if(txt.includes('apply') || href.includes('mailto:')){
-        btn.style.display = locked ? 'none' : '';
+      if(!txt.includes('apply now') && !txt.includes('tap to apply')) return;
+
+      // Save original link once
+      if(!btn.getAttribute('data-orig-href') && btn.getAttribute('href')){
+        btn.setAttribute('data-orig-href', btn.getAttribute('href'));
+      }
+      if(locked){
+        btn.removeAttribute('href');
+        btn.style.display = 'block';
+        btn.onclick = function(e){
+          e.preventDefault();
+          var code = prompt('This job is locked. Pay 100 to Pochi 0724109252 then enter code:');
+          if(code && code.trim() === '7788'){
+            localStorage.setItem('niceice_jobs_unlock', Date.now() + 182*24*60*60*1000);
+            location.reload();
+          } else if(code){
+            alert('Wrong code. WhatsApp receipt to get code.');
+          }
+          return false;
+        };
+      } else {
+        btn.onclick = null;
+        if(btn.getAttribute('data-orig-href')) btn.setAttribute('href', btn.getAttribute('data-orig-href'));
+      }
+    });
+
+    // 3. Hide any raw email still showing outside APPLY line
+    document.querySelectorAll('*').forEach(function(el){
+      if(el.children.length > 0) return;
+      var t = el.textContent || '';
+      if(t.includes('@') && !t.includes('APPLY:')){
+        if(!el.getAttribute('data-orig-email')) el.setAttribute('data-orig-email', t);
+        el.textContent = locked ? el.getAttribute('data-orig-email').replace(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g, '🔒 Locked') : el.getAttribute('data-orig-email');
       }
     });
   }
@@ -604,12 +623,12 @@ applyJobsUnlock();
     var c = document.getElementById('jobsCode').value.trim();
     if(c === "7788"){
       localStorage.setItem('niceice_jobs_unlock', Date.now() + 182*24*60*60*1000);
-      lockJobs(); alert('Unlocked for 6 months!');
+      location.reload();
     } else { alert('Wrong code. Pay 100 to Pochi 0724109252'); }
   };
 
+  setInterval(lockJobs, 1000);
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', lockJobs);
   else lockJobs();
-  setTimeout(lockJobs, 1000);
 })();
 </script>
