@@ -566,21 +566,40 @@ applyJobsUnlock();
     var expiry = Number(localStorage.getItem('niceice_jobs_unlock') || 0);
     var locked = Date.now() >= expiry;
 
-    document.querySelectorAll('*').forEach(function(el){
-      if(el.children.length) return;
-      if(!el.textContent.includes('APPLY:')) return;
-      if(!el.getAttribute('data-orig')) el.setAttribute('data-orig', el.textContent);
-      el.textContent = locked ? 'APPLY: 🔒 PAY 100 TO VIEW' : el.getAttribute('data-orig');
+    // 1. Hide emails in TEXT - walk every text piece
+    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+    var nodes = [];
+    while(walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(function(n){
+      var t = n.nodeValue;
+      if(!t) return;
+      // Save original once
+      if(!n._orig) n._orig = t;
+      if(locked){
+        // If this text has an email, replace email with LOCKED
+        if(n._orig.includes('@')){
+          n.nodeValue = n._orig.replace(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g, '🔒 PAY 100 TO VIEW');
+        }
+        // If this text has APPLY: + portal / link text, lock it too
+        if(n._orig.includes('APPLY:')){
+          // Keep APPLY: but hide what comes after
+          n.nodeValue = 'APPLY: 🔒 PAY 100 TO VIEW';
+        }
+      } else {
+        n.nodeValue = n._orig;
+      }
     });
 
-    // Hide any Apply buttons too
+    // 2. Hide Apply buttons + hide mailto links
     document.querySelectorAll('a, button').forEach(function(btn){
-      var t = btn.textContent.toLowerCase();
-      if(t.includes('apply now') || t.includes('tap to apply')){
+      var txt = btn.textContent.toLowerCase();
+      var href = (btn.getAttribute('href')||'').toLowerCase();
+      if(txt.includes('apply') || href.includes('mailto:')){
         btn.style.display = locked ? 'none' : '';
       }
     });
   }
+
   window.unlockJobsList = function(){
     var c = document.getElementById('jobsCode').value.trim();
     if(c === "7788"){
@@ -588,8 +607,9 @@ applyJobsUnlock();
       lockJobs(); alert('Unlocked for 6 months!');
     } else { alert('Wrong code. Pay 100 to Pochi 0724109252'); }
   };
+
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', lockJobs);
   else lockJobs();
-  setTimeout(lockJobs, 800);
+  setTimeout(lockJobs, 1000);
 })();
 </script>
