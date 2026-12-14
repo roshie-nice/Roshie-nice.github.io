@@ -565,15 +565,21 @@ applyJobsUnlock();
   function lockJobs(){
     var expiry = Number(localStorage.getItem('niceice_jobs_unlock') || 0);
     var locked = Date.now() >= expiry;
+
     document.querySelectorAll('*').forEach(function(el){
       if(el.children.length) return;
       if(!el.textContent.includes('APPLY:')) return;
       if(!el.getAttribute('data-orig')) el.setAttribute('data-orig', el.textContent);
-      var orig = el.getAttribute('data-orig');
-      el.textContent = locked ? 'APPLY: 🔒 PAY TO VIEW APPLICATION DETAILS' : orig;
+      el.textContent = locked ? 'APPLY: 🔒 PAY 100 TO VIEW' : el.getAttribute('data-orig');
     });
-    var msg = document.getElementById('jobs-paywall-msg');
-    if(msg) msg.innerHTML = locked ? 'Pay 100 to Pochi 0724109252 then WhatsApp receipt to get code' : '✅ Unlocked';
+
+    // Hide any Apply buttons too
+    document.querySelectorAll('a, button').forEach(function(btn){
+      var t = btn.textContent.toLowerCase();
+      if(t.includes('apply now') || t.includes('tap to apply')){
+        btn.style.display = locked ? 'none' : '';
+      }
+    });
   }
   window.unlockJobsList = function(){
     var c = document.getElementById('jobsCode').value.trim();
@@ -584,5 +590,6 @@ applyJobsUnlock();
   };
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', lockJobs);
   else lockJobs();
+  setTimeout(lockJobs, 800);
 })();
 </script>
