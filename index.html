@@ -59,46 +59,65 @@ body{background:#f2f2f2;color:#111;padding-bottom:40px}
 <script>
 var unlocked=localStorage.getItem('roshie_unlocked')==='yes';
 var G=[
-["D","DIRECT COMPANY JOBS - ACCOUNTING",[
-["ACC - DIRECT 1. Sunset Hotel Kisumu - Accounts Assistant","KISUMU - DIRECT","Diploma Accounting / Finance, 3yrs","22 Dec 2026","hr@sunsetkisumu.co.ke"],
-["ACC - DIRECT 2. Sucafina - Accountant / General Ledger","NAIROBI - DIRECT","Degree Accounting, CPA, 5yrs","Dec 2026","Sucafina Careers Portal"],
-["ACC - DIRECT 3. Shamba Pride - Accounts & Finance Officer","NAIROBI - DIRECT","Degree Finance / Accounting, CPA, NSSF / SHA advantage","24 Dec 2026","hr@shambapride.co.ke"],
-["ACC - DIRECT 4. Virtualpay - Senior Accountant","NAIROBI - DIRECT","Degree Finance, CPA Part 1+, 2yrs, FMCG advantage","11 Dec 2026","careers@virtualpay.co.ke"],
-["ACC - DIRECT 5. Haco Industries - Accounts Assistant (Treasury)","NAIROBI - DIRECT","Degree Finance, CPA Part 1, 2yrs, FMCG advantage","21 Dec 2026","hr@haco.co.ke"]]],
-["D","DIRECT COMPANY JOBS - COMPANY DRIVERS",[
-["CDRIVER - DIRECT 1. CIMMYT - Driver (Locally Recruited)","NAIROBI - DIRECT","KCSE, 3yrs manual car, Defensive Driving","Dec 2026","CIMMYT Careers Portal"],
-["CDRIVER - DIRECT 2. Haco Industries - Delivery Truck Driver","NAIROBI - DIRECT","KCSE, BCE Licence, Good Conduct","16 Dec 2026","hr@haco.co.ke"],
-["CDRIVER - DIRECT 3. Family Media - Driver","NAIROBI - DIRECT","Licence + PSV, 10yrs clean, Manual","11 Dec 2026","hr@familymedia.co.ke"],
-["CDRIVER - DIRECT 4. Powerstar Supermarket - Truck Driver","NAIROBI - DIRECT","Heavy Licence, 10yrs truck driving","12 Dec 2026","hr@powerstar.co.ke"],
-["CDRIVER - DIRECT 5. Twyford Tile - Heavy Commercial Truck Driver","KAJIADO - DIRECT","CE Licence, 3yrs prime mover","Dec 2026","hr@twyford.co.ke"],
-["CDRIVER - DIRECT 6. Fayhope Transport - Driver","KAREN - HARDY - DIRECT","Licence + NTSA Badge, Good Conduct","Open interviews 10-11 Dec 2026","Fayhope Business Centre, Karen Hardy, 9am"],
-["CDRIVER - DIRECT 7. Doshi Group - Executive Driver","NAIROBI - DIRECT","BCE Licence, Defensive Driving, 3yrs","Dec 2026","hr@doshigroup.co.ke"]]],
-["A","AGENCY JOBS - DRIVERS",[
-["CDRIVER - AGENCY 1. Corporate Staffing - Corporate Driver","NAIROBI - AGENCY - 40,000","KCSE, Licence, 3yrs, Nairobi Routes","Dec 2026","info@corporatestaffing.co.ke"],
-["CDRIVER - AGENCY 2. Bridge Talent - Canter Driver","NAIROBI - AGENCY - 30,000","KCSE, B/C1/C Licence, 7yrs Canter","26 Dec 2026","info@bridgetalent.co.ke"],
-["CDRIVER - AGENCY 3. CDL - Semi Trailer Driver","NAIROBI - AGENCY","CE Licence, Semi Trailer Experience","Dec 2026","CDL Portal"],
-["CDRIVER - AGENCY 4. CDL - 10 Wheeler Tata Truck Driver","NAIROBI - AGENCY","Heavy Licence, 10 Wheeler Experience","Dec 2026","CDL Portal"],
-["CDRIVER - AGENCY 5. Accurex - Driver","NAIROBI - AGENCY","KCSE, Licence, 3yrs corporate","Dec 2026","info@accurex.co.ke"],
-["CDRIVER - AGENCY 6. Dynamic Talent - Hotel Driver","NAIROBI - AGENCY","Licence, Hotel Driving Experience","Dec 2026","info@dynamictalent.co.ke"]]],
-["D","DIRECT COMPANY JOBS - ICT",[
-["ICT - DIRECT 1. Co-operative Bank - ICT Risk Officer","NAIROBI - DIRECT","Degree IT / Info Security, CISA / CISM / CEH, 5yrs","18 Dec 2026","Co-op Bank Careers Portal"],
-["ICT - DIRECT 2. Jambojet - Information Systems Officer","NAIROBI - DIRECT","Degree CS / IT, 3yrs Network Admin","20 Dec 2026","Jambojet Careers Portal"],
-["ICT - DIRECT 3. Jambojet - Cyber Security Officer","NAIROBI - DIRECT","Degree CS / IT / Cyber Security, 3yrs","20 Dec 2026","Jambojet Careers Portal"],
-["ICT - DIRECT 4. Tender Kenya - IT System Administrator","NAIROBI - DIRECT","Degree IT / CS, 3yrs, Office 365, Server & CCTV","Dec 2026","hr@tenderkenya.co.ke"]]],
-["A","AGENCY JOBS - ACCOUNTING",[
-["ACC - AGENCY 1. Career Directions - Accountant","NAIROBI - AGENCY","CPA, 3yrs, Excel, SAP, Payroll","Dec 2026","info@careerdirections.co.ke"],
-["ACC - AGENCY 2. Emerge Egress - Accountant","NAIROBI - AGENCY","Degree Accounting, CPA, 3yrs","Dec 2026","info@emergeegress.co.ke"],
-["ACC - AGENCY 3. Adept Systems - Accountant","NAIROBI - AGENCY","Degree Accounting, CPA, 2yrs","Dec 2026","hr@adept.co.ke"],
-["ACC - AGENCY 4. Corporate Staffing - Accountant (FMCG)","NAIROBI - AGENCY","Degree Accounting, CPA(K), 3yrs","Dec 2026","info@corporatestaffing.co.ke"],
-["ACC - AGENCY 5. Corporate Staffing - Accountant (Healthcare)","NAIROBI - AGENCY","Degree Accounting, CPA(K), 3yrs","Dec 2026","info@corporatestaffing.co.ke"]]],
-["D","DIRECT SCHOOL JOBS - SCHOOL DRIVERS",[
-["DRIVER - DIRECT 1. Mustard Seed School - School Bus Driver","KIBWEZI - DIRECT","Licence + PSV, 5yrs, Defensive Driving","Dec 2026","info@mustardseed.ac.ke"],
-["DRIVER - DIRECT 2. Nova Pioneer - School Bus Driver (Athi River)","ATHI RIVER - DIRECT","BCE Licence, PSV, 5yrs, Auto-Mechanic","Dec 2026","Nova Pioneer Careers Portal"],
-["DRIVER - DIRECT 3. Nova Pioneer - School Bus Driver (Tatu)","TATU - DIRECT","BCE Licence, PSV, 5yrs","Dec 2026","Nova Pioneer Careers Portal"],
-["DRIVER - DIRECT 4. St Stephens - School Driver","NAIROBI - DIRECT","Licence + PSV, 3yrs School Transport","Dec 2026","info@ststephens.ac.ke"],
-["DRIVER - DIRECT 5. Urafiki Carovana - School Driver","NAIROBI - DIRECT","Licence + PSV, 3yrs","Dec 2026","info@urafiki.ac.ke"],
-["DRIVER - DIRECT 6. Mirema School - School Driver","NAIROBI - DIRECT","Licence + PSV, 3yrs","Dec 2026","info@mirema.ac.ke"],
-["DRIVER - DIRECT 7. Emurua Dikirr - School Driver","NAROK - DIRECT","Licence + PSV, 3yrs","Dec 2026","info@emurua.ac.ke"]]],
-["A","AGENCY JOBS - SCHOOL DRIVERS",[
-["DRIVER - AGENCY 1. Reeds Africa - School Bus Driver","NAIROBI - AGENCY","Licence + PSV, 5yrs School Bus","Dec 2026","info@reedsafrica.co.ke"],
-["DRIVER - AGENCY 2. Corporate Staffing - School Driver","NAIROBI - AGENCY","Licence + PSV, 3yrs","Dec 2026","info@corporatestaffing.co
+  <!-- PART 2 - JOBS - PASTE RIGHT AFTER PART 1 -->
+
+<div class="bar-direct">📗 DIRECT COMPANY JOBS - ACCOUNTING</div>
+<div class="job"><b>ACC - DIRECT 1. Sunset Hotel Kisumu - Accounts Assistant</b><br>KISUMU - DIRECT<br><br>QUALIFICATION: Diploma Accounting / Finance, 3yrs<br>DEADLINE: 22 Dec 2026<br><button class="apply" onclick="viewDetails(this)">Apply Now</button><div class="details">📧 Apply: hr@sunsetkisumu.co.ke</div></div>
+<div class="job"><b>ACC - DIRECT 2. Sucafina - Accountant / General Ledger</b><br>NAIROBI - DIRECT<br><br>QUALIFICATION: Degree Accounting, CPA, 5yrs<br>DEADLINE: Dec 2026<br><button class="apply" onclick="viewDetails(this)">Apply Now</button><div class="details">📧 Apply: Sucafina Careers Portal</div></div>
+<div class="job"><b>ACC - DIRECT 3. Shamba Pride - Accounts &amp; Finance Officer</b><br>NAIROBI - DIRECT<br><br>QUALIFICATION: Degree Finance / Accounting, CPA, NSSF / SHA advantage<br>DEADLINE: 24 Dec 2026<br><button class="apply" onclick="viewDetails(this)">Apply Now</button><div class="details">📧 Apply: hr@shambapride.co.ke</div></div>
+<div class="job"><b>ACC - DIRECT 4. Virtualpay - Senior Accountant</b><br>NAIROBI - DIRECT<br><br>QUALIFICATION: Degree Finance, CPA Part 1+, 2yrs, FMCG advantage<br>DEADLINE: 11 Dec 2026<br><button class="apply" onclick="viewDetails(this)">Apply Now</button><div class="details">📧 Apply: careers@virtualpay.co.ke</div></div>
+<div class="job"><b>ACC - DIRECT 5. Haco Industries - Accounts Assistant (Treasury)</b><br>NAIROBI - DIRECT<br><br>QUALIFICATION: Degree Finance, CPA Part 1, 2yrs, FMCG advantage<br>DEADLINE: 21 Dec 2026<br><button class="apply" onclick="viewDetails(this)">Apply Now</button><div class="details">📧 Apply: hr@haco.co.ke</div></div>
+
+<div class="bar-direct">📗 DIRECT COMPANY JOBS - COMPANY DRIVERS</div>
+<div class="job"><b>CDRIVER - DIRECT 1. CIMMYT - Driver</b><br>NAIROBI - DIRECT<br><br>QUALIFICATION: KCSE, 3yrs manual car, Defensive Driving<br>DEADLINE: Dec 2026<br><button class="apply" onclick="viewDetails(this)">Apply Now</button><div class="details">📧 Apply: CIMMYT Careers Portal</div></div>
+<div class="job"><b>CDRIVER - DIRECT 2. Haco Industries - Delivery Truck Driver</b><br>NAIROBI - DIRECT<br><br>QUALIFICATION: KCSE, BCE Licence, Good Conduct<br>DEADLINE: 16 Dec 2026<br><button class="apply" onclick="viewDetails(this)">Apply Now</button><div class="details">📧 Apply: hr@haco.co.ke</div></div>
+<div class="job"><b>CDRIVER - DIRECT 3. Family Media - Driver</b><br>NAIROBI - DIRECT<br><br>QUALIFICATION: Licence + PSV, 10yrs clean, Manual<br>DEADLINE: 11 Dec 2026<br><button class="apply" onclick="viewDetails(this)">Apply Now</button><div class="details">📧 Apply: hr@familymedia.co.ke</div></div>
+<div class="job"><b>CDRIVER - DIRECT 4. Powerstar Supermarket - Truck Driver</b><br>NAIROBI - DIRECT<br><br>QUALIFICATION: Heavy Licence, 10yrs truck driving<br>DEADLINE: 12 Dec 2026<br><button class="apply" onclick="viewDetails(this)">Apply Now</button><div class="details">📧 Apply: hr@powerstar.co.ke</div></div>
+<div class="job"><b>CDRIVER - DIRECT 5. Twyford Tile - Heavy Commercial Truck Driver</b><br>KAJIADO - DIRECT<br><br>QUALIFICATION: CE Licence, 3yrs prime mover<br>DEADLINE: Dec 2026<br><button class="apply" onclick="viewDetails(this)">Apply Now</button><div class="details">📧 Apply: hr@twyford.co.ke</div></div>
+<div class="job"><b>CDRIVER - DIRECT 6. Fayhope Transport - Driver</b><br>KAREN - HARDY - DIRECT<br><br>QUALIFICATION: Licence + NTSA Badge, Good Conduct<br>DEADLINE: Open interviews 10-11 Dec 2026<br><button class="apply" onclick="viewDetails(this)">Apply Now</button><div class="details">📍 Walk-in: Fayhope Business Centre, Karen Hardy, 9am</div></div>
+<div class="job"><b>CDRIVER - DIRECT 7. Doshi Group - Executive Driver</b><br>NAIROBI - DIRECT<br><br>QUALIFICATION: BCE Licence, Defensive Driving, 3yrs<br>DEADLINE: Dec 2026<br><button class="apply" onclick="viewDetails(this)">Apply Now</button><div class="details">📧 Apply: hr@doshigroup.co.ke</div></div>
+
+<div class="bar-agency">🧡 AGENCY JOBS - DRIVERS</div>
+<div class="job"><b>CDRIVER - AGENCY 1. Corporate Staffing - Corporate Driver</b><br>NAIROBI - AGENCY - 40,000<br><br>QUALIFICATION: KCSE, Licence, 3yrs, Nairobi Routes<br>DEADLINE: Dec 2026<br><button class="apply" onclick="viewDetails(this)">Apply Now</button><div class="details">📧 Apply: info@corporatestaffing.co.ke</div></div>
+<div class="job"><b>CDRIVER - AGENCY 2. Bridge Talent - Canter Driver</b><br>NAIROBI - AGENCY - 30,000<br><br>QUALIFICATION: KCSE, B/C1/C Licence, 7yrs Canter<br>DEADLINE: 26 Dec 2026<br><button class="apply" onclick="viewDetails(this)">Apply Now</button><div class="details">📧 Apply: info@bridgetalent.co.ke</div></div>
+<div class="job"><b>CDRIVER - AGENCY 3. CDL - Semi Trailer Driver</b><br>NAIROBI - AGENCY<br><br>QUALIFICATION: CE Licence, Semi Trailer Experience<br>DEADLINE: Dec 2026<br><button class="apply" onclick="viewDetails(this)">Apply Now</button><div class="details">📧 Apply: CDL Portal</div></div>
+<div class="job"><b>CDRIVER - AGENCY 4. CDL - 10 Wheeler Tata Truck Driver</b><br>NAIROBI - AGENCY<br><br>QUALIFICATION: Heavy Licence, 10 Wheeler Experience<br>DEADLINE: Dec 2026<br><button class="apply" onclick="viewDetails(this)">Apply Now</button><div class="details">📧 Apply: CDL Portal</div></div>
+<div class="job"><b>CDRIVER - AGENCY 5. Accurex - Driver</b><br>NAIROBI - AGENCY<br><br>QUALIFICATION: KCSE, Licence, 3yrs corporate<br>DEADLINE: Dec 2026<br><button class="apply" onclick="viewDetails(this)">Apply Now</button><div class="details">📧 Apply: info@accurex.co.ke</div></div>
+<div class="job"><b>CDRIVER - AGENCY 6. Dynamic Talent - Hotel Driver</b><br>NAIROBI - AGENCY<br><br>QUALIFICATION: Licence, Hotel Driving Experience<br>DEADLINE: Dec 2026<br><button class="apply" onclick="viewDetails(this)">Apply Now</button><div class="details">📧 Apply: info@dynamictalent.co.ke</div></div>
+
+<div class="bar-direct">📗 DIRECT COMPANY JOBS - ICT</div>
+<div class="job"><b>ICT - DIRECT 1. Co-operative Bank - ICT Risk Officer</b><br>NAIROBI - DIRECT<br><br>QUALIFICATION: Degree IT / Info Security, CISA / CISM / CEH, 5yrs<br>DEADLINE: 18 Dec 2026<br><button class="apply" onclick="viewDetails(this)">Apply Now</button><div class="details">📧 Apply: Co-op Bank Careers Portal</div></div>
+<div class="job"><b>ICT - DIRECT 2. Jambojet - Information Systems Officer</b><br>NAIROBI - DIRECT<br><br>QUALIFICATION: Degree CS / IT, 3yrs Network Admin<br>DEADLINE: 20 Dec 2026<br><button class="apply" onclick="viewDetails(this)">Apply Now</button><div class="details">📧 Apply: Jambojet Careers Portal</div></div>
+<div class="job"><b>ICT - DIRECT 3. Jambojet - Cyber Security Officer</b><br>NAIROBI - DIRECT<br><br>QUALIFICATION: Degree CS / IT / Cyber Security, 3yrs<br>DEADLINE: 20 Dec 2026<br><button class="apply" onclick="viewDetails(this)">Apply Now</button><div class="details">📧 Apply: Jambojet Careers Portal</div></div>
+<div class="job"><b>ICT - DIRECT 4. Tender Kenya - IT System Administrator</b><br>NAIROBI - DIRECT<br><br>QUALIFICATION: Degree IT / CS, 3yrs, Office 365, Server &amp; CCTV<br>DEADLINE: Dec 2026<br><button class="apply" onclick="viewDetails(this)">Apply Now</button><div class="details">📧 Apply: hr@tenderkenya.co.ke</div></div>
+
+<div class="bar-agency">🧡 AGENCY JOBS - ACCOUNTING</div>
+<div class="job"><b>ACC - AGENCY 1. Career Directions - Accountant</b><br>NAIROBI - AGENCY<br><br>QUALIFICATION: CPA, 3yrs, Excel, SAP, Payroll<br>DEADLINE: Dec 2026<br><button class="apply" onclick="viewDetails(this)">Apply Now</button><div class="details">📧 Apply: info@careerdirections.co.ke</div></div>
+<div class="job"><b>ACC - AGENCY 2. Emerge Egress - Accountant</b><br>NAIROBI - AGENCY<br><br>QUALIFICATION: Degree Accounting, CPA, 3yrs<br>DEADLINE: Dec 2026<br><button class="apply" onclick="viewDetails(this)">Apply Now</button><div class="details">📧 Apply: info@emergeegress.co.ke</div></div>
+<div class="job"><b>ACC - AGENCY 3. Adept Systems - Accountant</b><br>NAIROBI - AGENCY<br><br>QUALIFICATION: Degree Accounting, CPA, 2yrs<br>DEADLINE: Dec 2026<br><button class="apply" onclick="viewDetails(this)">Apply Now</button><div class="details">📧 Apply: hr@adept.co.ke</div></div>
+<div class="job"><b>ACC - AGENCY 4. Corporate Staffing - Accountant (FMCG)</b><br>NAIROBI - AGENCY<br><br>QUALIFICATION: Degree Accounting, CPA(K), 3yrs<br>DEADLINE: Dec 2026<br><button class="apply" onclick="viewDetails(this)">Apply Now</button><div class="details">📧 Apply: info@corporatestaffing.co.ke</div></div>
+<div class="job"><b>ACC - AGENCY 5. Corporate Staffing - Accountant (Healthcare)</b><br>NAIROBI - AGENCY<br><br>QUALIFICATION: Degree Accounting, CPA(K), 3yrs<br>DEADLINE: Dec 2026<br><button class="apply" onclick="viewDetails(this)">Apply Now</button><div class="details">📧 Apply: info@corporatestaffing.co.ke</div></div>
+
+<div class="bar-direct">📗 DIRECT SCHOOL JOBS - SCHOOL DRIVERS</div>
+<div class="job"><b>DRIVER - DIRECT 1. Mustard Seed School - School Bus Driver</b><br>KIBWEZI - DIRECT<br><br>QUALIFICATION: Licence + PSV, 5yrs, Defensive Driving<br>DEADLINE: Dec 2026<br><button class="apply" onclick="viewDetails(this)">Apply Now</button><div class="details">📧 Apply: info@mustardseed.ac.ke</div></div>
+<div class="job"><b>DRIVER - DIRECT 2. Nova Pioneer - School Bus Driver (Athi River)</b><br>ATHI RIVER - DIRECT<br><br>QUALIFICATION: BCE Licence, PSV, 5yrs, Auto-Mechanic<br>DEADLINE: Dec 2026<br><button class="apply" onclick="viewDetails(this)">Apply Now</button><div class="details">📧 Apply: Nova Pioneer Careers Portal</div></div>
+<div class="job"><b>DRIVER - DIRECT 3. Nova Pioneer - School Bus Driver (Tatu)</b><br>TATU - DIRECT<br><br>QUALIFICATION: BCE Licence, PSV, 5yrs<br>DEADLINE: Dec 2026<br><button class="apply" onclick="viewDetails(this)">Apply Now</button><div class="details">📧 Apply: Nova Pioneer Careers Portal</div></div>
+<div class="job"><b>DRIVER - DIRECT 4. St Stephens - School Driver</b><br>NAIROBI - DIRECT<br><br>QUALIFICATION: Licence + PSV, 3yrs School Transport<br>DEADLINE: Dec 2026<br><button class="apply" onclick="viewDetails(this)">Apply Now</button><div class="details">📧 Apply: info@ststephens.ac.ke</div></div>
+<div class="job"><b>DRIVER - DIRECT 5. Urafiki Carovana - School Driver</b><br>NAIROBI - DIRECT<br><br>QUALIFICATION: Licence + PSV, 3yrs<br>DEADLINE: Dec 2026<br><button class="apply" onclick="viewDetails(this)">Apply Now</button><div class="details">📧 Apply: info@urafiki.ac.ke</div></div>
+<div class="job"><b>DRIVER - DIRECT 6. Mirema School - School Driver</b><br>NAIROBI - DIRECT<br><br>QUALIFICATION: Licence + PSV, 3yrs<br>DEADLINE: Dec 2026<br><button class="apply" onclick="viewDetails(this)">Apply Now</button><div class="details">📧 Apply: info@mirema.ac.ke</div></div>
+<div class="job"><b>DRIVER - DIRECT 7. Emurua Dikirr - School Driver</b><br>NAROK - DIRECT<br><br>QUALIFICATION: Licence + PSV, 3yrs<br>DEADLINE: Dec 2026<br><button class="apply" onclick="viewDetails(this)">Apply Now</button><div class="details">📧 Apply: info@emurua.ac.ke</div></div>
+
+<div class="bar-agency">🧡 AGENCY JOBS - SCHOOL DRIVERS</div>
+<div class="job"><b>DRIVER - AGENCY 1. Reeds Africa - School Bus Driver</b><br>NAIROBI - AGENCY<br><br>QUALIFICATION: Licence + PSV, 5yrs School Bus<br>DEADLINE: Dec 2026<br><button class="apply" onclick="viewDetails(this)">Apply Now</button><div class="details">📧 Apply: info@reedsafrica.co.ke</div></div>
+<div class="job"><b>DRIVER - AGENCY 2. Corporate Staffing - School Driver</b><br>NAIROBI - AGENCY<br><br>QUALIFICATION: Licence + PSV, 3yrs<br>DEADLINE: Dec 2026<br><button class="apply" onclick="viewDetails(this)">Apply Now</button><div class="details">📧 Apply: info@corporatestaffing.co.ke</div></div>
+
+</div>
+<script>
+var unlocked=localStorage.getItem('roshie_unlocked')==='yes';
+function filterJobs(){var q=document.getElementById('searchInput').value.toLowerCase();document.querySelectorAll('.job').forEach(function(j){j.style.display=j.textContent.toLowerCase().indexOf(q)>-1?'block':'none';});document.querySelectorAll('.bar-direct,.bar-agency').forEach(function(b){var n=b.nextElementSibling;var vis=false;while(n&&!n.classList.contains('bar-direct')&&!n.classList.contains('bar-agency')){if(n.style.display!=='none')vis=true;n=n.nextElementSibling;}b.style.display=vis?'block':'none';});}
+function unlockCode(){var c=document.getElementById('codeInput').value.trim();if(!c){alert('Please enter your code first. Pay 100 to Till 1992851 then Get Code via WhatsApp.');return;}if(c.length<4){alert('Code too short. WhatsApp us your receipt.');return;}unlocked=true;localStorage.setItem('roshie_unlocked','yes');document.getElementById('unlockStatus').style.display='block';alert('✅ Unlocked! All Apply Details are now visible.');document.getElementById('jobsList').scrollIntoView({behavior:'smooth'});}
+function viewDetails(btn){if(!unlocked){alert('🔒 This job is locked.\nPay 100 to Till 1992851 (EUNICE), then Get Code via WhatsApp, enter code and Unlock.');document.getElementById('payBox').scrollIntoView({behavior:'smooth'});return;}var d=btn.parentNode.querySelector('.details');d.style.display=d.style.display==='block'?'none':'block';}
+if(unlocked)document.getElementById('unlockStatus').style.display='block';
+</script>
+</body>
+</html>
