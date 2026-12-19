@@ -1,76 +1,42 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Roshie Jobs</title>
-<style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
-body{background:#f2f2f2;color:#111;padding-bottom:40px}
-.topbar{background:#fff;display:flex;justify-content:space-between;align-items:center;padding:12px;position:sticky;top:0;z-index:99}
-.topbar b{font-size:19px}
-.topbar a{background:#22c55e;color:#fff;text-decoration:none;font-size:13px;font-weight:700;padding:8px 12px;border-radius:6px}
-.hero{background:#0a3d2e;color:#fff;text-align:center;padding:18px 15px 20px;border-radius:0 0 22px 22px}
-.hero .pill{background:#1e4d3a;display:inline-block;padding:6px 12px;border-radius:20px;font-size:12px}
-.hero h1{font-size:33px;line-height:1.05;margin:12px 0 8px;font-weight:900}
-.hero h1 span{color:#ffcc00;font-size:15px}
-.hero p{font-size:14px;line-height:1.4}
-.btn{display:block;width:100%;text-align:center;text-decoration:none;font-weight:700;font-size:15px;padding:13px;border-radius:25px;margin-top:12px}
-.btn-green{background:#22c55e;color:#fff}
-.btn-yellow{background:#ffcc00;color:#000}
-.hero small{display:block;font-size:11px;color:#ccc;margin-top:10px}
-.cv{background:#fff;padding:16px 14px}
-.cv .label{color:#22c55e;font-size:11px;font-weight:700}
-.cv h2{font-size:22px;line-height:1.2;margin:6px 0 8px}
-.cv p{font-size:14px;line-height:1.4}
-.cv .unlock20{background:#0a3d2e;color:#fff;display:inline-block;padding:11px 14px;border-radius:6px;font-weight:700;font-size:14px;margin-top:12px;text-decoration:none}
-.cv-grid{display:flex;gap:10px;margin-top:14px}
-.cv-card{flex:1;background:#f9f9f9;border:1px solid #e8e8e8;border-radius:8px;padding:12px}
-.cv-card b{font-size:14px}
-.cv-card p{font-size:13px;line-height:1.35;margin-top:4px}
-.cv-card button{width:100%;background:#fff;border:1px solid #ccc;border-radius:6px;padding:9px;margin-top:10px}
-.note{background:#fff3cd;padding:12px 14px;font-size:14px;line-height:1.4}
-.pay{background:#000;color:#fff;padding:18px 14px;text-align:center}
-.pay .white{background:#fff;color:#000;border-radius:8px;padding:12px 8px;margin:14px 0;line-height:1.4}
-.pay-row{display:flex;gap:8px}
-.pay-row input{flex:1;background:#fff;border:none;border-radius:25px;padding:12px 16px;font-size:15px;outline:none}
-.pay-row button{background:#22c55e;color:#fff;border:none;border-radius:25px;padding:12px 20px;font-weight:700;cursor:pointer}
-.pay .getcode{background:#22c55e;color:#fff;display:block;padding:13px;border-radius:25px;font-weight:700;text-decoration:none;margin-top:14px}
-.pay .hint{color:#ffcc00;font-size:12px;margin-top:8px}
-.search{padding:12px 14px}
-.search input{width:100%;background:#fff;border:1px solid #ddd;border-radius:25px;padding:12px 16px;font-size:15px;outline:none}
-.jobs{padding:0 14px}
-.bar-direct{background:#0a3d2e;color:#fff;font-weight:700;font-size:14px;padding:10px;border-radius:6px;margin:20px 0 12px}
-.bar-agency{background:#ff8c00;color:#fff;font-weight:700;font-size:14px;padding:10px;border-radius:6px;margin:20px 0 12px}
-.job{background:#fff;border-radius:10px;padding:15px;margin-bottom:12px;line-height:1.4}
-.job b{font-size:16px}
-.job .apply{background:#22c55e;color:#fff;width:100%;border:none;padding:12px;border-radius:25px;font-weight:700;font-size:15px;margin-top:12px;cursor:pointer}
-.details{display:none;background:#e8f5e9;border:1px solid #22c55e;border-radius:8px;padding:10px;margin-top:10px;font-size:14px}
-</style>
 </head>
-<body>
-<div class="topbar"><b>Roshie Jobs</b><a href="#">Register Profile (KES 100)</a></div>
-<div class="hero"><div class="pill">Backed by Job Seekers &amp; Employers</div><h1><span>🚌 NICE-ICE</span><br>VERIFIED JOBS<br>IN KENYA</h1><p>List your CV for 6 months, or get your CV revamped to WhatsApp.</p><a class="btn btn-green" href="#">Register Profile (KES 100 / 6 Months)</a><a class="btn btn-yellow" href="#">Order CV Revamp (KES 100)</a><small>Payment is for Profile &amp; CV Service only. No job guaranteed.</small></div>
-<div class="cv"><div class="label">FOR RECRUITERS &amp; AGENCIES</div><h2>Search Verified Candidate<br>CV Bank</h2><p>Filter candidates and unlock 20 verified profiles with direct contacts for KES 600</p><a class="unlock20" href="#">Unlock 20 Contacts (KES 600)</a><div class="cv-grid"><div class="cv-card"><b>Faith W. (Verified)</b><p>Certified Nurse / Caregiver<br>KRCHN Registered, First Aid certified.</p><button>Unlock Full Profile</button></div><div class="cv-card"><b>David K. (Verified)</b><p>Commercial Driver (BCE)<br>Clean 7-year record, defensive driving.</p><button>Unlock Full Profile</button></div></div></div>
-<div class="note">⚠️ <b>NOTE:</b> Pay 100 is ONLY for NICE-ICE list, NOT for the job itself. Government jobs are FREE. Never pay anyone for a job.</div>
-<div class="pay" id="payBox"><b>🔒 Pay 100 To View Apply Details</b><div class="white"><b>LIPA NA M-PESA</b><br><b>TILL NUMBER 1992851 (EUNICE)</b><br><span>M-Pesa &gt; Lipa Na M-Pesa &gt; Till Number &gt; 1992851 &gt; Amount 100</span></div><div class="pay-row"><input id="codeInput" type="text" placeholder="Enter code"><button onclick="unlockCode()">Unlock</button></div><a class="getcode" href="https://wa.me/?text=I%20have%20paid%20100%20to%20Till%201992851%20for%20Roshie%20Jobs.%20Please%20send%20my%20unlock%20code" target="_blank">Get Code via WhatsApp - 100</a><div class="hint">Pay 100 to till 1992851 then WhatsApp receipt to get your unlock code</div><div id="unlockStatus" style="color:#22c55e;font-weight:700;margin-top:8px;display:none">✅ UNLOCKED - All Apply Details Now Visible</div></div>
-<div class="search"><input id="searchInput" onkeyup="renderJobs()" type="text" placeholder="Search jobs... Security, Driver, Nurse"></div>
-<div class="jobs" id="jobsList"></div>
-<script>
+<body style="font-family:sans-serif;background:#f1f5f9;padding:15px;margin:0">
+
+<h1 style="text-align:center">Roshie Jobs</h1>
+<p style="text-align:center">VERIFIED JOBS IN KENYA</p>
+
+<div style="text-align:center;margin:10px 0">
+<a href="#" style="background:#22c55e;color:#fff;padding:10px 20px;border-radius:25px;text-decoration:none;font-weight:700">Register Profile</a>
+</div>
+
+<div style="background:#fff;padding:14px;border-radius:12px;text-align:center;margin:15px 0">
+<b>🔒 Job application link opens after payment of 100</b><br><br>
+Pay Via Till Number<br>
+<b style="font-size:22px">1992851</b><br>
+EUNICE<br>
+Pay 100 to Get Job Details
+</div>
+
+<input placeholder="Search jobs..." style="width:100%;padding:12px;border-radius:25px;border:1px solid #ddd;box-sizing:border-box">
+
 <div style="background:#16a34a;color:#fff;padding:12px;border-radius:10px;font-weight:700;margin:15px 0 10px">📗 DIRECT COMPANY JOBS - SCHOOL DRIVERS</div>
 
 <div style="background:#fff;padding:14px;border-radius:12px;margin-bottom:12px;box-shadow:0 2px 8px rgba(0,0,0,0.08)">
-<b>SCHOOL - DIRECT 1. Mustard Seed International Schools - School Driver</b><br>
-NAIROBI - DIRECT<br><br>
-QUALIFICATION: Valid Licence D1 / D2 / D3 + PSV, 5yrs<br>
-<a href="https://wa.me/254724109252?text=Hi, I paid 100 via TILL for Mustard Seed School Driver" style="display:block;background:#22c55e;color:#fff;text-align:center;text-decoration:none;padding:12px;border-radius:25px;font-weight:700;margin-top:12px">Apply Now</a>
-</div>
-
-<div style="background:#fff;padding:14px;border-radius:12px;margin-bottom:12px;box-shadow:0 2px 8px rgba(0,0,0,0.08)">
-<b>SCHOOL - DIRECT 2. Mirema School - School Driver</b><br>
+<b>SCHOOL - DIRECT 1. Mirema School - School Driver</b><br>
 NAIROBI - DIRECT<br><br>
 QUALIFICATION: 3yrs+, Licence D2, PSV Badge, Good Conduct<br>
 <a href="https://wa.me/254724109252?text=Hi, I paid 100 via TILL for Mirema School Driver" style="display:block;background:#22c55e;color:#fff;text-align:center;text-decoration:none;padding:12px;border-radius:25px;font-weight:700;margin-top:12px">Apply Now</a>
+</div>
+
+<div style="background:#fff;padding:14px;border-radius:12px;margin-bottom:12px;box-shadow:0 2px 8px rgba(0,0,0,0.08)">
+<b>SCHOOL - DIRECT 2. Mustard Seed International Schools - School Driver</b><br>
+NAIROBI - DIRECT<br><br>
+QUALIFICATION: Valid Licence D1 / D2 / D3 + PSV, 5yrs<br>
+<a href="https://wa.me/254724109252?text=Hi, I paid 100 via TILL for Mustard Seed School Driver" style="display:block;background:#22c55e;color:#fff;text-align:center;text-decoration:none;padding:12px;border-radius:25px;font-weight:700;margin-top:12px">Apply Now</a>
 </div>
 
 <div style="background:#fff;padding:14px;border-radius:12px;margin-bottom:12px;box-shadow:0 2px 8px rgba(0,0,0,0.08)">
@@ -78,20 +44,6 @@ QUALIFICATION: 3yrs+, Licence D2, PSV Badge, Good Conduct<br>
 NAIROBI (Utawala) - DIRECT<br><br>
 QUALIFICATION: Licence Class B+, School / Passenger Experience, Knows Utawala<br>
 <a href="https://wa.me/254724109252?text=Hi, I paid 100 via TILL for Playpin School Driver" style="display:block;background:#22c55e;color:#fff;text-align:center;text-decoration:none;padding:12px;border-radius:25px;font-weight:700;margin-top:12px">Apply Now</a>
-</div>
-
-<div style="background:#fff;padding:14px;border-radius:12px;margin-bottom:12px;box-shadow:0 2px 8px rgba(0,0,0,0.08)">
-<b>SCHOOL - DIRECT 4. JFC Munene College - Senior Driver</b><br>
-NAIROBI - DIRECT<br><br>
-QUALIFICATION: KCSE, 3yrs, Licence ABCE + PSV<br>
-<a href="https://wa.me/254724109252?text=Hi, I paid 100 via TILL for JFC Senior Driver" style="display:block;background:#22c55e;color:#fff;text-align:center;text-decoration:none;padding:12px;border-radius:25px;font-weight:700;margin-top:12px">Apply Now</a>
-</div>
-
-<div style="background:#fff;padding:14px;border-radius:12px;margin-bottom:12px;box-shadow:0 2px 8px rgba(0,0,0,0.08)">
-<b>SCHOOL - DIRECT 5. St. Jude Early School - Senior Bus Driver</b><br>
-NAIROBI (Kahawa Sukari) - DIRECT<br><br>
-QUALIFICATION: Licence B/C/D + PSV, 5yrs Bus, Clean Record<br>
-<a href="https://wa.me/254724109252?text=Hi, I paid 100 via TILL for St Jude Bus Driver" style="display:block;background:#22c55e;color:#fff;text-align:center;text-decoration:none;padding:12px;border-radius:25px;font-weight:700;margin-top:12px">Apply Now</a>
 </div>
 
 <div style="background:#f97316;color:#fff;padding:12px;border-radius:10px;font-weight:700;margin:15px 0 10px">🧡 AGENCY JOBS - SCHOOL DRIVERS</div>
@@ -119,20 +71,6 @@ QUALIFICATION: KCSE, Licence BCE, 3yrs Executive / Delivery<br>
 <a href="https://wa.me/254724109252?text=Hi, I paid 100 via TILL for Doshi Executive Driver" style="display:block;background:#22c55e;color:#fff;text-align:center;text-decoration:none;padding:12px;border-radius:25px;font-weight:700;margin-top:12px">Apply Now</a>
 </div>
 
-<div style="background:#fff;padding:14px;border-radius:12px;margin-bottom:12px;box-shadow:0 2px 8px rgba(0,0,0,0.08)">
-<b>CDRIVER - DIRECT 3. Haco Industries - Delivery Truck Driver</b><br>
-NAIROBI - DIRECT<br><br>
-QUALIFICATION: KCSE C+, Licence BCE, Good Conduct<br>
-<a href="https://wa.me/254724109252?text=Hi, I paid 100 via TILL for Haco Truck Driver" style="display:block;background:#22c55e;color:#fff;text-align:center;text-decoration:none;padding:12px;border-radius:25px;font-weight:700;margin-top:12px">Apply Now</a>
-</div>
-
-<div style="background:#fff;padding:14px;border-radius:12px;margin-bottom:12px;box-shadow:0 2px 8px rgba(0,0,0,0.08)">
-<b>CDRIVER - DIRECT 4. UNOPS - Driver</b><br>
-NAIROBI - DIRECT<br><br>
-QUALIFICATION: KCSE, Licence, 0-2yrs, UN / NGO Experience Advantage<br>
-<a href="https://wa.me/254724109252?text=Hi, I paid 100 via TILL for UNOPS Driver" style="display:block;background:#22c55e;color:#fff;text-align:center;text-decoration:none;padding:12px;border-radius:25px;font-weight:700;margin-top:12px">Apply Now</a>
-</div>
-
 <div style="background:#f97316;color:#fff;padding:12px;border-radius:10px;font-weight:700;margin:15px 0 10px">🧡 AGENCY JOBS - COMPANY DRIVERS</div>
 
 <div style="background:#fff;padding:14px;border-radius:12px;margin-bottom:12px;box-shadow:0 2px 8px rgba(0,0,0,0.08)">
@@ -151,13 +89,14 @@ QUALIFICATION: Licence B/C/E, 3yrs, Knows Ruiru / Nairobi Routes<br>
 <a href="https://wa.me/254724109252?text=Hi, I paid 100 via TILL for Personal Driver Ruiru" style="display:block;background:#22c55e;color:#fff;text-align:center;text-decoration:none;padding:12px;border-radius:25px;font-weight:700;margin-top:12px">Apply Now</a>
 </div>
 
-<div style="background:#fff;padding:14px;border-radius:12px;margin-bottom:12px;box-shadow:0 2px 8px rgba(0,0,0,0.08)">
-<b>OWN - DIRECT 2. Personal Driver - Mercedes S Class - 120,000</b><br>
-NAIROBI - DIRECT<br><br>
-QUALIFICATION: 5yrs+, Automatic Car, Age 40-65, Discreet<br>
-<a href="https://wa.me/254724109252?text=Hi, I paid 100 via TILL for Mercedes Personal Driver" style="display:block;background:#22c55e;color:#fff;text-align:center;text-decoration:none;padding:12px;border-radius:25px;font-weight:700;margin-top:12px">Apply Now</a>
-</div>
-
 <div style="background:#f97316;color:#fff;padding:12px;border-radius:10px;font-weight:700;margin:15px 0 10px">🧡 AGENCY JOBS - OWN / PERSONAL DRIVERS</div>
 
-<div style="background:#fff;padding:14px;border-radius
+<div style="background:#fff;padding:14px;border-radius:12px;margin-bottom:12px;box-shadow:0 2px 8px rgba(0,0,0,0.08)">
+<b>OWN - AGENCY 1. Brites Management - Personal Driver - 25,000</b><br>
+SOUTH B, NAIROBI - AGENCY<br><br>
+QUALIFICATION: 3yrs, Licence BCE, Good Conduct<br>
+<a href="https://wa.me/254724109252?text=Hi, I paid 100 via TILL for Brites Personal Driver" style="display:block;background:#22c55e;color:#fff;text-align:center;text-decoration:none;padding:12px;border-radius:25px;font-weight:700;margin-top:12px">Apply Now</a>
+</div>
+
+</body>
+</html>
