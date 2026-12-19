@@ -2,101 +2,86 @@
 <html>
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Roshie Jobs</title>
+<title>NICE-ICE Jobs</title>
 </head>
-<body style="font-family:sans-serif;background:#f1f5f9;padding:15px;margin:0">
+<body style="font-family:sans-serif;background:#f1f5f9;padding:0;margin:0">
 
-<h1 style="text-align:center">Roshie Jobs</h1>
-<p style="text-align:center">VERIFIED JOBS IN KENYA</p>
-
-<div style="text-align:center;margin:10px 0">
-<a href="#" style="background:#22c55e;color:#fff;padding:10px 20px;border-radius:25px;text-decoration:none;font-weight:700">Register Profile</a>
+<div style="background:#1e3a8a;color:#fff;padding:20px 15px;text-align:center">
+<h1 style="margin:0;font-size:32px">NICE-ICE</h1>
+<p style="margin:5px 0 15px">VERIFIED JOBS IN KENYA</p>
+<button onclick="openRegister()" style="background:#22c55e;color:#fff;padding:10px 20px;border:none;border-radius:25px;font-weight:700;font-size:16px">Register Profile</button>
 </div>
 
-<div style="background:#fff;padding:14px;border-radius:12px;text-align:center;margin:15px 0">
+<div style="padding:15px">
+<div style="background:#fff;padding:14px;border-radius:12px;text-align:center;margin:0 0 15px">
 <b>🔒 Job application link opens after payment of 100</b><br><br>
-Pay Via Till Number<br>
-<b style="font-size:22px">1992851</b><br>
-EUNICE<br>
-Pay 100 to Get Job Details
+Pay Via Till Number<br><b style="font-size:22px">1992851</b><br>EUNICE<br>
+Pay 100 to Get Job Details<br><br>
+<button onclick="unlockWithCode()" style="background:#1e3a8a;color:#fff;padding:10px 20px;border:none;border-radius:25px;font-weight:700">I Have Paid - Unlock</button>
+<p id="lockStatus" style="color:#dc2626;font-weight:700;margin:10px 0 0">🔒 LOCKED - Pay 100 to unlock Apply</p>
 </div>
 
-<input placeholder="Search jobs..." style="width:100%;padding:12px;border-radius:25px;border:1px solid #ddd;box-sizing:border-box">
+<input id="searchBox" oninput="doSearch()" placeholder="Search jobs... e.g Mirema, Driver" style="width:100%;padding:12px;border-radius:25px;border:1px solid #ddd;box-sizing:border-box">
 
-<div style="background:#16a34a;color:#fff;padding:12px;border-radius:10px;font-weight:700;margin:15px 0 10px">📗 DIRECT COMPANY JOBS - SCHOOL DRIVERS</div>
+<div id="jobsList">
 
-<div style="background:#fff;padding:14px;border-radius:12px;margin-bottom:12px;box-shadow:0 2px 8px rgba(0,0,0,0.08)">
-<b>SCHOOL - DIRECT 1. Mirema School - School Driver</b><br>
-NAIROBI - DIRECT<br><br>
-QUALIFICATION: 3yrs+, Licence D2, PSV Badge, Good Conduct<br>
-<a href="https://wa.me/254724109252?text=Hi, I paid 100 via TILL for Mirema School Driver" style="display:block;background:#22c55e;color:#fff;text-align:center;text-decoration:none;padding:12px;border-radius:25px;font-weight:700;margin-top:12px">Apply Now</a>
+<div class="job" style="margin-top:15px"><div style="background:#16a34a;color:#fff;padding:12px;border-radius:10px;font-weight:700">📗 DIRECT COMPANY JOBS - SCHOOL DRIVERS</div></div>
+
+<div class="job" style="background:#fff;padding:14px;border-radius:12px;margin:12px 0"><b>SCHOOL - DIRECT 1. Mustard Seed International Schools - School Driver</b><br>NAIROBI - DIRECT<br><br>QUALIFICATION: Valid Licence D1 / D2 / D3 + PSV, 5yrs<br>EMAIL: Apply via WhatsApp<br><button onclick="applyJob('Mustard Seed School Driver')" style="display:block;width:100%;background:#22c55e;color:#fff;padding:12px;border:none;border-radius:25px;font-weight:700;margin-top:12px">Apply Now</button></div>
+
+<div class="job" style="background:#fff;padding:14px;border-radius:12px;margin-bottom:12px"><b>SCHOOL - DIRECT 2. Mirema School - School Driver</b><br>NAIROBI - DIRECT<br><br>QUALIFICATION: 3yrs+, Licence D2, PSV Badge, Good Conduct<br>EMAIL: Apply via WhatsApp<br><button onclick="applyJob('Mirema School Driver')" style="display:block;width:100%;background:#22c55e;color:#fff;padding:12px;border:none;border-radius:25px;font-weight:700;margin-top:12px">Apply Now</button></div>
+
+<div class="job" style="background:#fff;padding:14px;border-radius:12px;margin-bottom:12px"><b>SCHOOL - DIRECT 3. The Playpin School - Drivers</b><br>NAIROBI (Utawala) - DIRECT<br><br>QUALIFICATION: Licence Class B+, School / Passenger Experience, Knows Utawala<br>EMAIL: Apply via WhatsApp<br><button onclick="applyJob('Playpin School Driver')" style="display:block;width:100%;background:#22c55e;color:#fff;padding:12px;border:none;border-radius:25px;font-weight:700;margin-top:12px">Apply Now</button></div>
+
+<div class="job" style="background:#fff;padding:14px;border-radius:12px;margin-bottom:12px"><b>SCHOOL - DIRECT 4. JFC Munene College - Senior Driver</b><br>NAIROBI - DIRECT<br><br>QUALIFICATION: KCSE, 3yrs, Licence ABCE + PSV<br>EMAIL: Apply via WhatsApp<br><button onclick="applyJob('JFC Senior Driver')" style="display:block;width:100%;background:#22c55e;color:#fff;padding:12px;border:none;border-radius:25px;font-weight:700;margin-top:12px">Apply Now</button></div>
+
+<div class="job" style="background:#fff;padding:14px;border-radius:12px;margin-bottom:12px"><b>SCHOOL - DIRECT 5. St. Jude Early School - Senior Bus Driver</b><br>NAIROBI (Kahawa Sukari) - DIRECT<br><br>QUALIFICATION: Licence B/C/D + PSV, 5yrs Bus, Clean Record<br>EMAIL: Apply via WhatsApp<br><button onclick="applyJob('St Jude Bus Driver')" style="display:block;width:100%;background:#22c55e;color:#fff;padding:12px;border:none;border-radius:25px;font-weight:700;margin-top:12px">Apply Now</button></div>
+
+<div class="job"><div style="background:#f97316;color:#fff;padding:12px;border-radius:10px;font-weight:700;margin:15px 0 10px">🧡 AGENCY JOBS - SCHOOL DRIVERS</div></div>
+<div class="job" style="background:#fff;padding:14px;border-radius:12px;margin-bottom:12px"><b>SCHOOL - AGENCY 1. TARO Links - School Bus Driver - Syokimau</b><br>MACHAKOS - AGENCY<br><br>QUALIFICATION: KCSE, Valid Licence, 3yrs School / Institution<br>EMAIL: Apply via WhatsApp<br><button onclick="applyJob('TARO School Bus Driver')" style="display:block;width:100%;background:#22c55e;color:#fff;padding:12px;border:none;border-radius:25px;font-weight:700;margin-top:12px">Apply Now</button></div>
+
+<div class="job"><div style="background:#16a34a;color:#fff;padding:12px;border-radius:10px;font-weight:700;margin:15px 0 10px">📗 DIRECT COMPANY JOBS - COMPANY DRIVERS</div></div>
+<div class="job" style="background:#fff;padding:14px;border-radius:12px;margin-bottom:12px"><b>CDRIVER - DIRECT 1. CIMMYT - Driver</b><br>NAIROBI - DIRECT<br><br>QUALIFICATION: Secondary Education, 3-5yrs Manual Car + Logistics<br>EMAIL: Apply via WhatsApp<br><button onclick="applyJob('CIMMYT Driver')" style="display:block;width:100%;background:#22c55e;color:#fff;padding:12px;border:none;border-radius:25px;font-weight:700;margin-top:12px">Apply Now</button></div>
+<div class="job" style="background:#fff;padding:14px;border-radius:12px;margin-bottom:12px"><b>CDRIVER - DIRECT 2. Doshi Group - Executive Driver</b><br>NAIROBI - DIRECT<br><br>QUALIFICATION: KCSE, Licence BCE, 3yrs Executive / Delivery<br>EMAIL: Apply via WhatsApp<br><button onclick="applyJob('Doshi Executive Driver')" style="display:block;width:100%;background:#22c55e;color:#fff;padding:12px;border:none;border-radius:25px;font-weight:700;margin-top:12px">Apply Now</button></div>
+<div class="job" style="background:#fff;padding:14px;border-radius:12px;margin-bottom:12px"><b>CDRIVER - DIRECT 3. Haco Industries - Delivery Truck Driver</b><br>NAIROBI - DIRECT<br><br>QUALIFICATION: KCSE C+, Licence BCE, Good Conduct<br>EMAIL: Apply via WhatsApp<br><button onclick="applyJob('Haco Truck Driver')" style="display:block;width:100%;background:#22c55e;color:#fff;padding:12px;border:none;border-radius:25px;font-weight:700;margin-top:12px">Apply Now</button></div>
+<div class="job" style="background:#fff;padding:14px;border-radius:12px;margin-bottom:12px"><b>CDRIVER - DIRECT 4. UNOPS - Driver</b><br>NAIROBI - DIRECT<br><br>QUALIFICATION: KCSE, Licence, 0-2yrs, UN / NGO Experience Advantage<br>EMAIL: Apply via WhatsApp<br><button onclick="applyJob('UNOPS Driver')" style="display:block;width:100%;background:#22c55e;color:#fff;padding:12px;border:none;border-radius:25px;font-weight:700;margin-top:12px">Apply Now</button></div>
+
+<div class="job"><div style="background:#f97316;color:#fff;padding:12px;border-radius:10px;font-weight:700;margin:15px 0 10px">🧡 AGENCY JOBS - COMPANY DRIVERS</div></div>
+<div class="job" style="background:#fff;padding:14px;border-radius:12px;margin-bottom:12px"><b>CDRIVER - AGENCY 1. Nexus Staffing - Company Driver - 22,500</b><br>NAIROBI - AGENCY<br><br>QUALIFICATION: KCSE, Licence B + A2 Motorcycle, 3yrs<br>EMAIL: Apply via WhatsApp<br><button onclick="applyJob('Nexus Company Driver')" style="display:block;width:100%;background:#22c55e;color:#fff;padding:12px;border:none;border-radius:25px;font-weight:700;margin-top:12px">Apply Now</button></div>
+
+<div class="job"><div style="background:#16a34a;color:#fff;padding:12px;border-radius:10px;font-weight:700;margin:15px 0 10px">📗 DIRECT COMPANY JOBS - OWN / PERSONAL DRIVERS</div></div>
+<div class="job" style="background:#fff;padding:14px;border-radius:12px;margin-bottom:12px"><b>OWN - DIRECT 1. Personal Driver - Family in Ruiru</b><br>RUIRU - DIRECT<br><br>QUALIFICATION: Licence B/C/E, 3yrs, Knows Ruiru / Nairobi Routes<br>EMAIL: Apply via WhatsApp<br><button onclick="applyJob('Personal Driver Ruiru')" style="display:block;width:100%;background:#22c55e;color:#fff;padding:12px;border:none;border-radius:25px;font-weight:700;margin-top:12px">Apply Now</button></div>
+<div class="job" style="background:#fff;padding:14px;border-radius:12px;margin-bottom:12px"><b>OWN - DIRECT 2. Personal Driver - Mercedes S Class - 120,000</b><br>NAIROBI - DIRECT<br><br>QUALIFICATION: 5yrs+, Automatic Car, Age 40-65, Discreet<br>EMAIL: Apply via WhatsApp<br><button onclick="applyJob('Mercedes Personal Driver')" style="display:block;width:100%;background:#22c55e;color:#fff;padding:12px;border:none;border-radius:25px;font-weight:700;margin-top:12px">Apply Now</button></div>
+
+<div class="job"><div style="background:#f97316;color:#fff;padding:12px;border-radius:10px;font-weight:700;margin:15px 0 10px">🧡 AGENCY JOBS - OWN / PERSONAL DRIVERS</div></div>
+<div class="job" style="background:#fff;padding:14px;border-radius:12px;margin-bottom:12px"><b>OWN - AGENCY 1. Brites Management - Personal Driver - 25,000</b><br>SOUTH B, NAIROBI - AGENCY<br><br>QUALIFICATION: 3yrs, Licence BCE, Good Conduct<br>EMAIL: Apply via WhatsApp<br><button onclick="applyJob('Brites Personal Driver')" style="display:block;width:100%;background:#22c55e;color:#fff;padding:12px;border:none;border-radius:25px;font-weight:700;margin-top:12px">Apply Now</button></div>
+<div class="job" style="background:#fff;padding:14px;border-radius:12px;margin-bottom:12px"><b>OWN - AGENCY 2. Emerge Egress - Private Driver to CEO</b><br>NAIROBI - AGENCY<br><br>QUALIFICATION: KCSE, Licence, 5yrs Personal / Executive Driver<br>EMAIL: Apply via WhatsApp<br><button onclick="applyJob('Private Driver to CEO')" style="display:block;width:100%;background:#22c55e;color:#fff;padding:12px;border:none;border-radius:25px;font-weight:700;margin-top:12px">Apply Now</button></div>
+<div class="job" style="background:#fff;padding:14px;border-radius:12px;margin-bottom:12px"><b>OWN - AGENCY 3. Nexus Staffing - Professional Defensive Driver (Personal)</b><br>NAIROBI - AGENCY<br><br>QUALIFICATION: KCSE, Licence, 3yrs Personal Driver, Defensive Driving<br>EMAIL: Apply via WhatsApp<br><button onclick="applyJob('Defensive Personal Driver')" style="display:block;width:100%;background:#22c55e;color:#fff;padding:12px;border:none;border-radius:25px;font-weight:700;margin-top:12px">Apply Now</button></div>
+
+</div>
 </div>
 
-<div style="background:#fff;padding:14px;border-radius:12px;margin-bottom:12px;box-shadow:0 2px 8px rgba(0,0,0,0.08)">
-<b>SCHOOL - DIRECT 2. Mustard Seed International Schools - School Driver</b><br>
-NAIROBI - DIRECT<br><br>
-QUALIFICATION: Valid Licence D1 / D2 / D3 + PSV, 5yrs<br>
-<a href="https://wa.me/254724109252?text=Hi, I paid 100 via TILL for Mustard Seed School Driver" style="display:block;background:#22c55e;color:#fff;text-align:center;text-decoration:none;padding:12px;border-radius:25px;font-weight:700;margin-top:12px">Apply Now</a>
+<div id="registerBox" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.6);padding:20px">
+<div style="background:#fff;padding:20px;border-radius:12px;max-width:400px;margin:40px auto">
+<h3>Register Profile</h3>
+<input id="regName" placeholder="Full Name" style="width:100%;padding:12px;margin:5px 0;border:1px solid #ddd;border-radius:8px;box-sizing:border-box">
+<input id="regPhone" placeholder="Phone e.g 0724..." style="width:100%;padding:12px;margin:5px 0;border:1px solid #ddd;border-radius:8px;box-sizing:border-box">
+<input id="regJob" placeholder="Job you want e.g Driver" style="width:100%;padding:12px;margin:5px 0;border:1px solid #ddd;border-radius:8px;box-sizing:border-box">
+<button onclick="submitRegister()" style="width:100%;background:#22c55e;color:#fff;padding:12px;border:none;border-radius:25px;font-weight:700;margin-top:10px">Submit on WhatsApp</button>
+<button onclick="closeRegister()" style="width:100%;background:#ddd;padding:10px;border:none;border-radius:25px;margin-top:8px">Close</button>
+</div>
 </div>
 
-<div style="background:#fff;padding:14px;border-radius:12px;margin-bottom:12px;box-shadow:0 2px 8px rgba(0,0,0,0.08)">
-<b>SCHOOL - DIRECT 3. The Playpin School - Drivers</b><br>
-NAIROBI (Utawala) - DIRECT<br><br>
-QUALIFICATION: Licence Class B+, School / Passenger Experience, Knows Utawala<br>
-<a href="https://wa.me/254724109252?text=Hi, I paid 100 via TILL for Playpin School Driver" style="display:block;background:#22c55e;color:#fff;text-align:center;text-decoration:none;padding:12px;border-radius:25px;font-weight:700;margin-top:12px">Apply Now</a>
-</div>
-
-<div style="background:#f97316;color:#fff;padding:12px;border-radius:10px;font-weight:700;margin:15px 0 10px">🧡 AGENCY JOBS - SCHOOL DRIVERS</div>
-
-<div style="background:#fff;padding:14px;border-radius:12px;margin-bottom:12px;box-shadow:0 2px 8px rgba(0,0,0,0.08)">
-<b>SCHOOL - AGENCY 1. TARO Links - School Bus Driver - Syokimau</b><br>
-MACHAKOS - AGENCY<br><br>
-QUALIFICATION: KCSE, Valid Licence, 3yrs School / Institution<br>
-<a href="https://wa.me/254724109252?text=Hi, I paid 100 via TILL for TARO School Bus Driver" style="display:block;background:#22c55e;color:#fff;text-align:center;text-decoration:none;padding:12px;border-radius:25px;font-weight:700;margin-top:12px">Apply Now</a>
-</div>
-
-<div style="background:#16a34a;color:#fff;padding:12px;border-radius:10px;font-weight:700;margin:15px 0 10px">📗 DIRECT COMPANY JOBS - COMPANY DRIVERS</div>
-
-<div style="background:#fff;padding:14px;border-radius:12px;margin-bottom:12px;box-shadow:0 2px 8px rgba(0,0,0,0.08)">
-<b>CDRIVER - DIRECT 1. CIMMYT - Driver</b><br>
-NAIROBI - DIRECT<br><br>
-QUALIFICATION: Secondary Education, 3-5yrs Manual Car + Logistics<br>
-<a href="https://wa.me/254724109252?text=Hi, I paid 100 via TILL for CIMMYT Driver" style="display:block;background:#22c55e;color:#fff;text-align:center;text-decoration:none;padding:12px;border-radius:25px;font-weight:700;margin-top:12px">Apply Now</a>
-</div>
-
-<div style="background:#fff;padding:14px;border-radius:12px;margin-bottom:12px;box-shadow:0 2px 8px rgba(0,0,0,0.08)">
-<b>CDRIVER - DIRECT 2. Doshi Group - Executive Driver</b><br>
-NAIROBI - DIRECT<br><br>
-QUALIFICATION: KCSE, Licence BCE, 3yrs Executive / Delivery<br>
-<a href="https://wa.me/254724109252?text=Hi, I paid 100 via TILL for Doshi Executive Driver" style="display:block;background:#22c55e;color:#fff;text-align:center;text-decoration:none;padding:12px;border-radius:25px;font-weight:700;margin-top:12px">Apply Now</a>
-</div>
-
-<div style="background:#f97316;color:#fff;padding:12px;border-radius:10px;font-weight:700;margin:15px 0 10px">🧡 AGENCY JOBS - COMPANY DRIVERS</div>
-
-<div style="background:#fff;padding:14px;border-radius:12px;margin-bottom:12px;box-shadow:0 2px 8px rgba(0,0,0,0.08)">
-<b>CDRIVER - AGENCY 1. Nexus Staffing - Company Driver - 22,500</b><br>
-NAIROBI - AGENCY<br><br>
-QUALIFICATION: KCSE, Licence B + A2 Motorcycle, 3yrs<br>
-<a href="https://wa.me/254724109252?text=Hi, I paid 100 via TILL for Nexus Company Driver" style="display:block;background:#22c55e;color:#fff;text-align:center;text-decoration:none;padding:12px;border-radius:25px;font-weight:700;margin-top:12px">Apply Now</a>
-</div>
-
-<div style="background:#16a34a;color:#fff;padding:12px;border-radius:10px;font-weight:700;margin:15px 0 10px">📗 DIRECT COMPANY JOBS - OWN / PERSONAL DRIVERS</div>
-
-<div style="background:#fff;padding:14px;border-radius:12px;margin-bottom:12px;box-shadow:0 2px 8px rgba(0,0,0,0.08)">
-<b>OWN - DIRECT 1. Personal Driver - Family in Ruiru</b><br>
-RUIRU - DIRECT<br><br>
-QUALIFICATION: Licence B/C/E, 3yrs, Knows Ruiru / Nairobi Routes<br>
-<a href="https://wa.me/254724109252?text=Hi, I paid 100 via TILL for Personal Driver Ruiru" style="display:block;background:#22c55e;color:#fff;text-align:center;text-decoration:none;padding:12px;border-radius:25px;font-weight:700;margin-top:12px">Apply Now</a>
-</div>
-
-<div style="background:#f97316;color:#fff;padding:12px;border-radius:10px;font-weight:700;margin:15px 0 10px">🧡 AGENCY JOBS - OWN / PERSONAL DRIVERS</div>
-
-<div style="background:#fff;padding:14px;border-radius:12px;margin-bottom:12px;box-shadow:0 2px 8px rgba(0,0,0,0.08)">
-<b>OWN - AGENCY 1. Brites Management - Personal Driver - 25,000</b><br>
-SOUTH B, NAIROBI - AGENCY<br><br>
-QUALIFICATION: 3yrs, Licence BCE, Good Conduct<br>
-<a href="https://wa.me/254724109252?text=Hi, I paid 100 via TILL for Brites Personal Driver" style="display:block;background:#22c55e;color:#fff;text-align:center;text-decoration:none;padding:12px;border-radius:25px;font-weight:700;margin-top:12px">Apply Now</a>
-</div>
-
+<script>
+let unlocked = localStorage.getItem('niceice_paid') === 'yes';
+updateLockText();
+function updateLockText(){ document.getElementById('lockStatus').innerHTML = unlocked ? '✅ UNLOCKED - You can now Apply' : '🔒 LOCKED - Pay 100 to unlock Apply'; document.getElementById('lockStatus').style.color = unlocked ? '#16a34a' : '#dc2626'; }
+function unlockWithCode(){ let code = prompt('Enter your M-PESA code after paying 100 to Till 1992851 (e.g QK123...):'); if(code && code.length >= 5){ unlocked = true; localStorage.setItem('niceice_paid','yes'); updateLockText(); alert('Unlocked! Now tap Apply Now.'); } else if(code){ alert('Code too short.'); } }
+function applyJob(job){ if(!unlocked){ alert('🔒 LOCKED\n\nPay 100 to Till 1992851 (EUNICE) first, then tap I Have Paid - Unlock.'); return; } window.open('https://wa.me/254724109252?text=' + encodeURIComponent('Hi, I paid 100 via TILL for ' + job), '_blank'); }
+function openRegister(){ document.getElementById('registerBox').style.display='block'; }
+function closeRegister(){ document.getElementById('registerBox').style.display='none'; }
+function submitRegister(){ let n=document.getElementById('regName').value; let p=document.getElementById('regPhone').value; let j=document.getElementById('regJob').value; if(!n||!p){ alert('Please enter Name and Phone'); return; } window.open('https://wa.me/254724109252?text='+encodeURIComponent('NEW PROFILE\nName: '+n+'\nPhone: '+p+'\nWants: '+j),'_blank'); closeRegister(); }
+function doSearch(){ let q=document.getElementById('searchBox').value.toLowerCase(); document.querySelectorAll('.job').forEach(function(el){ el.style.display = el.textContent.toLowerCase().includes(q) ? 'block' : 'none'; }); }
+</script>
 </body>
 </html>
