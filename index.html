@@ -9,22 +9,21 @@
 <div style="background:#1e3a8a;color:#fff;padding:20px 15px;text-align:center">
 <h1 style="margin:0;font-size:32px">NICE-ICE</h1>
 <p style="margin:5px 0 15px">VERIFIED JOBS IN KENYA</p>
-<button onclick="openRegister()" style="background:#22c55e;color:#fff;padding:10px 20px;border:none;border-radius:25px;font-weight:700;font-size:16px">Register Profile</button>
+<button onclick="openRegister('')" style="background:#22c55e;color:#fff;padding:10px 20px;border:none;border-radius:25px;font-weight:700;font-size:16px">Register Profile</button>
 </div>
 
 <div style="padding:15px">
 <div style="background:#fff;padding:14px;border-radius:12px;text-align:center;margin:0 0 15px">
-<b>🔒 Job application link opens after payment of 100</b><br><br>
+<b>Pay 100 to Apply for Any Job</b><br><br>
 Pay Via Till Number<br><b style="font-size:22px">1992851</b><br>EUNICE<br>
-Pay 100 to Get Job Details<br><br>
-<button onclick="unlockWithCode()" style="background:#1e3a8a;color:#fff;padding:10px 20px;border:none;border-radius:25px;font-weight:700">I Have Paid - Unlock</button>
+Tap Apply on any job to Register + Pay<br>
 <p id="lockStatus" style="color:#dc2626;font-weight:700;margin:10px 0 0">🔒 LOCKED - Pay 100 to unlock Apply</p>
+<button onclick="enterUnlockCode()" style="background:#1e3a8a;color:#fff;padding:10px 20px;border:none;border-radius:25px;font-weight:700;margin-top:5px">I Have Unlock Code From Eunice</button>
 </div>
 
 <input id="searchBox" oninput="doSearch()" placeholder="Search jobs... e.g Mirema, Driver" style="width:100%;padding:12px;border-radius:25px;border:1px solid #ddd;box-sizing:border-box">
 
 <div id="jobsList">
-
 <div class="job" style="margin-top:15px"><div style="background:#16a34a;color:#fff;padding:12px;border-radius:10px;font-weight:700">📗 DIRECT COMPANY JOBS - SCHOOL DRIVERS</div></div>
 
 <div class="job" style="background:#fff;padding:14px;border-radius:12px;margin:12px 0"><b>SCHOOL - DIRECT 1. Mustard Seed International Schools - School Driver</b><br>NAIROBI - DIRECT<br><br>QUALIFICATION: Valid Licence D1 / D2 / D3 + PSV, 5yrs<br>EMAIL: Apply via WhatsApp<br><button onclick="applyJob('Mustard Seed School Driver')" style="display:block;width:100%;background:#22c55e;color:#fff;padding:12px;border:none;border-radius:25px;font-weight:700;margin-top:12px">Apply Now</button></div>
@@ -61,26 +60,57 @@ Pay 100 to Get Job Details<br><br>
 </div>
 </div>
 
-<div id="registerBox" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.6);padding:20px">
-<div style="background:#fff;padding:20px;border-radius:12px;max-width:400px;margin:40px auto">
-<h3>Register Profile</h3>
+<div id="registerBox" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.6);padding:20px;overflow:auto">
+<div style="background:#fff;padding:20px;border-radius:12px;max-width:400px;margin:20px auto">
+<h3 id="regTitle">Register Profile - Pay 100 to Apply</h3>
+<p style="background:#fef3c7;padding:10px;border-radius:8px"><b>Step 1:</b> Pay 100 to Till <b>1992851</b> (EUNICE)<br><b>Step 2:</b> Fill below + M-PESA code, send to Eunice</p>
 <input id="regName" placeholder="Full Name" style="width:100%;padding:12px;margin:5px 0;border:1px solid #ddd;border-radius:8px;box-sizing:border-box">
 <input id="regPhone" placeholder="Phone e.g 0724..." style="width:100%;padding:12px;margin:5px 0;border:1px solid #ddd;border-radius:8px;box-sizing:border-box">
-<input id="regJob" placeholder="Job you want e.g Driver" style="width:100%;padding:12px;margin:5px 0;border:1px solid #ddd;border-radius:8px;box-sizing:border-box">
-<button onclick="submitRegister()" style="width:100%;background:#22c55e;color:#fff;padding:12px;border:none;border-radius:25px;font-weight:700;margin-top:10px">Submit on WhatsApp</button>
+<input id="regJob" placeholder="Job you want" style="width:100%;padding:12px;margin:5px 0;border:1px solid #ddd;border-radius:8px;box-sizing:border-box">
+<input id="regMpesa" placeholder="M-PESA Code e.g QK123..." style="width:100%;padding:12px;margin:5px 0;border:1px solid #ddd;border-radius:8px;box-sizing:border-box">
+<button onclick="submitRegister()" style="width:100%;background:#25D366;color:#fff;padding:12px;border:none;border-radius:25px;font-weight:700;margin-top:10px">Send M-PESA Code to Eunice on WhatsApp</button>
+<p style="text-align:center;font-size:13px;color:#666">Eunice will check payment and send you an Unlock Code</p>
 <button onclick="closeRegister()" style="width:100%;background:#ddd;padding:10px;border:none;border-radius:25px;margin-top:8px">Close</button>
 </div>
 </div>
 
 <script>
 let unlocked = localStorage.getItem('niceice_paid') === 'yes';
+let OWNER_CODE = 'NICE100';
+let currentJob = '';
 updateLockText();
 function updateLockText(){ document.getElementById('lockStatus').innerHTML = unlocked ? '✅ UNLOCKED - You can now Apply' : '🔒 LOCKED - Pay 100 to unlock Apply'; document.getElementById('lockStatus').style.color = unlocked ? '#16a34a' : '#dc2626'; }
-function unlockWithCode(){ let code = prompt('Enter your M-PESA code after paying 100 to Till 1992851 (e.g QK123...):'); if(code && code.length >= 5){ unlocked = true; localStorage.setItem('niceice_paid','yes'); updateLockText(); alert('Unlocked! Now tap Apply Now.'); } else if(code){ alert('Code too short.'); } }
-function applyJob(job){ if(!unlocked){ alert('🔒 LOCKED\n\nPay 100 to Till 1992851 (EUNICE) first, then tap I Have Paid - Unlock.'); return; } window.open('https://wa.me/254724109252?text=' + encodeURIComponent('Hi, I paid 100 via TILL for ' + job), '_blank'); }
-function openRegister(){ document.getElementById('registerBox').style.display='block'; }
+function applyJob(job){
+  currentJob = job;
+  if(unlocked){
+    window.open('https://wa.me/254724109252?text=' + encodeURIComponent('Hi Eunice, I am unlocked. I want to apply for: ' + job), '_blank');
+    return;
+  }
+  openRegister(job);
+}
+function openRegister(job){
+  currentJob = job || currentJob;
+  document.getElementById('regTitle').innerText = currentJob ? 'Register to Apply: ' + currentJob : 'Register Profile - Pay 100 to Apply';
+  if(currentJob) document.getElementById('regJob').value = currentJob;
+  document.getElementById('registerBox').style.display='block';
+}
 function closeRegister(){ document.getElementById('registerBox').style.display='none'; }
-function submitRegister(){ let n=document.getElementById('regName').value; let p=document.getElementById('regPhone').value; let j=document.getElementById('regJob').value; if(!n||!p){ alert('Please enter Name and Phone'); return; } window.open('https://wa.me/254724109252?text='+encodeURIComponent('NEW PROFILE\nName: '+n+'\nPhone: '+p+'\nWants: '+j),'_blank'); closeRegister(); }
+function submitRegister(){
+  let n=document.getElementById('regName').value;
+  let p=document.getElementById('regPhone').value;
+  let j=document.getElementById('regJob').value;
+  let m=document.getElementById('regMpesa').value;
+  if(!n||!p){ alert('Please enter Name and Phone'); return; }
+  if(!m){ alert('Please enter your M-PESA code after paying 100 to Till 1992851'); return; }
+  window.open('https://wa.me/254724109252?text='+encodeURIComponent('NEW APPLICATION\nName: '+n+'\nPhone: '+p+'\nJob: '+j+'\nM-PESA Code: '+m+'\nPlease send me my Unlock Code.'),'_blank');
+  closeRegister();
+  alert('Sent! Wait for Eunice to send you your Unlock Code on WhatsApp, then tap "I Have Unlock Code".');
+}
+function enterUnlockCode(){
+  let code = prompt('Enter the Unlock Code Eunice sent you on WhatsApp:');
+  if(code && code.trim().toUpperCase() === OWNER_CODE){ unlocked=true; localStorage.setItem('niceice_paid','yes'); updateLockText(); alert('Unlocked! Now tap Apply Now on any job.'); }
+  else if(code){ alert('Wrong code. Send your M-PESA code first, Eunice will send you the correct code.'); }
+}
 function doSearch(){ let q=document.getElementById('searchBox').value.toLowerCase(); document.querySelectorAll('.job').forEach(function(el){ el.style.display = el.textContent.toLowerCase().includes(q) ? 'block' : 'none'; }); }
 </script>
 </body>
