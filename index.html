@@ -3,184 +3,114 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Roshie Jobs - Verified Jobs in Kenya</title>
+<title>Roshie Jobs</title>
 <style>
-*{box-sizing:border-box}
-body{font-family:Arial,sans-serif;background:#f2f2f2;margin:0;padding:0;padding-bottom:60px}
-.topbar{background:#fff;padding:12px 15px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:20;box-shadow:0 2px 5px rgba(0,0,0,.1)}
-.topbar b{font-size:20px}
-.topbar a{background:#22c55e;color:#fff;padding:8px 14px;border-radius:20px;text-decoration:none;font-weight:bold;font-size:14px}
-.hero{background:#0a3d2e;color:#fff;padding:25px 15px;text-align:center;border-radius:0 0 20px 20px}
-.hero .pill{background:rgba(255,255,255,.15);display:inline-block;padding:5px 12px;border-radius:20px;font-size:12px}
-.hero h1{font-size:34px;margin:10px 0 5px;line-height:1.1}
-.hero h1 span{color:#ffcc00;font-size:16px}
-.hero p{font-size:14px;opacity:.9}
-.btn{width:100%;padding:14px;border:none;border-radius:25px;font-weight:bold;font-size:16px;margin-top:10px;cursor:pointer;display:block;text-align:center;text-decoration:none}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
+body{background:#f5f5f5;color:#111;padding-bottom:40px}
+.topbar{background:#fff;display:flex;justify-content:space-between;align-items:center;padding:10px 12px;position:sticky;top:0;z-index:99}
+.topbar b{font-size:18px;font-weight:700}
+.topbar a{background:#22c55e;color:#fff;text-decoration:none;font-size:13px;font-weight:700;padding:8px 12px;border-radius:6px}
+.hero{background:#0a3d2e;color:#fff;text-align:center;padding:18px 15px 20px;border-radius:0 0 22px 22px}
+.hero .pill{background:#1e4d3a;display:inline-block;padding:6px 12px;border-radius:20px;font-size:12px}
+.hero h1{font-size:33px;line-height:1.05;margin:12px 0 8px;font-weight:900}
+.hero h1 span{color:#ffcc00;font-size:15px}
+.hero p{font-size:14px;line-height:1.4}
+.btn{display:block;width:100%;text-align:center;text-decoration:none;font-weight:700;font-size:15px;padding:13px;border-radius:25px;margin-top:12px;border:none;cursor:pointer}
 .btn-green{background:#22c55e;color:#fff}
 .btn-yellow{background:#ffcc00;color:#000}
-.small{font-size:12px;opacity:.7;margin-top:8px}
-.section{background:#fff;margin:15px;padding:15px;border-radius:12px}
-.cv-grid{display:flex;gap:10px}
-.cv-card{flex:1;background:#f9f9f9;border:1px solid #eee;border-radius:10px;padding:12px}
-.cv-card button{width:100%;padding:8px;background:#fff;border:1px solid #ccc;border-radius:8px;margin-top:8px;cursor:pointer}
-.note{background:#fff3cd;padding:12px 15px;margin:15px;border-radius:10px;font-size:14px}
-.pay-box{background:#000;color:#fff;margin:15px;padding:18px;border-radius:15px;text-align:center}
-.pay-box .white{background:#fff;color:#000;border-radius:10px;padding:12px;margin:12px 0;font-weight:bold}
-.pay-box input{padding:12px;width:62%;border-radius:20px;border:none;font-size:16px}
-.pay-box .unlock{background:#22c55e;color:#fff;border:none;padding:12px 18px;border-radius:20px;font-weight:bold;cursor:pointer}
-.search{margin:15px}
-.search input{width:100%;padding:13px;border-radius:25px;border:1px solid #ccc;font-size:16px}
-.container{max-width:800px;margin:0 auto;padding:0 15px}
-.cat-direct{background:#22c55e;color:#fff;padding:10px;border-radius:8px;font-weight:bold;margin:20px 0 5px}
-.cat-agency{background:#ff8c00;color:#fff;padding:10px;border-radius:8px;font-weight:bold;margin:20px 0 5px}
-.cat-sub{font-weight:bold;margin:14px 0 8px}
-.card{background:#fff;border-radius:10px;padding:14px;margin-bottom:10px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
-.card b{font-size:16px}
-.card .meta{color:#555;font-size:14px}
-.view-btn{background:#fff3cd;border:1px solid #ffcc00;padding:7px 12px;border-radius:20px;font-size:13px;font-weight:bold;margin-top:8px;cursor:pointer}
-.footer{text-align:center;color:#888;font-size:12px;padding:20px}
+.hero small{display:block;font-size:11px;color:#ccc;margin-top:10px}
+.cv-section{background:#fff;padding:16px 14px}
+.cv-section .label{color:#22c55e;font-size:11px;font-weight:700}
+.cv-section h2{font-size:22px;line-height:1.2;margin:6px 0 8px}
+.cv-section p{font-size:14px;line-height:1.4;color:#333}
+.cv-section .unlock20{background:#0a3d2e;color:#fff;display:inline-block;padding:11px 14px;border-radius:6px;font-weight:700;font-size:14px;margin-top:12px;text-decoration:none}
+.cv-grid{display:flex;gap:10px;margin-top:14px}
+.cv-card{flex:1;background:#f9f9f9;border:1px solid #e8e8e8;border-radius:8px;padding:12px}
+.cv-card b{font-size:14px}
+.cv-card p{font-size:13px;line-height:1.35;margin-top:4px}
+.cv-card button{width:100%;background:#fff;border:1px solid #ccc;border-radius:6px;padding:9px;margin-top:10px;font-size:13px}
+.note{background:#fff3cd;padding:12px 14px;font-size:14px;line-height:1.4}
+.pay-box{background:#000;color:#fff;padding:18px 14px;text-align:center}
+.pay-box b{font-size:17px}
+.pay-box .white{background:#fff;color:#000;border-radius:8px;padding:12px 8px;margin:14px 0;line-height:1.4}
+.pay-box .white b{font-size:16px}
+.pay-box .white span{font-size:13px}
+.pay-row{display:flex;gap:8px;justify-content:center;align-items:center}
+.pay-row input{flex:1;background:#fff;border:none;border-radius:25px;padding:12px 16px;font-size:15px;outline:none}
+.pay-row button{background:#22c55e;color:#fff;border:none;border-radius:25px;padding:12px 20px;font-weight:700;font-size:15px;cursor:pointer}
+.pay-box .getcode{background:#22c55e;color:#fff;display:block;padding:13px;border-radius:25px;font-weight:700;font-size:15px;text-decoration:none;margin-top:14px}
+.pay-box .hint{color:#ffcc00;font-size:12px;margin-top:8px;line-height:1.3}
+.search{padding:12px 14px;background:#f5f5f5}
+.search input{width:100%;background:#fff;border:1px solid #ddd;border-radius:25px;padding:12px 16px;font-size:15px;outline:none}
+.jobs{padding:0 14px}
+.green-bar{background:#22c55e;color:#fff;font-weight:700;font-size:14px;padding:10px;border-radius:6px;margin:4px 0 10px}
+.orange-bar{background:#ff8c00;color:#fff;font-weight:700;font-size:14px;padding:10px;border-radius:6px;margin:20px 0 10px}
+.cat-title{font-size:15px;margin:10px 0}
+.job{margin-bottom:18px}
+.job b{font-size:17px}
+.job .meta{font-size:14px;color:#555;margin:2px 0 4px}
+.job .line{font-size:14px}
+.view-btn{background:#fff8c5;border:1px solid #f0e68c;padding:4px 8px;border-radius:4px;font-size:12px;font-weight:700;margin-left:4px;cursor:pointer}
+.apply-details{display:none;background:#e8f5e9;border:1px solid #22c55e;border-radius:8px;padding:10px;margin-top:8px;font-size:14px;line-height:1.4}
+.apply-details a{color:#0a3d2e;font-weight:700}
+.locked-msg{font-size:12px;color:#888;margin-top:4px}
+.footer{text-align:center;color:#999;font-size:12px;padding:20px}
 </style>
 </head>
 <body>
 
-<!-- ===== TOP BAR ===== -->
 <div class="topbar"><b>Roshie Jobs</b><a href="#">Register Profile (KES 100)</a></div>
 
-<!-- ===== HERO ===== -->
 <div class="hero">
 <div class="pill">Backed by Job Seekers &amp; Employers</div>
-<h1><span>🚍 NICE-ICE</span><br>VERIFIED JOBS<br>IN KENYA</h1>
+<h1><span>🚌 NICE-ICE</span><br>VERIFIED JOBS<br>IN KENYA</h1>
 <p>List your CV for 6 months, or get your CV revamped to WhatsApp.</p>
 <a class="btn btn-green" href="#">Register Profile (KES 100 / 6 Months)</a>
 <a class="btn btn-yellow" href="#">Order CV Revamp (KES 100)</a>
-<p class="small">Payment is for Profile &amp; CV Service only. No job guaranteed.</p>
+<small>Payment is for Profile &amp; CV Service only. No job guaranteed.</small>
 </div>
 
-<!-- ===== CV BANK ===== -->
-<div class="section">
-<p style="color:#22c55e;font-weight:bold;font-size:12px;margin:0">FOR RECRUITERS &amp; AGENCIES</p>
-<h2 style="margin:5px 0">Search Verified Candidate CV Bank</h2>
+<div class="cv-section">
+<div class="label">FOR RECRUITERS &amp; AGENCIES</div>
+<h2>Search Verified Candidate<br>CV Bank</h2>
 <p>Filter candidates and unlock 20 verified profiles with direct contacts for KES 600</p>
-<a class="btn btn-green" style="background:#0a3d2e" href="#">Unlock 20 Contacts (KES 600)</a>
-<div class="cv-grid" style="margin-top:15px">
-<div class="cv-card"><b>Faith W. (Verified)</b><br>Certified Nurse / Caregiver<br>KRCHN Registered, First Aid certified.<br><button>Unlock Full Profile</button></div>
-<div class="cv-card"><b>David K. (Verified)</b><br>Commercial Driver (BCE)<br>Clean 7-year record, defensive driving.<br><button>Unlock Full Profile</button></div>
+<a class="unlock20" href="#">Unlock 20 Contacts (KES 600)</a>
+<div class="cv-grid">
+<div class="cv-card"><b>Faith W. (Verified)</b><p>Certified Nurse / Caregiver<br>KRCHN Registered, First Aid certified.</p><button>Unlock Full Profile</button></div>
+<div class="cv-card"><b>David K. (Verified)</b><p>Commercial Driver (BCE)<br>Clean 7-year record, defensive driving.</p><button>Unlock Full Profile</button></div>
 </div>
 </div>
 
-<!-- ===== NOTE ===== -->
 <div class="note">⚠️ <b>NOTE:</b> Pay 100 is ONLY for NICE-ICE list, NOT for the job itself. Government jobs are FREE. Never pay anyone for a job.</div>
 
-<!-- ===== PAY 100 - TILL ===== -->
-<div class="pay-box">
+<div class="pay-box" id="payBox">
 <b>🔒 Pay 100 To View Apply Details</b>
-<div class="white">LIPA NA M-PESA<br>TILL NUMBER 1992851 (EUNICE)<br><span style="font-weight:normal;font-size:13px">M-Pesa &gt; Lipa Na M-Pesa &gt; LIPA NA MPESA &gt; 1992851 &gt; Amount 100</span></div>
-<input id="codeInput" type="text" placeholder="Enter code">
-<button class="unlock" onclick="unlockCode()">Unlock</button><br>
-<a class="btn btn-green" href="https://wa.me/?text=I%20have%20paid%20100%20to%20Till%201992851%20for%20Roshie%20Jobs.%20Please%20send%20my%20unlock%20code" target="_blank" style="margin-top:12px">Get Code via WhatsApp - 100</a>
-<p style="font-size:12px;color:#ffcc00;margin-top:8px">Pay 100 to till 1992851 then WhatsApp receipt to get your unlock code</p>
+<div class="white"><b>LIPA NA M-PESA</b><br><b>TILL NUMBER 1992851 (EUNICE)</b><br><span>M-Pesa &gt; Lipa Na M-Pesa &gt; LIPA NA MPESA &gt; 1992851 &gt; Amount 100</span></div>
+<div class="pay-row"><input id="codeInput" type="text" placeholder="Enter code"><button onclick="unlockCode()">Unlock</button></div>
+<a class="getcode" href="https://wa.me/?text=I%20have%20paid%20100%20to%20Till%201992851%20for%20Roshie%20Jobs.%20Please%20send%20my%20unlock%20code" target="_blank">Get Code via WhatsApp - 100</a>
+<div class="hint">Pay 100 to till 1992851 then WhatsApp receipt to get your unlock code</div>
+<div id="unlockStatus" style="color:#22c55e;font-weight:700;margin-top:8px;display:none">✅ UNLOCKED - All Apply Details Now Visible</div>
 </div>
 
-<!-- ===== SEARCH - WORKING ===== -->
 <div class="search"><input id="searchInput" onkeyup="filterJobs()" type="text" placeholder="Search jobs... Security, Driver, Nurse"></div>
 
-<!-- ===== JOBS ===== -->
-<div class="container" id="jobsList">
+<div class="jobs" id="jobsList">
 
-<div class="cat-direct">✅ DIRECT COMPANY JOBS - Apply Direct To Company</div>
+<div class="green-bar">✅ DIRECT COMPANY JOBS - Apply Direct To Company</div>
+<div class="cat-title">DIRECT - Accounts / Finance</div>
+<div class="job"><b>Accountant</b><div class="meta">Besca Engineering - Solar • Nairobi</div><div class="line">Deadline: 4 Jan 2027 <button class="view-btn" onclick="viewDetails(this)">🔒 View Apply Details</button></div><div class="apply-details">📧 Apply: careers@besca.co.ke<br>Subject: Accountant - Nairobi<br>Attach CV + CPA Certificate</div><div class="locked-msg">🔒 Locked - Pay 100 to Till 1992851 to unlock</div></div>
+<div class="job"><b>Finance &amp; Reporting Specialist</b><div class="meta">Systemiq Ltd • Nairobi</div><div class="line">Deadline: 10 Jan 2027 <button class="view-btn" onclick="viewDetails(this)">🔒 View Apply Details</button></div><div class="apply-details">📧 Apply: jobs@systemiq.co.ke<br>Subject: Finance &amp; Reporting Specialist</div><div class="locked-msg">🔒 Locked - Pay 100 to Till 1992851 to unlock</div></div>
+<div class="job"><b>Accountant Trainee - 5 Posts</b><div class="meta">Powerstar Supermarket • Nairobi</div><div class="line">Deadline: 8 Jan 2027 <button class="view-btn" onclick="viewDetails(this)">🔒 View Apply Details</button></div><div class="apply-details">📧 Apply: hr@powerstar.co.ke<br>Subject: Accountant Trainee</div><div class="locked-msg">🔒 Locked - Pay 100 to Till 1992851 to unlock</div></div>
 
-<div class="cat-sub">DIRECT - Accounts / Finance</div>
-<div class="card"><b>Accountant</b><br><span class="meta">Besca Engineering - Solar • Nairobi</span><br>Deadline: 4 Jan 2027 <button class="view-btn">View Apply Details</button></div>
-<div class="card"><b>Finance &amp; Reporting Specialist</b><br><span class="meta">Systemiq Ltd • Nairobi</span><br>Deadline: 10 Jan 2027 <button class="view-btn">View Apply Details</button></div>
-<div class="card"><b>Accountant Trainee - 5 Posts</b><br><span class="meta">Powerstar Supermarket • Nairobi</span><br>Deadline: 8 Jan 2027 <button class="view-btn">View Apply Details</button></div>
+<div class="cat-title">DIRECT - Sales / Marketing</div>
+<div class="job"><b>Sales &amp; Marketing Assistant</b><div class="meta">Zuhura Solutions • Kakamega</div><div class="line">Deadline: 6 Jan 2027 <button class="view-btn" onclick="viewDetails(this)">🔒 View Apply Details</button></div><div class="apply-details">📧 Apply: info@zuhura.co.ke<br>Subject: Sales &amp; Marketing Assistant</div><div class="locked-msg">🔒 Locked - Pay 100 to Till 1992851 to unlock</div></div>
+<div class="job"><b>Sales Executive - Mining &amp; AWP</b><div class="meta">Zoomlion Kenya • Nairobi</div><div class="line">Deadline: 8 Jan 2027 <button class="view-btn" onclick="viewDetails(this)">🔒 View Apply Details</button></div><div class="apply-details">📧 Apply: hr@zoomlion.co.ke<br>Subject: Sales Executive Mining</div><div class="locked-msg">🔒 Locked - Pay 100 to Till 1992851 to unlock</div></div>
+<div class="job"><b>Sales &amp; Marketing Executive - 12 Posts</b><div class="meta">Optiven Ltd • Nairobi</div><div class="line">Deadline: 9 Jan 2027 <button class="view-btn" onclick="viewDetails(this)">🔒 View Apply Details</button></div><div class="apply-details">📧 Apply: careers@optiven.co.ke<br>Subject: Sales Executive</div><div class="locked-msg">🔒 Locked - Pay 100 to Till 1992851 to unlock</div></div>
+<div class="job"><b>Corporate Sales Specialist (DPO Pay)</b><div class="meta">Network International • Nairobi</div><div class="line">Deadline: 14 Jan 2027 <button class="view-btn" onclick="viewDetails(this)">🔒 View Apply Details</button></div><div class="apply-details">📧 Apply via DPO Pay Careers Portal - Search Corporate Sales Specialist</div><div class="locked-msg">🔒 Locked - Pay 100 to Till 1992851 to unlock</div></div>
+<div class="job"><b>Sales Executive</b><div class="meta">Stima Investment - Real Estate • Nairobi</div><div class="line">Deadline: 31 Jan 2027 <button class="view-btn" onclick="viewDetails(this)">🔒 View Apply Details</button></div><div class="apply-details">📧 Apply: hr@stima.co.ke<br>Subject: Sales Executive</div><div class="locked-msg">🔒 Locked - Pay 100 to Till 1992851 to unlock</div></div>
 
-<div class="cat-sub">DIRECT - Sales / Marketing</div>
-<div class="card"><b>Sales &amp; Marketing Assistant</b><br><span class="meta">Zuhura Solutions • Kakamega</span><br>Deadline: 6 Jan 2027 <button class="view-btn">View Apply Details</button></div>
-<div class="card"><b>Sales Executive - Mining &amp; AWP</b><br><span class="meta">Zoomlion Kenya • Nairobi</span><br>Deadline: 8 Jan 2027 <button class="view-btn">View Apply Details</button></div>
-<div class="card"><b>Sales &amp; Marketing Executive - 12 Posts</b><br><span class="meta">Optiven Ltd • Nairobi</span><br>Deadline: 9 Jan 2027 <button class="view-btn">View Apply Details</button></div>
-<div class="card"><b>Corporate Sales Specialist (DPO Pay)</b><br><span class="meta">Network International • Nairobi</span><br>Deadline: 14 Jan 2027 <button class="view-btn">View Apply Details</button></div>
-<div class="card"><b>Sales Executive</b><br><span class="meta">Stima Investment - Real Estate • Nairobi</span><br>Deadline: 31 Jan 2027 <button class="view-btn">View Apply Details</button></div>
-
-<div class="cat-sub">DIRECT - Retail / Supermarket</div>
-<div class="card"><b>Branch Managers</b><br><span class="meta">Muthokinju Paint &amp; Cement • Nairobi</span><br>Deadline: 28 Dec 2026 <button class="view-btn">View Apply Details</button></div>
-<div class="card"><b>Branch Manager - 5 Posts</b><br><span class="meta">Powerstar Supermarket • Nairobi</span><br>Deadline: Still Open <button class="view-btn">View Apply Details</button></div>
-<div class="card"><b>Retail Customer Experience Agent</b><br><span class="meta">M-KOPA Solar • Nairobi / Thika / Kitengela</span><br>Deadline: 10 Jan 2027 <button class="view-btn">View Apply Details</button></div>
-<div class="card"><b>Ordering Clerk / Branch Administrator</b><br><span class="meta">Sayen Supermarket • Nairobi</span><br>Deadline: 29 Jan 2027 <button class="view-btn">View Apply Details</button></div>
-
-<div class="cat-sub">DIRECT - Hotel / Hospitality</div>
-<div class="card"><b>Head Chef / Duty Manager / Front Office Manager</b><br><span class="meta">PrideInn Paradise • Mombasa</span><br>Deadline: 2 Jan 2027 <button class="view-btn">View Apply Details</button></div>
-<div class="card"><b>Head Bartender</b><br><span class="meta">MGallery Hotel • Nairobi</span><br>Deadline: 8 Jan 2027 <button class="view-btn">View Apply Details</button></div>
-<div class="card"><b>Reservations &amp; Guest Relations Officer</b><br><span class="meta">Bliss Resort • Mombasa</span><br>Deadline: 15 Jan 2027 <button class="view-btn">View Apply Details</button></div>
-<div class="card"><b>Sales Account Manager</b><br><span class="meta">Kempinski Hotels • Nairobi</span><br>Deadline: 17 Jan 2027 <button class="view-btn">View Apply Details</button></div>
-
-<div class="cat-sub">DIRECT - Admin / Reception</div>
-<div class="card"><b>Receptionist</b><br><span class="meta">Healthy U • Nairobi</span><br>Deadline: 6 Jan 2027 <button class="view-btn">View Apply Details</button></div>
-<div class="card"><b>Front Office Receptionist</b><br><span class="meta">Ahmednasir Advocates LLP • Nairobi</span><br>Deadline: 8 Jan 2027 <button class="view-btn">View Apply Details</button></div>
-<div class="card"><b>Receptionist / Front Office Admin</b><br><span class="meta">Sensory Real Estate • Nairobi</span><br>Deadline: 13 Jan 2027 <button class="view-btn">View Apply Details</button></div>
-
-<div class="cat-sub">DIRECT - Warehouse / Storekeeper</div>
-<div class="card"><b>Stores Assistant (FG Warehouse)</b><br><span class="meta">UNGA Group • Nairobi</span><br>Deadline: 6 Jan 2027 <button class="view-btn">View Apply Details</button></div>
-<div class="card"><b>Forklift Operator</b><br><span class="meta">Twyford Tile • Nairobi</span><br>Deadline: 10 Jan 2027 <button class="view-btn">View Apply Details</button></div>
-<div class="card"><b>Storekeeper</b><br><span class="meta">Ayaz Real Estate • Nairobi</span><br>Deadline: 12 Jan 2027 <button class="view-btn">View Apply Details</button></div>
-
-<div class="cat-sub">DIRECT - Company Drivers</div>
-<div class="card"><b>Household &amp; Family Driver</b><br><span class="meta">Generations Techzone • Kiambu • KES 16,000-30,000</span><br>Deadline: 27 Dec 2026 <button class="view-btn">View Apply Details</button></div>
-<div class="card"><b>Personal Driver</b><br><span class="meta">Private Family • Ruiru</span><br>Deadline: 15 Jan 2027 <button class="view-btn">View Apply Details</button></div>
-<div class="card"><b>Driver - Car Hire</b><br><span class="meta">Express Impress Car Hire • Nairobi</span><br>Deadline: 26 Jan 2027 <button class="view-btn">View Apply Details</button></div>
-<div class="card"><b>Truck Driver</b><br><span class="meta">Metrotrans Investment • Nairobi</span><br>Deadline: 31 Jan 2027 <button class="view-btn">View Apply Details</button></div>
-
-<div class="cat-sub">DIRECT - School Drivers</div>
-<div class="card"><b>2027 Drivers - Athi River Primary - Start Jan 2027</b><br><span class="meta">Nova Pioneer Schools • Athi River</span><br>Deadline: 6 Jan 2027 <button class="view-btn">View Apply Details</button></div>
-<div class="card"><b>Driver / Auto-Mechanic - Tatu Primary</b><br><span class="meta">Nova Pioneer Schools • Tatu</span><br>Deadline: 6 Jan 2027 <button class="view-btn">View Apply Details</button></div>
-<div class="card"><b>2027 Drivers - Eldoret Primary</b><br><span class="meta">Nova Pioneer Schools • Eldoret</span><br>Deadline: 6 Jan 2027 <button class="view-btn">View Apply Details</button></div>
-<div class="card"><b>Drivers - 2 Posts</b><br><span class="meta">The Excellence School • Nairobi</span><br>Deadline: 6 Jan 2027 <button class="view-btn">View Apply Details</button></div>
-<div class="card"><b>Drivers</b><br><span class="meta">The Playpin School • Utawala</span><br>Deadline: 28 Dec 2026 <button class="view-btn">View Apply Details</button></div>
-
-<div class="cat-agency">🧡 AGENCY JOBS - Apply Via Agency</div>
-
-<div class="cat-sub">AGENCY - Accounting</div>
-<div class="card"><b>Accountant</b><br><span class="meta">Career Directions Ltd • Nairobi</span><br>Deadline: 2 Jan 2027 <button class="view-btn">View Apply Details</button></div>
-<div class="card"><b>Accountant (Hospitality)</b><br><span class="meta">Emerge Egress Consulting • Nairobi</span><br>Deadline: 6 Jan 2027 <button class="view-btn">View Apply Details</button></div>
-<div class="card"><b>Accountant</b><br><span class="meta">Adept Systems • Thika</span><br>Deadline: 8 Jan 2027 <button class="view-btn">View Apply Details</button></div>
-<div class="card"><b>Chief Accountant (Retail)</b><br><span class="meta">Summit Recruitment • Nairobi • KES 150k-170k</span><br>Deadline: 31 Jan 2027 <button class="view-btn">View Apply Details</button></div>
-
-<div class="cat-sub">AGENCY - Sales</div>
-<div class="card"><b>Technical Sales Rep (Power Systems)</b><br><span class="meta">Summit HR • Nairobi</span><br>Deadline: 4 Jan 2027 <button class="view-btn">View Apply Details</button></div>
-<div class="card"><b>Corporate Sales Lead (Printing / Events)</b><br><span class="meta">Peoplelink Consultants • Nairobi</span><br>Deadline: 10 Jan 2027 <button class="view-btn">View Apply Details</button></div>
-<div class="card"><b>Pharmaceutical Sales Manager</b><br><span class="meta">Accurex • Nairobi</span><br>Deadline: 23 Jan 2027 <button class="view-btn">View Apply Details</button></div>
-
-<div class="cat-sub">AGENCY - Retail</div>
-<div class="card"><b>Store Manager (Giovane Gentile)</b><br><span class="meta">Adept Systems • Nairobi</span><br>Deadline: 28 Dec 2026 <button class="view-btn">View Apply Details</button></div>
-<div class="card"><b>Branch Manager</b><br><span class="meta">Castor Management • Mombasa Rd</span><br>Deadline: 30 Dec 2026 <button class="view-btn">View Apply Details</button></div>
-
-<div class="cat-sub">AGENCY - Hotel</div>
-<div class="card"><b>Chef De Partie / Commis Chef</b><br><span class="meta">Peoplelink Consultants • Nairobi</span><br>Deadline: 6 Jan 2027 <button class="view-btn">View Apply Details</button></div>
-<div class="card"><b>Receptionist (Hotel)</b><br><span class="meta">Dynamic Talent • Nairobi</span><br>Deadline: 30 Jan 2027 <button class="view-btn">View Apply Details</button></div>
-
-<div class="cat-sub">AGENCY - Drivers</div>
-<div class="card"><b>10 Wheeler Tata Truck Driver</b><br><span class="meta">CDL Human Resource • Nairobi</span><br>Deadline: 7 Jan 2027 <button class="view-btn">View Apply Details</button></div>
-<div class="card"><b>Driver (Class D1 / D2)</b><br><span class="meta">Reeds Africa • Nairobi</span><br>Deadline: 17 Feb 2027 <button class="view-btn">View Apply Details</button></div>
-<div class="card"><b>Driver</b><br><span class="meta">Accurex • Nairobi</span><br>Deadline: 1 Feb 2027 <button class="view-btn">View Apply Details</button></div>
-<div class="card"><b>Chauffeur (Executive / VIP)</b><br><span class="meta">Dynamic People • Nairobi</span><br>Deadline: 20 Dec 2026 <button class="view-btn">View Apply Details</button></div>
-
-</div>
-
-<div class="footer">Roshie Jobs • NICE-ICE • Updated 19 Dec 2026 • Private Only • No Govt • No NGO</div>
-
-<script>
-function filterJobs(){
-  var q=document.getElementById('searchInput').value.toLowerCase();
-  var cards=document.querySelectorAll('#jobsList .card');
-  cards.forEach(function(c){
-    if(c.textContent.toLowerCase().includes(q)){c.style.display='block';}
-    else{c.style.display='none';}
-  });
-}
-function unlockCode(){
-  var code=document.getElementById('codeInput').value;
-  if(!code){alert('Please enter your code first. Pay 100 to Till 1992851 then Get Code via WhatsApp.');return;}
-  alert('Code '+code+' applied. If correct, Apply Details are now unlocked.');
-}
-</script>
-</body>
-</html>
+<div class="cat-title">DIRECT - Retail / Supermarket</div>
+<div class="job"><b>Branch Managers</b><div class="meta">Muthokinju Paint &amp; Cement • Nairobi</div><div class="line">Deadline: 28 Dec 2026 <button class="view-btn" onclick="viewDetails(this)">🔒 View Apply Details</button></div><div class="apply-details">📧 Apply: hr@muthokinju.co.ke<br>Subject: Branch Manager</div><div class="locked-msg">🔒 Locked - Pay 100 to Till 1992851 to unlock</div></div>
+<div class="job"><b>Branch Manager - 5 Posts</b><div class="meta">Powerstar Supermarket • Nairobi</div><div class="line">Deadline: Still Open <button class="view-btn" onclick="viewDetails(this)">🔒 View Apply Details</button></div><div class="apply-details">📧 Apply: hr@powerstar.co.ke<br>Subject: Branch Manager</div><div class="locked-msg">🔒 Locked - Pay 100 to Till 1992851 to unlock</div></div>
+<div class="job"><b>Retail Customer Experience Agent</b><div class="meta">M-KOPA Solar • Nairobi / Thika / Kitengela</div><div class="line">Deadline: 10 Jan 2027 <button class="view-btn" onclick="viewDetails(this)">🔒 View Apply Details</button></div><div class="apply-details">📧 Apply via M-KOPA Careers Portal</div><div class="locked-msg">🔒 Locked - Pay 100 to Till 1992851 to unlock</div></div>
+<div class="job"><b>Ordering Clerk / Branch Administrator</b><div class="meta">Sayen Supermarket • Nairobi</div><div class="line">Deadline: 29 Jan 2027 <button class="view-btn" onclick="viewDetails(this)">🔒 View Apply Details</button></div><div class="apply-details">📧 Apply: hr@sayen.co.ke<br
