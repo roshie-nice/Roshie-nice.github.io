@@ -13,7 +13,7 @@ Till: 1992851 (EUNICE) | WhatsApp: 0724 109 252
 <div style="background:#1e3a8a;color:#fff;padding:20px 15px;text-align:center">
 <h1 style="margin:0;font-size:32px">NICE-ICE</h1>
 <p style="margin:5px 0 15px">VERIFIED JOBS IN KENYA</p>
-<button onclick="openRegister('')" style="background:#22c55e;color:#fff;padding:10px 20px;border:none;border-radius:25px;font-weight:700;font-size:16px">Register Profile</button>
+<button onclick="openRegister()" style="background:#22c55e;color:#fff;padding:10px 20px;border:none;border-radius:25px;font-weight:700;font-size:16px">Register Profile</button>
 </div>
 <style>
 .section-green{background:#22c55e;color:#fff;padding:14px;border-radius:10px;font-weight:bold;font-size:16px;margin:14px 0 10px}
@@ -27,7 +27,7 @@ Till: 1992851 (EUNICE) | WhatsApp: 0724 109 252
 .btn-orange{background:#ea580c;color:#fff;border:none;padding:10px 18px;border-radius:6px;font-weight:bold;cursor:pointer;font-size:14px}
 .btn-blue{background:#2563eb;color:#fff;border:none;width:100%;padding:12px;border-radius:25px;font-weight:bold;cursor:pointer;font-size:15px}
 .nanny-title{color:#ea580c;font-size:18px}
-.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);align-items:center;justify-content:center;padding:15px;z-index:99}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);align-items:center;justify-content:center;padding:15px;z-index:9999}
 .popup{background:#fff;width:100%;max-width:400px;border-radius:14px;padding:18px}
 .popup input{width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:10px;box-sizing:border-box}
 .popup button{width:100%;padding:12px;border:none;border-radius:8px;font-weight:bold;cursor:pointer}
@@ -62,4 +62,8 @@ Till: 1992851 (EUNICE) | WhatsApp: 0724 109 252
 <div class="job"><h3>ACCOUNTING - DIRECT 2. Tax Accountant - Seal Associates</h3><p>NAIROBI - DIRECT</p><p>QUALIFICATION: Degree Accounting/Finance, Full Time</p><p>EMAIL: 🔒 Locked - Register to Access</p><button class="btn-blue" onclick="openModal('Tax Accountant Seal Associates - DIRECT')">Apply Now</button></div>
 <div class="job"><h3>ACCOUNTING - DIRECT 3. Accountant - Dalton Grand Hotel</h3><p>MURANGA - DIRECT</p><p>QUALIFICATION: CPA (K), 2+ Years</p><p>EMAIL: 🔒 Locked - Register to Access</p><button class="btn-blue" onclick="openModal('Accountant Dalton Grand Hotel - DIRECT')">Apply Now</button></div>
 <div class="section-blue">💼 ACCOUNTING JOBS - AGENCY</div>
-<div class="job"><h3>ACCOUNTING - AGENCY 1. Accountant - Skill-GAP Solutions</h3><p>NAIROBI - AGENCY</p><p>QUALIFICATION: 2-4 Years, Full Time</p><p>EMAIL: 🔒 Locked - Register to Access</p><button class="btn-blue" onclick="openModal('Account
+<div class="job"><h3>ACCOUNTING - AGENCY 1. Accountant - Skill-GAP Solutions</h3><p>NAIROBI - AGENCY</p><p>QUALIFICATION: 2-4 Years, Full Time</p><p>EMAIL: 🔒 Locked - Register to Access</p><button class="btn-blue" onclick="openModal('Accountant Skill-GAP - AGENCY')">Apply Now</button></div>
+<div class="job"><h3>ACCOUNTING - AGENCY 2. Accountant Retail 65K - Corporate Staffing</h3><p>NAIROBI - AGENCY</p><p>QUALIFICATION: Salary KSh 65,000</p><p>EMAIL: 🔒 Locked - Register to Access</p><button class="btn-blue" onclick="openModal('Accountant Retail Corporate Staffing - AGENCY')">Apply Now</button></div>
+<div class="job"><h3>ACCOUNTING - AGENCY 3. Senior Accountant 70-90K - Maverick</h3><p>NAIROBI - AGENCY</p><p>QUALIFICATION: Salary KSh 70,000-90,000</p><p>EMAIL: 🔒 Locked - Register to Access</p><button class="btn-blue" onclick="openModal('Senior Accountant Maverick - AGENCY')">Apply Now</button></div>
+</div>
+<div id="modal" class="modal" onclick="if(event.target==this) closeModal()"><div class="popup"><h3 id="title">Register to Apply</h3><div class="locked"><b>HOW TO REGISTER:</b><br>1. Pay 100 to Till <b>1992851 (EUNICE)</b> for Registration as Member<br>2. Fill this form below<br>3. Send to Eunice on WhatsApp. She will register you and send you the job contact.</div><input id="name" placeholder="Full Name"><input id="phone" placeholder="Phone e.g 0724..."><input id="job" placeholder="Job Name" readonly><input id="code"
