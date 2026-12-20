@@ -17,45 +17,60 @@ Till: 1992851 (EUNICE) | WhatsApp: 0724 109 252
 <button onclick="openRegister('')" style="background:#22c55e;color:#fff;padding:10px 20px;border:none;border-radius:25px;font-weight:700;font-size:16px">Register Profile</button>
 </div>
 
-<div style="padding:15px">
-<div style="background:#fff;padding:14px;border-radius:12px;text-align:center;margin:0 <h3>DRIVER JOBS - DIRECT</h3>
-<div class="job"><h3>1. Mustard Seed International Schools - School Driver</h3><p>DIRECT | NAIROBI | Licence D1/D2/D3 + PSV, 5yrs</p><button class="green" onclick="openModal('Mustard Seed School Driver - DIRECT')">Apply Now</button></div>
-<div class="job"><h3>2. Mirema School - School Driver</h3><p>DIRECT | NAIROBI | 3yrs+, Licence D2, PSV Badge</p><button class="green" onclick="openModal('Mirema School Driver - DIRECT')">Apply Now</button></div>
-<div class="job"><h3>3. CIMMYT - Driver</h3><p>DIRECT | NAIROBI | 3-5yrs, Manual Car</p><button class="green" onclick="openModal('CIMMYT Driver - DIRECT')">Apply Now</button></div>
-<h3>DRIVER JOBS - AGENCY</h3>
-<div class="job"><h3>4. Corporate Driver - Nairobi CBD</h3><p>AGENCY | NAIROBI | Licence BCE, 4yrs, Defensive Driving</p><button class="green" onclick="openModal('Corporate Driver CBD - AGENCY')">Apply Now</button></div>
-<div class="job"><h3>5. Family Driver - Karen</h3><p>AGENCY | KAREN | Licence B, 3yrs, Good Conduct</p><button class="green" onclick="openModal('Family Driver Karen - AGENCY')">Apply Now</button></div>
-<div class="job"><h3>6. Delivery Driver - Westlands</h3><p>AGENCY | WESTLANDS | Licence B/C, 2yrs, Knows Nairobi Routes</p><button class="green" onclick="openModal('Delivery Driver Westlands - AGENCY')">Apply Now</button></div>
-<h3>NANNY JOBS - DIRECT</h3>
-<div class="job"><h3>1. GIGIRI - NANNY</h3><p>DIRECT | 4 Bedroom | 1 Child 15 Years | Salary KSh 15,000</p><p>Age 30-40, Good Conduct + National ID</p><button class="orange" onclick="openModal('GIGIRI - NANNY - DIRECT')">Apply Here</button></div>
-<div class="job"><h3>2. RUNDA - NANNY</h3><p>DIRECT | 3 Bedroom | 2 Kids 4 & 7 Years | Salary KSh 18,000</p><p>Age 25-40, Good Conduct + National ID</p><button class="orange" onclick="openModal('RUNDA - NANNY - DIRECT')">Apply Here</button></div>
-<div class="job"><h3>3. WESTLANDS - NANNY</h3><p>DIRECT | 2 Bedroom | 1 Kid 2 Years | Salary KSh 16,000</p><p>Age 25-38, Good Conduct + National ID</p><button class="orange" onclick="openModal('WESTLANDS - NANNY - DIRECT')">Apply Here</button></div>
-<h3>NANNY JOBS - AGENCY</h3>
-<div class="job"><h3>4. KAREN - NANNY</h3><p>AGENCY | 4 Bedroom | 2 Kids 3 & 6 Years | Salary KSh 20,000</p><p>Age 28-42, Good Conduct + National ID</p><button class="orange" onclick="openModal('KAREN - NANNY - AGENCY')">Apply Here</button></div>
-<div class="job"><h3>5. LAVINGTON - NANNY</h3><p>AGENCY | 3 Bedroom | 1 Kid 1 Year | Salary KSh 17,000</p><p>Age 25-40, Good Conduct + National ID</p><button class="orange" onclick="openModal('LAVINGTON - NANNY - AGENCY')">Apply Here</button></div>
-<h3>ACCOUNTING JOBS - DIRECT</h3>
-<div class="job"><h3>1. Accountant - Emerge Egress Consulting</h3><p>DIRECT | NAIROBI | Full Time | BSc/HND</p><p>Email: careers@emergeegressconsulting.com</p><button class="blue" onclick="openModal('Accountant - Emerge Egress - DIRECT')">Apply Now</button></div>
-<div class="job"><h3>2. Tax Accountant - Seal Associates</h3><p>DIRECT | NAIROBI | Full Time | Degree Accounting/Finance</p><p>Email: hr@sealassociates.co.ke</p><button class="blue" onclick="openModal('Tax Accountant - Seal Associates - DIRECT')">Apply Now</button></div>
-<div class="job"><h3>3. Accountant - Dalton Grand Hotel</h3><p>DIRECT | MURANGA | CPA (K), 2+ Years</p><p>Email: hr@thedaltongrandhotel.com</p><button class="blue" onclick="openModal('Accountant - Dalton Grand Hotel - DIRECT')">Apply Now</button></div>
-<h3>ACCOUNTING JOBS - AGENCY</h3>
-<div class="job"><h3>4. Accountant - Skill-GAP Solutions</h3><p>AGENCY | NAIROBI | Full Time | 2-4 Years</p><p>Email: hr@Skillgap.co.ke</p><button class="blue" onclick="openModal('Accountant - Skill-GAP - AGENCY')">Apply Now</button></div>
-<div class="job"><h3>5. Accountant Retail 65K - Corporate Staffing</h3><p>AGENCY | NAIROBI | Salary KSh 65,000</p><p>Email: jobs@corporatestaffing.co.ke</p><button class="blue" onclick="openModal('Accountant Retail - Corporate Staffing - AGENCY')">Apply Now</button></div>
-<div class="job"><h3>6. Senior Accountant 70-90K - Maverick</h3><p>AGENCY | NAIROBI | Salary KSh 70,000-90,000</p><p>Email: jobs@maverickrecruitment.co.ke</p><button class="blue" onclick="openModal('Senior Accountant - Maverick - AGENCY')">Apply Now</button></div>
+<style>
+.section-green{background:#22c55e;color:#fff;padding:14px;border-radius:10px;font-weight:bold;font-size:16px;margin:14px 0 10px}
+.section-orange{background:#f97316;color:#fff;padding:14px;border-radius:10px;font-weight:bold;font-size:16px;margin:14px 0 10px}
+.section-blue{background:#2563eb;color:#fff;padding:14px;border-radius:10px;font-weight:bold;font-size:16px;margin:14px 0 10px}
+.job{background:#fff;padding:15px;border-radius:12px;margin-bottom:12px;box-shadow:0 1px 4px rgba(0,0,0,0.08)}
+.job h3{margin:0 0 6px;font-size:16px;line-height:1.4}
+.job p{margin:4px 0;font-size:14px;color:#333;line-height:1.5}
+.tag{display:inline-block;background:#ffe8d6;color:#7c2d12;font-size:12px;padding:3px 8px;border-radius:20px;margin:4px 0}
+.btn-green{background:#22c55e;color:#fff;border:none;width:100%;padding:12px;border-radius:25px;font-weight:bold;cursor:pointer;font-size:15px}
+.btn-orange{background:#ea580c;color:#fff;border:none;padding:10px 18px;border-radius:6px;font-weight:bold;cursor:pointer;font-size:14px}
+.btn-blue{background:#2563eb;color:#fff;border:none;width:100%;padding:12px;border-radius:25px;font-weight:bold;cursor:pointer;font-size:15px}
+.nanny-title{color:#ea580c;font-size:18px}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);align-items:center;justify-content:center;padding:15px;z-index:99}
+.popup{background:#fff;width:100%;max-width:400px;border-radius:14px;padding:18px}
+.popup input{width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:10px;box-sizing:border-box}
+.popup button{width:100%;padding:12px;border:none;border-radius:8px;font-weight:bold;cursor:pointer}
+</style>
+<div class="section-green">📋 DIRECT COMPANY JOBS - SCHOOL DRIVERS</div>
+<div class="job"><h3>SCHOOL - DIRECT 1. Mustard Seed International Schools - School Driver</h3><p>NAIROBI - DIRECT</p><p>QUALIFICATION: Valid Licence D1 / D2 / D3 + PSV, 5yrs</p><p>EMAIL: Apply via WhatsApp</p><button class="btn-green" onclick="openModal('Mustard Seed School Driver - DIRECT')">Apply Now</button></div>
+<div class="job"><h3>SCHOOL - DIRECT 2. Mirema School - School Driver</h3><p>NAIROBI - DIRECT</p><p>QUALIFICATION: 3yrs+, Licence D2, PSV Badge, Good Conduct</p><p>EMAIL: Apply via WhatsApp</p><button class="btn-green" onclick="openModal('Mirema School Driver - DIRECT')">Apply Now</button></div>
+<div class="job"><h3>SCHOOL - DIRECT 3. The Playpin School - Drivers</h3><p>NAIROBI (Utawala) - DIRECT</p><p>QUALIFICATION: Licence Class B+, School / Passenger Experience, Knows Utawala</p><p>EMAIL: Apply via WhatsApp</p><button class="btn-green" onclick="openModal('Playpin School Driver - DIRECT')">Apply Now</button></div>
+<div class="job"><h3>SCHOOL - DIRECT 4. JFC Munene College - Senior Driver</h3><p>NAIROBI (Kahawa Sukari) - DIRECT</p><p>QUALIFICATION: KCSE, 3yrs, Licence ABCE + PSV</p><p>EMAIL: Apply via WhatsApp</p><button class="btn-green" onclick="openModal('JFC Munene College Senior Driver - DIRECT')">Apply Now</button></div>
+<div class="section-orange">🏫 AGENCY JOBS - SCHOOL DRIVERS</div>
+<div class="job"><h3>SCHOOL - AGENCY 1. TARO Links - School Bus Driver - Syokimau</h3><p>MACHAKOS - AGENCY</p><p>QUALIFICATION: KCSE, Valid Licence, 3yrs School / Institution</p><p>EMAIL: Apply via WhatsApp</p><button class="btn-green" onclick="openModal('TARO Links School Bus Driver - AGENCY')">Apply Now</button></div>
+<div class="section-green">🏢 DIRECT COMPANY JOBS - COMPANY DRIVERS</div>
+<div class="job"><h3>DRIVER - DIRECT 1. CIMMYT - Driver</h3><p>NAIROBI - DIRECT</p><p>QUALIFICATION: Secondary Education, 3-5yrs Manual Car + Logistics</p><p>EMAIL: Apply via WhatsApp</p><button class="btn-green" onclick="openModal('CIMMYT Driver - DIRECT')">Apply Now</button></div>
+<div class="job"><h3>DRIVER - DIRECT 4. UNOPS - Driver</h3><p>NAIROBI - DIRECT</p><p>QUALIFICATION: KCSE, Licence, 0-2yrs, UN / NGO Experience Advantage</p><p>EMAIL: Apply via WhatsApp</p><button class="btn-green" onclick="openModal('UNOPS Driver - DIRECT')">Apply Now</button></div>
+<div class="section-green">👤 DIRECT COMPANY JOBS - OWN / PERSONAL DRIVERS</div>
+<div class="job"><h3>OWN - DIRECT 1. Nexus Staffing - Company Driver - 22,500</h3><p>NAIROBI - DIRECT</p><p>QUALIFICATION: KCSE, Licence B + A2</p><p>EMAIL: Apply via WhatsApp</p><button class="btn-green" onclick="openModal('Nexus Staffing Company Driver - DIRECT')">Apply Now</button></div>
+<div class="section-orange">👤 AGENCY JOBS - OWN / PERSONAL DRIVERS</div>
+<div class="job"><h3>OWN - AGENCY 1. Brites Management - Personal Driver - 25,000</h3><p>SOUTH B, NAIROBI - AGENCY</p><p>QUALIFICATION: 3yrs, Licence BCE, Good Conduct</p><p>EMAIL: Apply via WhatsApp</p><button class="btn-green" onclick="openModal('Brites Management Personal Driver - AGENCY')">Apply Now</button></div>
+<div class="job"><h3>OWN - AGENCY 2. Emerge Egress - Private Driver to CEO</h3><p>NAIROBI - AGENCY</p><p>QUALIFICATION: KCSE, Licence, 5yrs Personal / Executive Driver</p><p>EMAIL: Apply via WhatsApp</p><button class="btn-green" onclick="openModal('Emerge Egress Private Driver to CEO - AGENCY')">Apply Now</button></div>
+<div class="job"><h3>OWN - AGENCY 3. Nexus Staffing - Professional Defensive Driver (Personal)</h3><p>NAIROBI - AGENCY</p><p>QUALIFICATION: KCSE, Licence, 3yrs Personal Driver, Defensive Driving</p><p>EMAIL: Apply via WhatsApp</p><button class="btn-green" onclick="openModal('Nexus Staffing Defensive Driver - AGENCY')">Apply Now</button></div>
+<div class="section-orange">🧒 NICE-ICE JOBS</div>
+<div class="job"><h3 class="nanny-title">1. GIGIRI - NANNY</h3><p><span class="tag">4 Bedroom House</span></p><p>Kids: 1 Child - Age 15 Years</p><p>Salary: <b>KSh 15,000 per month</b></p><p>Requirements: Age 30-40, Warm, patient, honest, great with teenagers. Must have Good Conduct + National ID</p><button class="btn-orange" onclick="openModal('GIGIRI - NANNY')">Apply Here</button></div>
+<div class="job"><h3 class="nanny-title">2. RUNDA - NANNY</h3><p><span class="tag">3 Bedroom House</span></p><p>Kids: 2 Kids - 4 & 7 Years</p><p>Salary: <b>KSh 18,000 per month</b></p><p>Requirements: Age 25-40, Good Conduct + National ID</p><button class="btn-orange" onclick="openModal('RUNDA - NANNY')">Apply Here</button></div>
+<div class="job"><h3 class="nanny-title">3. WESTLANDS - NANNY</h3><p><span class="tag">2 Bedroom Apartment</span></p><p>Kids: 1 Kid - 2 Years</p><p>Salary: <b>KSh 16,000 per month</b></p><p>Requirements: Age 25-38, Good Conduct + National ID</p><button class="btn-orange" onclick="openModal('WESTLANDS - NANNY')">Apply Here</button></div>
+<div class="job"><h3 class="nanny-title">4. KAREN - NANNY / HOUSE MANAGER</h3><p><span class="tag">4 Bedroom House</span></p><p>Kids: 2 Kids - 3 & 6 Years</p><p>Salary: <b>KSh 20,000 per month</b></p><p>Requirements: Age 28-42, Good Conduct + National ID</p><button class="btn-orange" onclick="openModal('KAREN - NANNY')">Apply Here</button></div>
+<div class="job"><h3 class="nanny-title">5. LAVINGTON - NANNY</h3><p><span class="tag">3 Bedroom House</span></p><p>Kids: 1 Kid - 1 Year</p><p>Salary: <b>KSh 17,000 per month</b></p><p>Requirements: Age 25-40, Good Conduct + National ID</p><button class="btn-orange" onclick="openModal('LAVINGTON - NANNY')">Apply Here</button></div>
+<div class="job"><h3 class="nanny-title">6. KILELESHWA - LIVE-OUT NANNY</h3><p><span class="tag">2 Bedroom Apartment</span></p><p>Kids: 1 Kid - 5 Years</p><p>Salary: <b>KSh 15,000 per month</b></p><p>Requirements: Age 28-40, Good Conduct + National ID</p><button class="btn-orange" onclick="openModal('KILELESHWA - NANNY')">Apply Here</button></div>
+<div class="section-blue">💼 ACCOUNTING JOBS - DIRECT</div>
+<div class="job"><h3>ACCOUNTING - DIRECT 1. Accountant - Emerge Egress Consulting</h3><p>NAIROBI - DIRECT</p><p>QUALIFICATION: BSc/HND, Full Time</p><p>EMAIL: careers@emergeegressconsulting.com</p><button class="btn-blue" onclick="openModal('Accountant Emerge Egress - DIRECT')">Apply Now</button></div>
+<div class="job"><h3>ACCOUNTING - DIRECT 2. Tax Accountant - Seal Associates</h3><p>NAIROBI - DIRECT</p><p>QUALIFICATION: Degree Accounting/Finance, Full Time</p><p>EMAIL: hr@sealassociates.co.ke</p><button class="btn-blue" onclick="openModal('Tax Accountant Seal Associates - DIRECT')">Apply Now</button></div>
+<div class="job"><h3>ACCOUNTING - DIRECT 3. Accountant - Dalton Grand Hotel</h3><p>MURANGA - DIRECT</p><p>QUALIFICATION: CPA (K), 2+ Years</p><p>EMAIL: hr@thedaltongrandhotel.com</p><button class="btn-blue" onclick="openModal('Accountant Dalton Grand Hotel - DIRECT')">Apply Now</button></div>
+<div class="section-blue">💼 ACCOUNTING JOBS - AGENCY</div>
+<div class="job"><h3>ACCOUNTING - AGENCY 1. Accountant - Skill-GAP Solutions</h3><p>NAIROBI - AGENCY</p><p>QUALIFICATION: 2-4 Years, Full Time</p><p>EMAIL: hr@Skillgap.co.ke</p><button class="btn-blue" onclick="openModal('Accountant Skill-GAP - AGENCY')">Apply Now</button></div>
+<div class="job"><h3>ACCOUNTING - AGENCY 2. Accountant Retail 65K - Corporate Staffing</h3><p>NAIROBI - AGENCY</p><p>QUALIFICATION: Salary KSh 65,000</p><p>EMAIL: jobs@corporatestaffing.co.ke</p><button class="btn-blue" onclick="openModal('Accountant Retail Corporate Staffing - AGENCY')">Apply Now</button></div>
+<div class="job"><h3>ACCOUNTING - AGENCY 3. Senior Accountant 70-90K - Maverick</h3><p>NAIROBI - AGENCY</p><p>QUALIFICATION: Salary KSh 70,000-90,000</p><p>EMAIL: jobs@maverickrecruitment.co.ke</p><button class="btn-blue" onclick="openModal('Senior Accountant Maverick - AGENCY')">Apply Now</button></div>
 </div>
-<div id="modal" class="modal" onclick="if(event.target==this) closeModal()"><div class="popup"><h3 id="title">Apply</h3><p><b>Step 1:</b> Pay 100 to Till <b>1992851 (EUNICE)</b><br><b>Step 2:</b> Fill below + M-PESA code, send to Eunice</p><input id="name" placeholder="Full Name"><input id="phone" placeholder="Phone e.g 0724..."><input id="job" placeholder="Job Name" readonly><input id="code" placeholder="M-PESA Code e.g QK123..."><button class="green" onclick="sendWhatsApp()">Send M-PESA Code to Eunice on WhatsApp</button><p style="font-size:12px;text-align:center">Eunice will check payment and send you an Unlock Code</p><button onclick="closeModal()" style="background:none;color:#666">Close</button></div></div>
+<div id="modal" class="modal" onclick="if(event.target==this) closeModal()"><div class="popup"><h3 id="title">Apply</h3><p><b>Step 1:</b> Pay 100 to Till <b>1992851 (EUNICE)</b><br><b>Step 2:</b> Fill below + M-PESA code, send to Eunice</p><input id="name" placeholder="Full Name"><input id="phone" placeholder="Phone e.g 0724..."><input id="job" placeholder="Job Name" readonly><input id="code" placeholder="M-PESA Code e.g QK123..."><button class="btn-green" onclick="sendWhatsApp()">Send M-PESA Code to Eunice on WhatsApp</button><p style="font-size:12px;text-align:center">Eunice will check payment and send you an Unlock Code</p><button onclick="closeModal()" style="background:none;color:#666">Close</button></div></div>
 <script>
 function openModal(job){document.getElementById('modal').style.display='flex';document.getElementById('title').innerText=job;document.getElementById('job').value=job;}
 function closeModal(){document.getElementById('modal').style.display='none';}
 function sendWhatsApp(){var msg="Hello Eunice, I paid 100 to Till 1992851. Name: "+document.getElementById('name').value+" Phone: "+document.getElementById('phone').value+" Job: "+document.getElementById('job').value+" M-PESA Code: "+document.getElementById('code').value;window.open("https://wa.me/254724109252?text="+encodeURIComponent(msg),"_blank");}
 </script>
 </body>
-</html>0 15px">
-Tap Apply on any job to Register + Pay<br>
-<p id="lockStatus" style="color:#dc2626;font-weight:700;margin:10px 0 0">
-<button onclick="enterUnlockCode()" style="background:#1e3a8a;color:#fff;padding:10px 20px;border:none;border-radius:25px;font-weight:700;margin-top:5px">I Have Unlock Code From Eunice</button>
-</div>
-
-<input id="searchBox" oninput="doSearch()" placeholder="Search jobs... e.g Mirema, Driver" style="width:100%;padding:12px;border-radius:25px;border:1px solid #ddd;box-sizing:border-box">
-
-<div id="jobsList">
-<div 
+</html>
