@@ -231,5 +231,106 @@ function closeModal(){document.getElementById('modal').style.display='none';}
 function doSearch(){var q=document.getElementById('search').value.toLowerCase();document.querySelectorAll('.job').forEach(function(j){j.style.display=j.innerText.toLowerCase().includes(q)?'block':'none';});}
 function sendWhatsApp(){var msg="Hello Eunice, I want to REGISTER. I paid 100 to Till 1992851. Name: "+document.getElementById('name').value+" Phone: "+document.getElementById('phone').value+" Job: "+document.getElementById('job').value+" M-PESA Code: "+document.getElementById('code').value;window.open("https://wa.me/254724109252?text="+encodeURIComponent(msg),"_blank");}
 </script>
+  <!-- ONE PASTE - BLURS ALL JOBS -->
+<style>
+.blurred-all{filter:blur(9px);pointer-events:none;user-select:none;}
+#unlockBar{background:#fff;padding:15px;text-align:center;border-radius:12px;margin:10px;}
+</style>
+
+<div id="unlockBar">
+<b>🔒 LOCKED - Enter Unlock Code</b><br>
+<input type="text" id="unlockInput" placeholder="Enter Unlock Code e.g NICE100" style="padding:12px;border-radius:12px;border:1px solid #ddd;width:60%;">
+<button onclick="checkUnlock()" style="background:#22c55e;color:#fff;border:none;padding:12px 20px;border-radius:12px;font-weight:bold;">Unlock</button>
+<p id="unlockMsg" style="font-weight:bold;"></p>
+</div>
+
+<script>
+// Blurs ALL jobs automatically - no need to wrap anything
+document.querySelectorAll('.job-card, .section-head, h3').forEach(function(el){
+  el.classList.add('blurred-all');
+});
+document.getElementById('unlockBar').classList.remove('blurred-all');
+
+var CORRECT_CODE="NICE100";
+function checkUnlock(){
+  if(document.getElementById('unlockInput').value.trim()===CORRECT_CODE){
+    document.querySelectorAll('.blurred-all').forEach(function(el){ el.classList.remove('blurred-all'); });
+    document.getElementById('unlockMsg').innerText="✅ Unlocked! All jobs visible";
+    document.getElementById('unlockMsg').style.color="green";
+    localStorage.setItem('niceice_unlocked','yes');
+  } else {
+    document.getElementById('unlockMsg').innerText="❌ Wrong Code. Pay 100 and ask Eunice.";
+    document.getElementById('unlockMsg').style.color="red";
+  }
+}
+if(localStorage.getItem('niceice_unlocked')==='yes'){
+  document.querySelectorAll('.blurred-all').forEach(function(el){ el.classList.remove('blurred-all'); });
+}
+</script>
+<!-- ONE PASTE - BLURS ALL JOBS -->
+<style>
+.blurred-all{filter:blur(9px);pointer-events:none;user-select:none;}
+#unlockBar{background:#fff;padding:15px;text-align:center;border-radius:12px;margin:10px;}
+</style>
+
+<div id="unlockBar">
+<b>🔒 LOCKED - Enter Unlock Code</b><br>
+<input type="text" id="unlockInput" placeholder="Enter Unlock Code e.g NICE100" style="padding:12px;border-radius:12px;border:1px solid #ddd;width:60%;">
+<button onclick="checkUnlock()" style="background:#22c55e;color:#fff;border:none;padding:12px 20px;border-radius:12px;font-weight:bold;">Unlock</button>
+<p id="unlockMsg" style="font-weight:bold;"></p>
+</div>
+
+<script>
+// Blurs ALL jobs automatically - no need to wrap anything
+document.querySelectorAll('.job-card, .section-head, h3').forEach(function(el){
+  el.classList.add('blurred-all');
+});
+document.getElementById('unlockBar').classList.remove('blurred-all');
+
+var CORRECT_CODE="NICE100";
+function checkUnlock(){
+  if(document.getElementById('unlockInput').value.trim()===CORRECT_CODE){
+    document.querySelectorAll('.blurred-all').forEach(function(el){ el.classList.remove('blurred-all'); });
+    document.getElementById('unlockMsg').innerText="✅ Unlocked! All jobs visible";
+    document.getElementById('unlockMsg').style.color="green";
+    localStorage.setItem('niceice_unlocked','yes');
+  } else {
+    document.getElementById('unlockMsg').innerText="❌ Wrong Code. Pay 100 and ask Eunice.";
+    document.getElementById('unlockMsg').style.color="red";
+  }
+}
+if(localStorage.getItem('niceice_unlocked')==='yes'){
+  document.querySelectorAll('.blurred-all').forEach(function(el){ el.classList.remove('blurred-all'); });
+}
+</script>
+<style>
+.blurred-all{filter:blur(9px);pointer-events:none;user-select:none;}
+#unlockBar{background:#fff;padding:15px;text-align:center;border-radius:12px;margin:10px;}
+</style>
+<div id="unlockBar">
+<b>🔒 LOCKED - Enter Unlock Code</b><br>
+<input type="text" id="unlockInput" placeholder="Enter Unlock Code e.g NICE100" style="padding:12px;border-radius:12px;border:1px solid #ddd;width:60%;">
+<button onclick="checkUnlock()" style="background:#22c55e;color:#fff;border:none;padding:12px 20px;border-radius:12px;font-weight:bold;">Unlock</button>
+<p id="unlockMsg" style="font-weight:bold;"></p>
+</div>
+<script>
+document.querySelectorAll('.job-card, .section-head, h3').forEach(function(el){el.classList.add('blurred-all');});
+document.getElementById('unlockBar').classList.remove('blurred-all');
+var CORRECT_CODE="NICE100";
+function checkUnlock(){
+if(document.getElementById('unlockInput').value.trim()===CORRECT_CODE){
+document.querySelectorAll('.blurred-all').forEach(function(el){el.classList.remove('blurred-all');});
+document.getElementById('unlockMsg').innerText="✅ Unlocked! All jobs visible";
+document.getElementById('unlockMsg').style.color="green";
+localStorage.setItem('niceice_unlocked','yes');
+}else{
+document.getElementById('unlockMsg').innerText="❌ Wrong Code. Pay 100 and ask Eunice.";
+document.getElementById('unlockMsg').style.color="red";
+}
+}
+if(localStorage.getItem('niceice_unlocked')==='yes'){
+document.querySelectorAll('.blurred-all').forEach(function(el){el.classList.remove('blurred-all');});
+}
+  </script>
 </body>
 </html>
