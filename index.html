@@ -344,5 +344,24 @@ var msg = 'Hello Eunice, I have paid 100. Name: '+document.getElementById('fName
 document.getElementById('waLink').href = 'https://wa.me/254724109252?text=' + encodeURIComponent(msg);
 }
 </script>
+  <script>
+window.openForm = function(job){
+document.getElementById('jobTitle').innerText = "Job Application - Registration";
+var j = document.getElementById('fJob');
+if(j){ j.value = "Job Application"; j.style.display = "none"; }
+var m = document.getElementById('regModal');
+if(m){ m.style.display = 'flex'; }
+if(typeof updateWA === 'function'){ updateWA(); }
+};
+window.updateWA = function(){
+var msg = 'Hello Eunice, I have paid 100. Name: '+document.getElementById('fName').value+', Phone: '+document.getElementById('fPhone').value+', Job: Job Application, M-PESA Code: '+document.getElementById('fCode').value;
+document.getElementById('waLink').href = 'https://wa.me/254724109252?text=' + encodeURIComponent(msg);
+};
+document.querySelectorAll('button').forEach(function(b){
+if(b.textContent.includes('Apply')){
+b.setAttribute('onclick',"openForm('Job Application')");
+}
+});
+  </script>
 </body>
 </html>
