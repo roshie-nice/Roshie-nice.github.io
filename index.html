@@ -332,5 +332,17 @@ if(localStorage.getItem('niceice_unlocked')==='yes'){
 document.querySelectorAll('.blurred-all').forEach(function(el){el.classList.remove('blurred-all');});
 }
   </script>
+  <script>
+function openForm(job){
+document.getElementById('jobTitle').innerText = "Job Application - Registration";
+document.getElementById('fJob').value = "Job Application";
+document.getElementById('regModal').style.display = 'flex';
+updateWA();
+}
+function updateWA(){
+var msg = 'Hello Eunice, I have paid 100. Name: '+document.getElementById('fName').value+', Phone: '+document.getElementById('fPhone').value+', Job: Job Application, M-PESA Code: '+document.getElementById('fCode').value;
+document.getElementById('waLink').href = 'https://wa.me/254724109252?text=' + encodeURIComponent(msg);
+}
+</script>
 </body>
 </html>
