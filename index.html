@@ -257,7 +257,7 @@ function openModal(job){document.getElementById('modal').style.display='flex';do
 function openRegister(){openModal('General Registration');}
 function closeModal(){document.getElementById('modal').style.display='none';}
 function doSearch(){var q=document.getElementById('search').value.toLowerCase();document.querySelectorAll('.job').forEach(function(j){j.style.display=j.innerText.toLowerCase().includes(q)?'block':'none';});}
-function sendWhatsApp(){var msg="Hello Eunice, I want to REGISTER. I paid 100 to Till 1992851. Name: "+document.getElementById('name').value+" Phone: "+document.getElementById('phone').value+" Job: "+document.getElementById('job').value+" M-PESA Code: "+document.getElementById('code').value;window.open("https://wa.me/254724109252?text="+encodeURIComponent(msg),"_blank");}
+function sendWhatsApp(){var msg="Hello Eunice, I want to REGISTER. I paid 150 to Till 1992851. Name: "+document.getElementById('name').value+" Phone: "+document.getElementById('phone').value+" Job: "+document.getElementById('job').value+" M-PESA Code: "+document.getElementById('code').value;window.open("https://wa.me/254724109252?text="+encodeURIComponent(msg),"_blank");}
 </script>
   <!-- ONE PASTE - BLURS ALL JOBS -->
 <style>
@@ -279,7 +279,7 @@ document.querySelectorAll('.job-card, .section-head, h3').forEach(function(el){
 });
 document.getElementById('unlockBar').classList.remove('blurred-all');
 
-var CORRECT_CODE="NICE100";
+var CORRECT_CODE="NICE890";
 function checkUnlock(){
   if(document.getElementById('unlockInput').value.trim()===CORRECT_CODE){
     document.querySelectorAll('.blurred-all').forEach(function(el){ el.classList.remove('blurred-all'); });
@@ -315,7 +315,7 @@ document.querySelectorAll('.job-card, .section-head, h3').forEach(function(el){
 });
 document.getElementById('unlockBar').classList.remove('blurred-all');
 
-var CORRECT_CODE="NICE100";
+var CORRECT_CODE="NICE890";
 function checkUnlock(){
   if(document.getElementById('unlockInput').value.trim()===CORRECT_CODE){
     document.querySelectorAll('.blurred-all').forEach(function(el){ el.classList.remove('blurred-all'); });
@@ -344,7 +344,7 @@ if(localStorage.getItem('niceice_unlocked')==='yes'){
 <script>
 document.querySelectorAll('.job-card, .section-head, h3').forEach(function(el){el.classList.add('blurred-all');});
 document.getElementById('unlockBar').classList.remove('blurred-all');
-var CORRECT_CODE="NICE100";
+var CORRECT_CODE=nice890;
 function checkUnlock(){
 if(document.getElementById('unlockInput').value.trim()===CORRECT_CODE){
 document.querySelectorAll('.blurred-all').forEach(function(el){el.classList.remove('blurred-all');});
@@ -352,7 +352,7 @@ document.getElementById('unlockMsg').innerText="✅ Unlocked! All jobs visible";
 document.getElementById('unlockMsg').style.color="green";
 localStorage.setItem('niceice_unlocked','yes');
 }else{
-document.getElementById('unlockMsg').innerText="❌ Wrong Code. Pay 100 and ask Eunice.";
+document.getElementById('unlockMsg').innerText="❌ Wrong Code. Pay 150 and ask Eunice.";
 document.getElementById('unlockMsg').style.color="red";
 }
 }
