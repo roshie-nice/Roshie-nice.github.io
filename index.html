@@ -212,63 +212,7 @@ Till: 1992851 (EUNICE) | WhatsApp: 0724 109 252
 <button onclick="showRegister()" style="width:100%;background:#22c55e;color:#fff;padding:13px;border:0;border-radius:25px;font-weight:bold;cursor:pointer">Apply Now</button>
 </div>
 
-  <style>
-.niceice-locked h1,.niceice-locked h2,.niceice-locked h3,.niceice-locked h4,.niceice-locked p,.niceice-locked span,.niceice-locked li{filter:blur(5px)!important;user-select:none!important}
-.niceice-locked button,.niceice-locked a{filter:none!important;pointer-events:auto!important;cursor:pointer!important;position:relative!important;z-index:999!important}
-#niceiceModal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:99999;padding:20px;font-family:Arial,sans-serif}
-.niceice-form{background:#fff;max-width:400px;margin:30px auto;padding:20px;border-radius:16px}
-.niceice-form input{width:100%;padding:12px;margin:8px 0;border:1px solid #ccc;border-radius:8px;box-sizing:border-box}
-.niceice-btn{width:100%;background:#22c55e;color:#fff;padding:13px;border:0;border-radius:25px;font-weight:bold;font-size:16px;cursor:pointer}
-</style>
-
-<div id="niceiceModal">
-<div class="niceice-form">
-<h3 style="text-align:center">Register to Apply</h3>
-<p style="background:#ff9800;padding:12px;border-radius:10px;font-weight:bold;text-align:center">Pay 150 only<br>Till: 1992851 (EUNICE)<br>WhatsApp: 0724 109 252<br>Access all jobs for 6 Months</p>
-<input id="niName" placeholder="Your Full Name">
-<input id="niPhone" placeholder="Your Phone Number">
-<input id="niCode" placeholder="M-PESA Code">
-<button class="niceice-btn" onclick="sendNiceIce()">Submit Registration</button>
-<button onclick="closeNiceIce()" style="width:100%;padding:12px;margin-top:10px;border:0;border-radius:25px">Close</button>
-</div>
-</div>
-
-<script>
-function openNiceIce(){document.getElementById('niceiceModal').style.display='block'}
-function closeNiceIce(){document.getElementById('niceiceModal').style.display='none'}
-function sendNiceIce(){
-var n=document.getElementById('niName').value,p=document.getElementById('niPhone').value,c=document.getElementById('niCode').value;
-window.open('https://wa.me/254724109252?text='+encodeURIComponent('Hello NiceIce, I want to register. Name: '+n+' Phone: '+p+' M-PESA Code: '+c+' Amount: 150'),'_blank');
-}
-document.addEventListener('DOMContentLoaded',function(){
-document.querySelectorAll('button,a').forEach(function(btn){
-if(btn.textContent.trim().toLowerCase().includes('apply')){
-var card=btn.closest('div,article,section,li');
-if(card){card.classList.add('niceice-locked')}
-btn.removeAttribute('href');
-btn.onclick=function(e){e.preventDefault();e.stopPropagation();openNiceIce();return false};
-}
-});
-});
-</script>
-</div>
-<style>
-button,a{pointer-events:auto!important;position:relative!important;z-index:9999!important;cursor:pointer!important}
-</style>
-<div id="regModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:99999;padding:20px;font-family:Arial">
-<div style="background:#fff;max-width:400px;margin:30px auto;padding:20px;border-radius:16px">
-<h3 style="text-align:center">Register to Apply</h3>
-<p style="background:#ff9800;padding:12px;border-radius:10px;font-weight:bold;text-align:center">Pay 150 only<br>Till: 1992851 (EUNICE)<br>WhatsApp: 0724 109 252</p>
-<input id="rName" placeholder="Full Name" style="width:100%;padding:12px;margin:6px 0;box-sizing:border-box">
-<input id="rPhone" placeholder="Phone Number" style="width:100%;padding:12px;margin:6px 0;box-sizing:border-box">
-<input id="rCode" placeholder="M-PESA Code" style="width:100%;padding:12px;margin:6px 0;box-sizing:border-box">
-<button onclick="sendReg()" style="width:100%;background:#22c55e;color:#fff;padding:13px;border:0;border-radius:25px;font-weight:bold">Submit Registration</button>
-<button onclick="document.getElementById('regModal').style.display='none'" style="width:100%;padding:12px;margin-top:8px;border:0;border-radius:25px">Close</button>
-</div></div>
-<script>
-document.addEventListener('click',function(e){
-var b=e.target.closest('button,a');
-if(b && b.textContent.toLowerCase().includes('apply')){
+  <if(b && b.textContent.toLowerCase().includes('apply')){
 e.preventDefault();e.stopPropagation();
 document.getElementById('regModal').style.display='block';
 }},true);
@@ -283,3 +227,38 @@ function showRegister(){
   window.open("https://wa.me/254724109252?text=Hello%20NiceIce%2C%20I%20want%20to%20register%20for%20Nanny%20Jobs%20-%20150","_blank");
 }
 </script>
+
+<div id="regModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:99999;padding:16px;font-family:Arial">
+<div style="background:#fff;max-width:420px;margin:20px auto;padding:24px;border-radius:20px">
+<h2 id="regTitle" style="margin:0 0 16px;font-size:22px">Register to Apply</h2>
+<div style="background:#fff3b0;padding:14px;border-radius:12px;margin-bottom:16px">
+<b>Step 1:</b> Pay 150 to Till <b>1992851</b> (EUNICE)<br>
+<b>Step 2:</b> Fill below + M-PESA code, send to Eunice
+</div>
+<input id="rName" placeholder="Full Name" style="width:100%;padding:14px;margin:6px 0;border:1px solid #ddd;border-radius:10px;box-sizing:border-box">
+<input id="rPhone" placeholder="Phone e.g 0724..." style="width:100%;padding:14px;margin:6px 0;border:1px solid #ddd;border-radius:10px;box-sizing:border-box">
+<input id="rJob" placeholder="Job Applying For" readonly style="width:100%;padding:14px;margin:6px 0;border:1px solid #ddd;border-radius:10px;box-sizing:border-box;background:#f9f9f9;font-weight:bold">
+<input id="rCode" placeholder="M-PESA Code e.g QK123..." style="width:100%;padding:14px;margin:6px 0;border:1px solid #ddd;border-radius:10px;box-sizing:border-box">
+<button onclick="sendReg()" style="width:100%;background:#22c55e;color:#fff;padding:15px;border:0;border-radius:25px;font-weight:bold;margin-top:10px">Send M-PESA Code to Eunice on WhatsApp</button>
+<p style="text-align:center;color:#555">Eunice will check payment and send you an Unlock Code</p>
+<button onclick="document.getElementById('regModal').style.display='none'" style="width:100%;padding:14px;border:0;border-radius:25px;background:#e5e5e5">Close</button>
+</div></div>
+<script>
+document.addEventListener('click',function(e){
+var b=e.target.closest('button,a');
+if(b && (b.textContent.toLowerCase().includes('apply')||b.textContent.toLowerCase().includes('register'))){
+e.preventDefault();e.stopPropagation();
+var card=b.closest('div,article,section,li');
+var txt=card?card.textContent.toLowerCase():'';
+var job='Job';
+var types=[['driver','Driver'],['nanny','Nanny'],['child minder','Nanny'],['security','Security'],['house help','House Help'],['househelp','House Help'],['cleaner','Cleaner'],['cook','Cook'],['teacher','Teacher'],['receptionist','Receptionist'],['caregiver','Caregiver'],['gardener','Gardener'],['waiter','Waiter'],['waitress','Waitress'],['sales','Sales'],['accountant','Accountant'],['nurse','Nurse']];
+for(var i=0;i<types.length;i++){if(txt.includes(types[i][0])){job=types[i][1];break}}
+document.getElementById('rJob').value=job;
+document.getElementById('regTitle').textContent='Register to Apply - '+job;
+document.getElementById('regModal').style.display='block';
+}},true);
+function sendReg(){
+var t='Hello Eunice, I have paid 150. Name: '+document.getElementById('rName').value+' Phone: '+document.getElementById('rPhone').value+' Job: '+document.getElementById('rJob').value+' M-PESA Code: '+document.getElementById('rCode').value;
+window.open('https://wa.me/254724109252?text='+encodeURIComponent(t),'_blank');
+}
+</script>    
