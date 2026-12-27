@@ -252,7 +252,31 @@ btn.onclick=function(e){e.preventDefault();e.stopPropagation();openNiceIce();ret
 });
 </script>
 </div>
-
+<style>
+button,a{pointer-events:auto!important;position:relative!important;z-index:9999!important;cursor:pointer!important}
+</style>
+<div id="regModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:99999;padding:20px;font-family:Arial">
+<div style="background:#fff;max-width:400px;margin:30px auto;padding:20px;border-radius:16px">
+<h3 style="text-align:center">Register to Apply</h3>
+<p style="background:#ff9800;padding:12px;border-radius:10px;font-weight:bold;text-align:center">Pay 150 only<br>Till: 1992851 (EUNICE)<br>WhatsApp: 0724 109 252</p>
+<input id="rName" placeholder="Full Name" style="width:100%;padding:12px;margin:6px 0;box-sizing:border-box">
+<input id="rPhone" placeholder="Phone Number" style="width:100%;padding:12px;margin:6px 0;box-sizing:border-box">
+<input id="rCode" placeholder="M-PESA Code" style="width:100%;padding:12px;margin:6px 0;box-sizing:border-box">
+<button onclick="sendReg()" style="width:100%;background:#22c55e;color:#fff;padding:13px;border:0;border-radius:25px;font-weight:bold">Submit Registration</button>
+<button onclick="document.getElementById('regModal').style.display='none'" style="width:100%;padding:12px;margin-top:8px;border:0;border-radius:25px">Close</button>
+</div></div>
+<script>
+document.addEventListener('click',function(e){
+var b=e.target.closest('button,a');
+if(b && b.textContent.toLowerCase().includes('apply')){
+e.preventDefault();e.stopPropagation();
+document.getElementById('regModal').style.display='block';
+}},true);
+function sendReg(){
+var t='Hello NiceIce, I want to register. Name: '+document.getElementById('rName').value+' Phone: '+document.getElementById('rPhone').value+' M-PESA: '+document.getElementById('rCode').value+' Amount: 150';
+window.open('https://wa.me/254724109252?text='+encodeURIComponent(t),'_blank');
+}
+</script>
 <script>
 function showRegister(){
   alert("Register to Apply\n\nPay 150 to Till: 1992851 (EUNICE)\nWhatsApp receipt to: 0724 109 252\n\nAccess all jobs for 6 Months");
