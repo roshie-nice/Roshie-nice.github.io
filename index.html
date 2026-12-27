@@ -261,4 +261,21 @@ function sendReg(){
 var t='Hello Eunice, I have paid 150. Name: '+document.getElementById('rName').value+' Phone: '+document.getElementById('rPhone').value+' Job: '+document.getElementById('rJob').value+' M-PESA Code: '+document.getElementById('rCode').value;
 window.open('https://wa.me/254724109252?text='+encodeURIComponent(t),'_blank');
 }
-</script>    
+</script>   
+    <style>
+.blur-secret{filter:blur(5px)!important;user-select:none!important}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+document.querySelectorAll('h1,h2,h3,h4,p,span,div,li').forEach(function(el){
+if(el.children.length>0) return;
+var t=el.textContent.trim();
+var low=t.toLowerCase();
+if(t.length<3 || t.length>90) return;
+if(low.includes('apply')||low.includes('register')||low.includes('qualification')||low.includes('ksh')) return;
+if(low.includes('@')||low.includes('direct')||low.includes('international')||low.includes('school')||low.includes('hotel')||low.includes('hospital')||low.includes('company')||low.includes('ltd')||low.includes('nairobi')||low.includes('kenya')||low.includes('lavington')||low.includes('westlands')||low.includes('karen')||low.includes('mombasa')||low.includes('kisumu')||low.includes('nakuru')||low.includes('eldoret')||low.includes('thika')||low.includes('kiambu')){
+el.classList.add('blur-secret');
+}
+});
+});
+</script>
