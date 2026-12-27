@@ -212,6 +212,45 @@ Till: 1992851 (EUNICE) | WhatsApp: 0724 109 252
 <button onclick="showRegister()" style="width:100%;background:#22c55e;color:#fff;padding:13px;border:0;border-radius:25px;font-weight:bold;cursor:pointer">Apply Now</button>
 </div>
 
+  <style>
+.niceice-locked h1,.niceice-locked h2,.niceice-locked h3,.niceice-locked h4,.niceice-locked p,.niceice-locked span,.niceice-locked li{filter:blur(5px)!important;user-select:none!important}
+.niceice-locked button,.niceice-locked a{filter:none!important;pointer-events:auto!important;cursor:pointer!important;position:relative!important;z-index:999!important}
+#niceiceModal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:99999;padding:20px;font-family:Arial,sans-serif}
+.niceice-form{background:#fff;max-width:400px;margin:30px auto;padding:20px;border-radius:16px}
+.niceice-form input{width:100%;padding:12px;margin:8px 0;border:1px solid #ccc;border-radius:8px;box-sizing:border-box}
+.niceice-btn{width:100%;background:#22c55e;color:#fff;padding:13px;border:0;border-radius:25px;font-weight:bold;font-size:16px;cursor:pointer}
+</style>
+
+<div id="niceiceModal">
+<div class="niceice-form">
+<h3 style="text-align:center">Register to Apply</h3>
+<p style="background:#ff9800;padding:12px;border-radius:10px;font-weight:bold;text-align:center">Pay 150 only<br>Till: 1992851 (EUNICE)<br>WhatsApp: 0724 109 252<br>Access all jobs for 6 Months</p>
+<input id="niName" placeholder="Your Full Name">
+<input id="niPhone" placeholder="Your Phone Number">
+<input id="niCode" placeholder="M-PESA Code">
+<button class="niceice-btn" onclick="sendNiceIce()">Submit Registration</button>
+<button onclick="closeNiceIce()" style="width:100%;padding:12px;margin-top:10px;border:0;border-radius:25px">Close</button>
+</div>
+</div>
+
+<script>
+function openNiceIce(){document.getElementById('niceiceModal').style.display='block'}
+function closeNiceIce(){document.getElementById('niceiceModal').style.display='none'}
+function sendNiceIce(){
+var n=document.getElementById('niName').value,p=document.getElementById('niPhone').value,c=document.getElementById('niCode').value;
+window.open('https://wa.me/254724109252?text='+encodeURIComponent('Hello NiceIce, I want to register. Name: '+n+' Phone: '+p+' M-PESA Code: '+c+' Amount: 150'),'_blank');
+}
+document.addEventListener('DOMContentLoaded',function(){
+document.querySelectorAll('button,a').forEach(function(btn){
+if(btn.textContent.trim().toLowerCase().includes('apply')){
+var card=btn.closest('div,article,section,li');
+if(card){card.classList.add('niceice-locked')}
+btn.removeAttribute('href');
+btn.onclick=function(e){e.preventDefault();e.stopPropagation();openNiceIce();return false};
+}
+});
+});
+</script>
 </div>
 
 <script>
