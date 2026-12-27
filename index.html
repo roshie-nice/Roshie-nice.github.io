@@ -184,212 +184,39 @@ Till: 1992851 (EUNICE) | WhatsApp: 0724 109 252
 
 <div style="font-family:Arial,sans-serif;background:#f2f2f2;padding:12px">
 
-<div style="background:#fff;padding:16px;border-radius:14px;margin-bottom:12px;box-shadow:0 2px 6px rgba(0,0,0,.1)">
-<h3 style="margin:0 0 8px">CHILD MINDER - NANNY</h3>
-<p>NAIROBI - DIRECT<br>
-QUALIFICATION: ECDE Certificate/Diploma, 1-2yrs, Live-in<br>
-EMAIL: 🔒 Locked - Register to Access</p>
-<a href="#" style="display:block;text-align:center;background:#22c55e;color:#fff;padding:13px;border-radius:25px;text-decoration:none;font-weight:bold">Apply Now</a>
+<div style="background:#ff9800;color:#000;text-align:center;padding:14px;font-family:Arial,sans-serif;font-weight:bold">
+Pay 150 only for Registration as a Member to access all jobs and also for Recruiters can access you easily.<br>
+Browse Jobs FREE for 6 Months, then Renewable after 6 Months.<br>
+Till: 1992851 (EUNICE) | WhatsApp: 0724 109 252
 </div>
 
-<div style="background:#fff;padding:16px;border-radius:14px;margin-bottom:12px;box-shadow:0 2px 6px rgba(0,0,0,.1)">
-<h3 style="margin:0 0 8px">LIVE-IN HOUSE HELP - KSh 24,000</h3>
-<p>LAVINGTON, NAIROBI - DIRECT<br>
-QUALIFICATION: Experience, Accommodation + Meals<br>
-EMAIL: 🔒 Locked - Register to Access</p>
-<a href="#" style="display:block;text-align:center;background:#22c55e;color:#fff;padding:13px;border-radius:25px;text-decoration:none;font-weight:bold">Apply Now</a>
+<h2 style="font-family:Arial,sans-serif;text-align:center;background:#ff4fa3;color:#fff;padding:14px;border-radius:12px;margin:12px">👶 NANNY JOBS - NAIROBI</h2>
+
+<div style="font-family:Arial,sans-serif;background:#f2f2f2;padding:12px;position:relative;z-index:2">
+
+<div style="background:#fff;padding:16px;border-radius:14px;margin-bottom:12px">
+<h3>CHILD MINDER - NANNY</h3>
+<p>NAIROBI - DIRECT<br>QUALIFICATION: ECDE, 1-2yrs, Live-in<br>EMAIL: 🔒 Locked - Register to Access</p>
+<button onclick="showRegister()" style="width:100%;background:#22c55e;color:#fff;padding:13px;border:0;border-radius:25px;font-weight:bold;cursor:pointer">Apply Now</button>
 </div>
 
-<div style="background:#fff;padding:16px;border-radius:14px;margin-bottom:12px;box-shadow:0 2px 6px rgba(0,0,0,.1)">
-<h3 style="margin:0 0 8px">LIVE-IN NANNY - KSh 18,047</h3>
-<p>NAIROBI - DIRECT<br>
-QUALIFICATION: 3yrs+, Ready for 2 Weeks Training<br>
-EMAIL: 🔒 Locked - Register to Access</p>
-<a href="#" style="display:block;text-align:center;background:#22c55e;color:#fff;padding:13px;border-radius:25px;text-decoration:none;font-weight:bold">Apply Now</a>
+<div style="background:#fff;padding:16px;border-radius:14px;margin-bottom:12px">
+<h3>LIVE-IN HOUSE HELP - KSh 24,000</h3>
+<p>LAVINGTON, NAIROBI - DIRECT<br>QUALIFICATION: Experience, Accommodation + Meals<br>EMAIL: 🔒 Locked - Register to Access</p>
+<button onclick="showRegister()" style="width:100%;background:#22c55e;color:#fff;padding:13px;border:0;border-radius:25px;font-weight:bold;cursor:pointer">Apply Now</button>
 </div>
 
+<div style="background:#fff;padding:16px;border-radius:14px;margin-bottom:12px">
+<h3>LIVE-IN NANNY - KSh 18,047</h3>
+<p>NAIROBI - DIRECT<br>QUALIFICATION: 3yrs+, 2 Weeks Training<br>EMAIL: 🔒 Locked - Register to Access</p>
+<button onclick="showRegister()" style="width:100%;background:#22c55e;color:#fff;padding:13px;border:0;border-radius:25px;font-weight:bold;cursor:pointer">Apply Now</button>
 </div>
-<!-- SAME POPUP AS MUSTARD SEED DRIVER -->
-<div id="regModal" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.5);z-index:9999;justify-content:center;align-items:center;">
-  <div style="background:#fff;width:90%;max-width:400px;padding:20px;border-radius:15px;">
-    <h3 id="jobTitle" style="margin-top:0;"></h3>
-    <p>Step 1: Pay 150 to Till <b>1992851 (EUNICE)</b><br>Step 2: Fill below + M-PESA code, send to Eunice</p>
-    <input type="text" id="fName" placeholder="Full Name" style="width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:12px;">
-    <input type="tel" id="fPhone" placeholder="Phone e.g 0724..." style="width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:12px;">
-    <input type="text" id="fJob" readonly style="width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:12px;background:#f9f9f9;">
-    <input type="text" id="fCode" placeholder="M-PESA Code e.g QK123..." style="width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:12px;">
-    <a id="waLink" href="#" target="_blank" style="display:block;text-align:center;background:#22c55e;color:#fff;padding:14px;border-radius:12px;text-decoration:none;font-weight:bold;">Send M-PESA Code to Eunice on WhatsApp</a>
-    <p style="text-align:center;font-size:13px;">Eunice will check payment and send you an Unlock Code</p>
-    <p onclick="closeForm()" style="text-align:center;cursor:pointer;">Close</p>
-  </div>
+
 </div>
 
 <script>
-function openForm(job){
-  document.getElementById('jobTitle').innerText = job;
-  document.getElementById('fJob').value = job;
-  document.getElementById('regModal').style.display = 'flex';
-  updateWA();
-}
-function updateWA(){
-  var msg = 'Hello Eunice, I have paid 150. Name: '+document.getElementById('fName').value+', Phone: '+document.getElementById('fPhone').value+', Job: '+document.getElementById('fJob').value+', M-PESA Code: '+document.getElementById('fCode').value;
-  document.getElementById('waLink').href = 'https://wa.me/254724109252?text=' + encodeURIComponent(msg);
-}
-document.getElementById('fName').oninput = updateWA;
-document.getElementById('fPhone').oninput = updateWA;
-document.getElementById('fCode').oninput = updateWA;
-function closeForm(){ document.getElementById('regModal').style.display='none'; }
-</script>
-</style>
-<div id="modal" class="modal" onclick="if(event.target==this) closeModal()"><div class="popup"><h3 id="title">Security Job</h3><p style="font-size:14px">Step 1: Pay 100 to Till <b>1992851 (EUNICE)</b><br>Step 2: Fill below + M-PESA code, send to Eunice</p><input id="name" placeholder="Full Name"><input id="phone" placeholder="Phone e.g 0724..."><input id="job" placeholder="Job Name" readonly><input id="code" placeholder="M-PESA Code e.g QK123..."><button class="btn-green" onclick="sendWhatsApp()">Send M-PESA Code to Eunice on WhatsApp</button><p style="font-size:12px;text-align:center">Eunice will check payment and send you an Unlock Code</p><button onclick="closeModal()" style="background:none;color:#666">Close</button></div></div>
-<script>
-function openModal(job){document.getElementById('modal').style.display='flex';document.getElementById('title').innerText=job;document.getElementById('job').value=job;}
-function openRegister(){openModal('General Registration');}
-function closeModal(){document.getElementById('modal').style.display='none';}
-function doSearch(){var q=document.getElementById('search').value.toLowerCase();document.querySelectorAll('.job').forEach(function(j){j.style.display=j.innerText.toLowerCase().includes(q)?'block':'none';});}
-function sendWhatsApp(){var msg="Hello Eunice, I want to REGISTER. I paid 100 to Till 1992851. Name: "+document.getElementById('name').value+" Phone: "+document.getElementById('phone').value+" Job: "+document.getElementById('job').value+" M-PESA Code: "+document.getElementById('code').value;window.open("https://wa.me/254724109252?text="+encodeURIComponent(msg),"_blank");}
-</script>
-</body>
-</html>
-<div id="modal" class="modal" onclick="if(event.target==this) closeModal()"><div class="popup"><h3 id="title">School Driver</h3><p style="font-size:14px">Step 1: Pay 100 to Till <b>1992851 (EUNICE)</b><br>Step 2: Fill below + M-PESA code, send to Eunice</p><input id="name" placeholder="Full Name"><input id="phone" placeholder="Phone e.g 0724..."><input id="job" placeholder="Job Name" readonly><input id="code" placeholder="M-PESA Code e.g QK123..."><button class="btn-green" onclick="sendWhatsApp()">Send M-PESA Code to Eunice on WhatsApp</button><p style="font-size:12px;text-align:center">Eunice will check payment and send you an Unlock Code</p><button onclick="closeModal()" style="background:none;color:#666">Close</button></div></div>
-<script>
-function openModal(job){document.getElementById('modal').style.display='flex';document.getElementById('title').innerText=job;document.getElementById('job').value=job;}
-function openRegister(){openModal('General Registration');}
-function closeModal(){document.getElementById('modal').style.display='none';}
-function doSearch(){var q=document.getElementById('search').value.toLowerCase();document.querySelectorAll('.job').forEach(function(j){j.style.display=j.innerText.toLowerCase().includes(q)?'block':'none';});}
-function sendWhatsApp(){var msg="Hello Eunice, I want to REGISTER. I paid 150 to Till 1992851. Name: "+document.getElementById('name').value+" Phone: "+document.getElementById('phone').value+" Job: "+document.getElementById('job').value+" M-PESA Code: "+document.getElementById('code').value;window.open("https://wa.me/254724109252?text="+encodeURIComponent(msg),"_blank");}
-</script>
-  <!-- ONE PASTE - BLURS ALL JOBS -->
-<style>
-.blurred-all{filter:blur(9px);pointer-events:none;user-select:none;}
-#unlockBar{background:#fff;padding:15px;text-align:center;border-radius:12px;margin:10px;}
-</style>
-
-<div id="unlockBar">
-<b>🔒 LOCKED - Enter Unlock Code</b><br>
-<input type="text" id="unlockInput" placeholder="Enter Unlock Code e.g NICE100" style="padding:12px;border-radius:12px;border:1px solid #ddd;width:60%;">
-<button onclick="checkUnlock()" style="background:#22c55e;color:#fff;border:none;padding:12px 20px;border-radius:12px;font-weight:bold;">Unlock</button>
-<p id="unlockMsg" style="font-weight:bold;"></p>
-</div>
-
-<script>
-// Blurs ALL jobs automatically - no need to wrap anything
-document.querySelectorAll('.job-card, .section-head, h3').forEach(function(el){
-  el.classList.add('blurred-all');
-});
-document.getElementById('unlockBar').classList.remove('blurred-all');
-
-var CORRECT_CODE="NICE890";
-function checkUnlock(){
-  if(document.getElementById('unlockInput').value.trim()===CORRECT_CODE){
-    document.querySelectorAll('.blurred-all').forEach(function(el){ el.classList.remove('blurred-all'); });
-    document.getElementById('unlockMsg').innerText="✅ Unlocked! All jobs visible";
-    document.getElementById('unlockMsg').style.color="green";
-    localStorage.setItem('niceice_unlocked','yes');
-  } else {
-    document.getElementById('unlockMsg').innerText="❌ Wrong Code. Pay 100 and ask Eunice.";
-    document.getElementById('unlockMsg').style.color="red";
-  }
-}
-if(localStorage.getItem('niceice_unlocked')==='yes'){
-  document.querySelectorAll('.blurred-all').forEach(function(el){ el.classList.remove('blurred-all'); });
+function showRegister(){
+  alert("Register to Apply\n\nPay 150 to Till: 1992851 (EUNICE)\nWhatsApp receipt to: 0724 109 252\n\nAccess all jobs for 6 Months");
+  window.open("https://wa.me/254724109252?text=Hello%20NiceIce%2C%20I%20want%20to%20register%20for%20Nanny%20Jobs%20-%20150","_blank");
 }
 </script>
-<!-- ONE PASTE - BLURS ALL JOBS -->
-<style>
-.blurred-all{filter:blur(9px);pointer-events:none;user-select:none;}
-#unlockBar{background:#fff;padding:15px;text-align:center;border-radius:12px;margin:10px;}
-</style>
-
-<div id="unlockBar">
-<b>🔒 LOCKED - Enter Unlock Code</b><br>
-<input type="text" id="unlockInput" placeholder="Enter Unlock Code e.g NICE100" style="padding:12px;border-radius:12px;border:1px solid #ddd;width:60%;">
-<button onclick="checkUnlock()" style="background:#22c55e;color:#fff;border:none;padding:12px 20px;border-radius:12px;font-weight:bold;">Unlock</button>
-<p id="unlockMsg" style="font-weight:bold;"></p>
-</div>
-
-<script>
-// Blurs ALL jobs automatically - no need to wrap anything
-document.querySelectorAll('.job-card, .section-head, h3').forEach(function(el){
-  el.classList.add('blurred-all');
-});
-document.getElementById('unlockBar').classList.remove('blurred-all');
-
-var CORRECT_CODE="NICE890";
-function checkUnlock(){
-  if(document.getElementById('unlockInput').value.trim()===CORRECT_CODE){
-    document.querySelectorAll('.blurred-all').forEach(function(el){ el.classList.remove('blurred-all'); });
-    document.getElementById('unlockMsg').innerText="✅ Unlocked! All jobs visible";
-    document.getElementById('unlockMsg').style.color="green";
-    localStorage.setItem('niceice_unlocked','yes');
-  } else {
-    document.getElementById('unlockMsg').innerText="❌ Wrong Code. Pay 100 and ask Eunice.";
-    document.getElementById('unlockMsg').style.color="red";
-  }
-}
-if(localStorage.getItem('niceice_unlocked')==='yes'){
-  document.querySelectorAll('.blurred-all').forEach(function(el){ el.classList.remove('blurred-all'); });
-}
-</script>
-<style>
-.blurred-all{filter:blur(9px);pointer-events:none;user-select:none;}
-#unlockBar{background:#fff;padding:15px;text-align:center;border-radius:12px;margin:10px;}
-</style>
-<div id="unlockBar">
-<b>🔒 LOCKED - Enter Unlock Code</b><br>
-<input type="text" id="unlockInput" placeholder="Enter Unlock Code e.g NICE100" style="padding:12px;border-radius:12px;border:1px solid #ddd;width:60%;">
-<button onclick="checkUnlock()" style="background:#22c55e;color:#fff;border:none;padding:12px 20px;border-radius:12px;font-weight:bold;">Unlock</button>
-<p id="unlockMsg" style="font-weight:bold;"></p>
-</div>
-<script>
-document.querySelectorAll('.job-card, .section-head, h3').forEach(function(el){el.classList.add('blurred-all');});
-document.getElementById('unlockBar').classList.remove('blurred-all');
-var CORRECT_CODE=nice890;
-function checkUnlock(){
-if(document.getElementById('unlockInput').value.trim()===CORRECT_CODE){
-document.querySelectorAll('.blurred-all').forEach(function(el){el.classList.remove('blurred-all');});
-document.getElementById('unlockMsg').innerText="✅ Unlocked! All jobs visible";
-document.getElementById('unlockMsg').style.color="green";
-localStorage.setItem('niceice_unlocked','yes');
-}else{
-document.getElementById('unlockMsg').innerText="❌ Wrong Code. Pay 150 and ask Eunice.";
-document.getElementById('unlockMsg').style.color="red";
-}
-}
-if(localStorage.getItem('niceice_unlocked')==='yes'){
-document.querySelectorAll('.blurred-all').forEach(function(el){el.classList.remove('blurred-all');});
-}
-  </script>
-  <script>
-function openForm(job){
-document.getElementById('jobTitle').innerText = "Job Application - Registration";
-document.getElementById('fJob').value = "Job Application";
-document.getElementById('regModal').style.display = 'flex';
-updateWA();
-}
-function updateWA(){
-var msg = 'Hello Eunice, I have paid 150. Name: '+document.getElementById('fName').value+', Phone: '+document.getElementById('fPhone').value+', Job: Job Application, M-PESA Code: '+document.getElementById('fCode').value;
-document.getElementById('waLink').href = 'https://wa.me/254724109252?text=' + encodeURIComponent(msg);
-}
-</script>
-  <script>
-window.openForm = function(job){
-document.getElementById('jobTitle').innerText = "Job Application - Registration";
-var j = document.getElementById('fJob');
-if(j){ j.value = "Job Application"; j.style.display = "none"; }
-var m = document.getElementById('regModal');
-if(m){ m.style.display = 'flex'; }
-if(typeof updateWA === 'function'){ updateWA(); }
-};
-window.updateWA = function(){
-var msg = 'Hello Eunice, I have paid 100. Name: '+document.getElementById('fName').value+', Phone: '+document.getElementById('fPhone').value+', Job: Job Application, M-PESA Code: '+document.getElementById('fCode').value;
-document.getElementById('waLink').href = 'https://wa.me/254724109252?text=' + encodeURIComponent(msg);
-};
-document.querySelectorAll('button').forEach(function(b){
-if(b.textContent.includes('Apply')){
-b.setAttribute('onclick',"openForm('Job Application')");
-}
-});
-  </script>
-</body>
-</html>
