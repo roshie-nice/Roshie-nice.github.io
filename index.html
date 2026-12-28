@@ -436,24 +436,30 @@ el.classList.add('blur-secret');
 <p id="msg" style="color:red"></p>
 </div>
 <script>
+function killForm(){
+ document.querySelectorAll('*').forEach(function(e){
+  if(e.innerText && e.innerText.includes('Send M-PESA Code to Eunice') && e.innerText.length<500){
+   var p=e; for(var i=0;i<6 && p.parentElement;i++){p=p.parentElement; if(p.innerText && p.innerText.includes('Full Name')) p.style.display='none';}
+  }
+ });
+}
 function unlock(){
  if(document.getElementById('c').value.trim()!="4521"){
   document.getElementById('msg').innerText='Wrong code'; return;
  }
  document.getElementById('lock').style.display='none';
  document.querySelectorAll('.blur-secret').forEach(function(e){e.classList.remove('blur-secret');e.style.filter='none'});
- document.querySelectorAll('form').forEach(function(e){e.style.display='none'});
  document.querySelectorAll('*').forEach(function(e){
-  if(e.children.length==0 && e.innerText && e.innerText.includes('Locked')) e.innerText='Unlocked ✅';
-  if(e.children.length==0 && e.innerText && e.innerText.includes('LOCKED')) e.innerText='✅ UNLOCKED';
+  if(e.children.length==0 && e.innerText && (e.innerText.includes('Locked')||e.innerText.includes('LOCKED'))) e.innerText='Unlocked ✅';
  });
- document.addEventListener('click',function(ev){
-  var t=ev.target.innerText||'';
-  if(t.includes('Apply')||t.includes('Register')){
-   ev.preventDefault(); ev.stopImmediatePropagation();
-   document.querySelectorAll('form,[id*=modal],[class*=modal],[id*=popup],[class*=popup]').forEach(function(m){m.style.display='none'});
-   alert('✅ Unlocked! Send your CV to the email on this job.');
+ document.querySelectorAll('button,a').forEach(function(b){
+  if(b.innerText && (b.innerText.includes('Apply')||b.innerText.includes('Register'))){
+   var n=b.cloneNode(true); n.removeAttribute('onclick');
+   n.onclick=function(ev){ev.preventDefault(); killForm(); alert('✅ Unlocked! Send your CV to the email on this job.');};
+   b.parentNode.replaceChild(n,b);
   }
- },true);
+ });
+ new MutationObserver(killForm).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['style','class']});
+ killForm();
 }
-</script>
+     </script>
