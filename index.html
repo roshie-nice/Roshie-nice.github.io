@@ -427,3 +427,21 @@ el.classList.add('blur-secret');
 });
 });
 </script>
+<div id="lock" style="position:fixed;inset:0;background:white;z-index:9999;text-align:center;padding-top:100px;font-family:Arial">
+<h2>🔒 Enter Code</h2>
+<p>Pay 150 on WhatsApp to get the code</p>
+<input id="c" type="number" placeholder="Enter code" style="padding:15px;font-size:20px;width:200px;text-align:center">
+<br><br>
+<button onclick="unlock()" style="padding:15px 40px;font-size:20px;background:green;color:white;border:none;border-radius:10px">UNLOCK</button>
+<p id="msg" style="color:red"></p>
+</div>
+<script>
+function unlock(){
+ if(document.getElementById('c').value=="4521"){
+  document.getElementById('lock').style.display='none';
+  document.querySelectorAll('.blur-secret').forEach(function(e){e.classList.remove('blur-secret')});
+ } else {
+  document.getElementById('msg').innerText='Wrong code';
+ }
+}
+</script>
