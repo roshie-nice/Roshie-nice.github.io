@@ -427,7 +427,7 @@ el.classList.add('blur-secret');
 });
 });
 </script>
-<div id="lock" style="position:fixed;inset:0;background:white;z-index:9999;text-align:center;padding-top:100px;font-family:Arial">
+<div id="lock" style="position:fixed;inset:0;background:white;z-index:99999;text-align:center;padding-top:100px;font-family:Arial">
 <h2>🔒 Enter Code</h2>
 <p>Pay 150 on WhatsApp to get the code</p>
 <input id="c" type="number" placeholder="Enter code" style="padding:15px;font-size:20px;width:200px;text-align:center">
@@ -436,30 +436,22 @@ el.classList.add('blur-secret');
 <p id="msg" style="color:red"></p>
 </div>
 <script>
-function killForm(){
- document.querySelectorAll('*').forEach(function(e){
-  if(e.innerText && e.innerText.includes('Send M-PESA Code to Eunice') && e.innerText.length<500){
-   var p=e; for(var i=0;i<6 && p.parentElement;i++){p=p.parentElement; if(p.innerText && p.innerText.includes('Full Name')) p.style.display='none';}
-  }
- });
-}
 function unlock(){
  if(document.getElementById('c').value.trim()!="4521"){
-  document.getElementById('msg').innerText='Wrong code'; return;
+  document.getElementById('msg').innerText='Wrong code';return;
  }
- document.getElementById('lock').style.display='none';
- document.querySelectorAll('.blur-secret').forEach(function(e){e.classList.remove('blur-secret');e.style.filter='none'});
- document.querySelectorAll('*').forEach(function(e){
-  if(e.children.length==0 && e.innerText && (e.innerText.includes('Locked')||e.innerText.includes('LOCKED'))) e.innerText='Unlocked ✅';
- });
- document.querySelectorAll('button,a').forEach(function(b){
-  if(b.innerText && (b.innerText.includes('Apply')||b.innerText.includes('Register'))){
-   var n=b.cloneNode(true); n.removeAttribute('onclick');
-   n.onclick=function(ev){ev.preventDefault(); killForm(); alert('✅ Unlocked! Send your CV to the email on this job.');};
-   b.parentNode.replaceChild(n,b);
-  }
- });
- new MutationObserver(killForm).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['style','class']});
- killForm();
+ document.getElementById('lock').remove();
+ document.querySelectorAll('.modal').forEach(function(m){m.remove()});
+ document.body.innerHTML=document.body.innerHTML
+  .replaceAll('🔒 Locked - Register to Access','✅ WhatsApp: 0724 109 252')
+  .replaceAll('🔒 LOCKED - Pay 100 to unlock Apply','✅ UNLOCKED - Tap Apply, it goes to WhatsApp')
+  .replaceAll('Tap Apply on any job to Register + Pay','✅ UNLOCKED - Tap Apply Now');
+ window.openModal=function(job){
+  window.location.href='https://wa.me/254724109252?text='+encodeURIComponent('Hi, I paid and used code 4521. I want to apply for: '+job);
+ };
+ window.openForm=window.openModal;
+ window.openRegister=function(){
+  window.location.href='https://wa.me/254724109252?text='+encodeURIComponent('Hi, I paid and used code 4521.');
+ };
 }
-     </script>
+</script>
