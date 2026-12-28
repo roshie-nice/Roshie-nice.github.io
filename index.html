@@ -445,3 +445,21 @@ function unlock(){
  }
 }
 </script>
+<script>
+var oldUnlock=unlock;
+unlock=function(){
+ if(document.getElementById('c').value=="4521"){
+  oldUnlock();
+  document.querySelectorAll('*').forEach(function(e){
+   if(e.children.length==0 && e.innerText && e.innerText.includes('Locked')) e.innerText=e.innerText.replace('🔒 Locked - Register to Access','Unlocked ✅').replace('LOCKED - Pay 100 to unlock Apply','✅ UNLOCKED - You can Apply');
+   if(e.innerText=='Register Profile') e.style.display='none';
+  });
+  document.addEventListener('click',function(ev){
+   if(ev.target.innerText && (ev.target.innerText.includes('Apply')||ev.target.innerText.includes('Register'))){
+    ev.stopPropagation(); ev.preventDefault();
+    setTimeout(function(){document.querySelectorAll('form').forEach(function(f){f.style.display='none'});document.querySelectorAll('[id*=modal],[class*=modal],[id*=popup],[class*=popup]').forEach(function(m){m.style.display='none'})},50);
+   }
+  },true);
+ }
+}
+</script>
