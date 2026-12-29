@@ -243,18 +243,16 @@ jobs.push(
 render();
 </script>
 <script>
-  </script>
+[...document.body.children].forEach(e=>e.style.display='none');
 document.body.insertAdjacentHTML('afterbegin',`
-<div id="lock" style="font-family:Arial;background:#f4f4f8;min-height:100vh">
+<div id="lock" style="font-family:Arial;background:#f4f4f8;min-height:100vh;position:relative;z-index:99999">
 <div style="background:#7b1ee6;border:6px solid #ffe600;color:white;text-align:center;padding:18px 10px 22px">
 <div style="font-size:52px">👩🏽‍💼 👨🏿‍💼</div>
 <div style="font-size:46px;font-weight:900;font-style:italic;line-height:1.05;text-shadow:3px 3px #3b0764">NICE - ICE<br><span style="color:#ffe600">JOBS</span>KENYA</div>
 <div style="font-size:18px;margin-top:14px">💼 Real Jobs • ✉️ Direct Emails • 🕐 Deadlines</div>
 </div>
 <div style="padding:16px">
-<div style="background:#fff8c9;border:2px solid #f5c400;border-radius:18px;padding:18px;font-size:18px;line-height:1.45">
-<b>⚠️ Disclaimer:</b> Nice-Ice Jobs Kenya is a job information platform. We do not employ, recruit, or guarantee jobs. We only share job adverts and employer contacts. Always verify before applying and never pay anyone claiming to offer a job.
-</div>
+<div style="background:#fff8c9;border:2px solid #f5c400;border-radius:18px;padding:18px;font-size:18px;line-height:1.45"><b>⚠️ Disclaimer:</b> Nice-Ice Jobs Kenya is a job information platform. We do not employ, recruit, or guarantee jobs. We only share job adverts and employer contacts. Always verify before applying and never pay anyone claiming to offer a job.</div>
 <div style="background:white;border-radius:20px;padding:22px;margin-top:16px;text-align:center">
 <div style="font-size:30px;font-weight:900">🔒 Enter Code</div>
 <p style="font-size:18px">Pay <b>KSh 150</b> to unlock all jobs for 30 days.</p>
@@ -264,7 +262,6 @@ document.body.insertAdjacentHTML('afterbegin',`
 <p id="msg" style="color:red;font-weight:bold"></p>
 <p>Don't have a code? <a href="https://wa.me/" style="color:#16a34a;font-weight:bold">WhatsApp us</a></p>
 </div></div></div>`);
-document.querySelector('.wrap').style.display='none';
 function unlock(){
 let v=document.getElementById('c').value.trim();
 let ok=(typeof CODES!=='undefined'&&CODES.includes(v))||(typeof CODE!=='undefined'&&v==CODE)||(typeof codes!=='undefined'&&codes.includes(v));
@@ -275,4 +272,5 @@ document.querySelector('.wrap').style.display='block';
 render();
 }
 </script>
-
+</body>
+</html>
