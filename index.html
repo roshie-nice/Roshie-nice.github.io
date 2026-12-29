@@ -243,22 +243,35 @@ jobs.push(
 render();
 </script>
 <script>
-jobs.push(
-["👶 NANNY JOBS - DIRECT","pink","1. Nanny Job – Kiambu Road. Salary: Starting 12k. Type: Live-in. Children: Toddlers. Requirement: Age 25 to 35, cooking, cleaning, Christian, good morals, kind to children. Contact: 0706 846 866."],
-["👶 NANNY JOBS - DIRECT","pink","2. House Manager / Nanny – Rungiri, Kikuyu. Salary: Ksh 7,000. Type: Live-in, 2 bedrooms. Children: 1 child, 7 months. Requirement: Caring, trustworthy, experienced in childcare, reporting immediately. Contact: Rosewood Agency, 0721 240 043."]
-);
-render();
-</script>
-<script>
+document.body.insertAdjacentHTML('afterbegin',`
+<div id="lock" style="font-family:Arial;background:#f4f4f8;min-height:100vh">
+<div style="background:#7b1ee6;border:6px solid #ffe600;color:white;text-align:center;padding:18px 10px 22px">
+<div style="font-size:52px">👩🏽‍💼 👨🏿‍💼</div>
+<div style="font-size:46px;font-weight:900;font-style:italic;line-height:1.05;text-shadow:3px 3px #3b0764">NICE - ICE<br><span style="color:#ffe600">JOBS</span>KENYA</div>
+<div style="font-size:18px;margin-top:14px">💼 Real Jobs • ✉️ Direct Emails • 🕐 Deadlines</div>
+</div>
+<div style="padding:16px">
+<div style="background:#fff8c9;border:2px solid #f5c400;border-radius:18px;padding:18px;font-size:18px;line-height:1.45">
+<b>⚠️ Disclaimer:</b> Nice-Ice Jobs Kenya is a job information platform. We do not employ, recruit, or guarantee jobs. We only share job adverts and employer contacts. Always verify before applying and never pay anyone claiming to offer a job.
+</div>
+<div style="background:white;border-radius:20px;padding:22px;margin-top:16px;text-align:center">
+<div style="font-size:30px;font-weight:900">🔒 Enter Code</div>
+<p style="font-size:18px">Pay <b>KSh 150</b> to unlock all jobs for 30 days.</p>
+<a href="https://wa.me/" style="display:block;background:#22c55e;color:white;text-decoration:none;font-size:21px;font-weight:900;padding:16px;border-radius:16px">💬 Get Code on WhatsApp</a>
+<input id="c" placeholder="Enter code" style="width:88%;padding:16px;font-size:18px;border:1px solid #ccc;border-radius:14px;margin-top:16px">
+<button onclick="unlock()" style="width:95%;padding:16px;margin-top:14px;font-size:21px;font-weight:900;color:white;background:#7b1ee6;border:0;border-radius:16px">Unlock Jobs</button>
+<p id="msg" style="color:red;font-weight:bold"></p>
+<p>Don't have a code? <a href="https://wa.me/" style="color:#16a34a;font-weight:bold">WhatsApp us</a></p>
+</div></div></div>`);
 document.querySelector('.wrap').style.display='none';
 function unlock(){
-if(document.getElementById('c').value.trim()!="4521"){
-document.getElementById('msg').innerText='Wrong code';
-return;
-}
+let v=document.getElementById('c').value.trim();
+let ok=(typeof CODES!=='undefined'&&CODES.includes(v))||(typeof CODE!=='undefined'&&v==CODE)||(typeof codes!=='undefined'&&codes.includes(v));
+if(!ok){document.getElementById('msg').innerText='Wrong code';return;}
 unlocked=true;
 document.getElementById('lock').remove();
 document.querySelector('.wrap').style.display='block';
 render();
 }
 </script>
+
