@@ -257,3 +257,23 @@ body{font-family:Arial,sans-serif;background:#fff;padding:12px}
 .banner h1{margin:0;font-size:34px;line-height:1.15}
 .banner p{margin:8px 0 0;font-size:17px}
 .card{background:#fff;border-radius
+<script>
+document.querySelector('.top').remove();
+document.querySelector('.head').remove();
+var lock=document.getElementById('lock');
+lock.style.position='static';
+lock.style.paddingTop='20px';
+lock.insertAdjacentHTML('beforebegin','<div style="background:linear-gradient(135deg,#7b1fa2,#4a148c);border:5px solid #ffea00;border-radius:22px;padding:18px 10px 20px;margin:6px;text-align:center;color:#fff;font-family:Arial;"><div style="font-size:78px;">👩🏽‍💼 👨🏿‍💼</div><h1 style="margin:5px 0;font-size:46px;font-style:italic;">NICE - ICE<br><span style="color:#ffea00;">JOBS</span>KENYA</h1><p style="font-weight:bold;">💼 Real Jobs • ✉️ Direct Emails • 🕐 Deadlines</p></div>');
+lock.querySelector('h2').innerHTML='🔐 Enter Code';
+var btn=lock.querySelector('button');
+btn.style.background='#7b1fa2';
+btn.style.width='82%';
+btn.style.maxWidth='380px';
+btn.style.padding='17px';
+btn.style.borderRadius='14px';
+document.getElementById('c').style.width='82%';
+document.getElementById('c').style.maxWidth='380px';
+document.getElementById('c').style.padding='16px';
+document.getElementById('c').style.borderRadius='14px';
+lock.insertAdjacentHTML('beforeend','<div style="background:#f3e8ff;border-radius:20px;padding:20px;margin:35px 28px;text-align:center;font-family:Arial;font-size:16px;line-height:1.45;">⚠️ <b>Disclaimer:</b> NICE-ICE shares job information. We are not the employer. 150 is not for job security, is for site access only. Job is not guaranteed. Never pay employer to apply.</div>');
+</script>
