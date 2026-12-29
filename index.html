@@ -249,13 +249,13 @@ jobs.push(
 );
 render();
 </script>
-document.body.insertAdjacentHTML('afterbegin','<div style="background:#6a1b9a;border:5px solid #ffea00;border-radius:22px;padding:20px;margin:6px;text-align:center;color:white;font-family:Arial;"><div style="font-size:70px;">👩🏽‍💼 👨🏿‍💼</div><h1 style="font-size:44px;font-style:italic;margin:5px;">NICE - ICE<br><span style="color:#ffea00;">JOBS</span>KENYA</h1><p><b>💼 Real Jobs • ✉️ Direct Emails • 🕐 Deadlines</b></p></div>');
-document.querySelector('.top').style.display='none';
-document.querySelector('.head').style.display='none';
-var l=document.getElementById('lock');
-l.style.position='relative';
-l.style.paddingTop='30px';
-l.insertAdjacentHTML('beforeend','<div style="background:#f3e8ff;border-radius:20px;padding:20px;margin:30px;font-family:Arial;">⚠️ <b>Disclaimer:</b> NICE-ICE shares job information. We are not the employer. 150 is not for job security, is for site access only. Job is not guaranteed. Never pay employer to apply.</div>');
+document.body.insertAdjacentHTML('beforeend', `
+<style>
+body{font-family:Arial,sans-serif;background:#f2f2f2;margin:0}
+.top,.head,.nav,header{display:none !important}
+h2{font-family:Arial,sans-serif;text-align:center;background:#ff4fa3;color:#fff;padding:14px;border-radius:12px;margin:12px}
+</style>
+`);
 </script>
 <script>
 document.querySelector('.wrap').style.display='none';
