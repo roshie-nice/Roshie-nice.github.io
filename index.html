@@ -235,10 +235,11 @@ render();
     <script>
 jobs.push(
 ["👩 DIRECT JOBS - NANNY","green","1. Live-In Nanny - Kiambu Road - 12K","Contact: 0717644925"],
-["👩 DIRECT JOBS - NANNY","green","2. Live-In Housegirl - Kiambu Road - 8K","2 children 8yrs & 1yr, Form 4 leaver, help with homework | Contact: Facebook inbox"],
+["👩 DIRECT JOBS - NANNY","green","2. Live-In Housegirl - Kiambu Road, Nairobi - KSh 8,000","1 child 8yrs & 1yr old, another nanny helps with baby during day | Patient, love children, clean, organized, honest, hardworking | Form 4 leaver, help with homework | Contact: Call / WhatsApp 0718434265"],
 ["👩 DIRECT JOBS - NANNY","green","3. Live-In Domestic Manager / Nanny - Nairobi - 18K","3 children 17, 13 & 8yrs, accommodation provided, start 4am | Contact: Email Dianah Muthaka"],
 ["👩 DIRECT JOBS - NANNY","green","4. Live-In House Manager / Nanny - Mlolongo - 8K","1 child 4yrs + newborn expected | Contact: 0798936983"],
 ["👩 DIRECT JOBS - NANNY","green","5. Househelp - Westlands, Nairobi - 10K","1 child 2yrs, Age 25-37, 8am-6pm | Contact: Facebook inbox"],
+["👩 DIRECT JOBS - NANNY","green","6. Live-In Nanny - Kiambu Road - KSh 12,000","Age 25-35 | Can cook, very good with cleaning, experience with toddlers | Christian, good morals, very kind to children | Contact: Joyce Gichinga, Call 0706846866"],
 ["👶 AGENCY JOBS - NANNY","purple","1. Live-In Nanny - Ruaka, Thika, Langata, Syokimau, Donholm, Utawala, Kikuyu Kamangu, Athi River, Kajiado, Kamulu, Kiambu Road, Saika, Uthiru, Riara - 6K-13K","Contact: 0717644925"],
 ["👶 AGENCY JOBS - NANNY","purple","2. Live-In House Help - Lavington, Nairobi - 24K","Separate accommodation + meals | Contact: 0726699446"],
 ["👶 AGENCY JOBS - NANNY","purple","3. Live-In Nanny - Nairobi, Nanyuki, Mombasa, Nakuru - 18K","3+ years experience, 2 weeks training | Contact: 0714681893 WhatsApp CV"],
@@ -257,26 +258,25 @@ jobs.push(
 );
 render();
 </script>
+<script>
 document.body.insertAdjacentHTML('afterbegin',`
-<div id="lock" style="font-family:Arial;background:#f4f4f8;min-height:100vh;position:relative;z-index:99999">
-<div style="background:#7b1ee6;border:6px solid #ffe600;color:white;text-align:center;padding:28px 10px">
-<div style="font-size:48px;font-weight:900;font-style:italic;line-height:1.1;text-shadow:3px 3px #3b0764">NICE-ICE<br><span style="color:#ffe600">JOBS</span> KENYA</div>
-<div style="font-size:19px;margin-top:16px">💼 Real Jobs • ✉️ Direct Emails • 🕐 Deadlines</div>
+<div id="lock" style="font-family:Arial;background:#7b1ee6;color:white;text-align:center;padding:30px 16px">
+<div style="font-size:48px;font-weight:900">🔐 NICE-ICE JOBS</div>
+<div style="font-size:19px;margin-top:16px">Real jobs. Real contacts.</div>
 </div>
-<div style="padding:16px">
-<div style="background:#fff8c9;border:2px solid #f5c400;border-radius:18px;padding:18px;font-size:18px;line-height:1.45"><b>⚠️ Disclaimer:</b> Nice-Ice Jobs Kenya is a job listing platform. We do not employ, recruit, or guarantee employment. We only share job adverts and employer contacts. Always verify jobs before applying and never pay anyone who promises you a job.150 is not for job security.its only  for site access to jobs .</div>
-<div style="background:white;border-radius:20px;padding:22px;margin-top:16px;text-align:center">
-<div style="font-size:32px;font-weight:900">🔒 Enter Code</div>
+<div style="padding:16px;background:#7b1ee6">
+<div style="background:#fff8c9;border:2px solid #f0c400;border-radius:20px;padding:20px;text-align:center">
+<div style="background:white;border-radius:20px;padding:20px">
+<div style="font-size:32px;font-weight:900">🔐 Enter Code</div>
 <p style="font-size:19px">Pay <b>KSh 150</b> to unlock all jobs.</p>
-<input id="c" placeholder="Enter code "
-"style="width:88%;padding:17px;font-size:19px;border:1px solid #ccc;border-radius:14px;margin-top:16px">
-<button onclick="unlock()" style="width:95%;padding:17px;margin-top:14px;font-size:22px;font-weight:900;color:white;background:#7b1ee6;border:0;border-radius:16px">Unlock Jobs</button>
+<input id="c" placeholder="Enter code" style="width:88%;padding:17px;font-size:19px;text-align:center;border-radius:12px">
+<button onclick="unlock()" style="width:95%;padding:17px;margin-top:14px;background:#7b1ee6;color:white;font-size:19px;font-weight:bold;border:0;border-radius:12px">Unlock Jobs</button>
 <p id="msg" style="color:red;font-weight:bold"></p>
 </div></div></div>`);
 window.scrollTo(0,0);
+let unlocked=false;
 function unlock(){
-if(document.getElementById('c').value.trim()!=="4521"){
-document.getElementById('msg').innerText='Wrong code';return;}
+if(document.getElementById('c').value.trim()!="4521"){document.getElementById('msg').innerText="Wrong code";return;}
 unlocked=true;
 document.getElementById('lock').remove();
 document.querySelector('.wrap').style.display='block';
