@@ -259,29 +259,9 @@ jobs.push(
 render();
 </script>
 <script>
-document.body.insertAdjacentHTML('afterbegin',`
-<div id="lock" style="font-family:Arial;background:#7b1ee6;color:white;text-align:center;padding:30px 16px">
-<div style="font-size:48px;font-weight:900">🔐 NICE-ICE JOBS</div>
-<div style="font-size:19px;margin-top:16px">Real jobs. Real contacts.</div>
+<div style="background:linear-gradient(180deg,#8b00ff,#5b00b3);border:5px solid #ffe600;border-radius:20px;padding:25px 10px;text-align:center;margin:5px;">
+  <div style="font-size:70px;">👩🏽‍💼 👨🏿‍💼</div>
+  <h1 style="color:white;font-style:italic;font-size:48px;margin:5px;line-height:1;">NICE - ICE</h1>
+  <h1 style="font-style:italic;font-size:48px;margin:5px;line-height:1;"><span style="color:#ffe600;">JOBS</span><span style="color:white;">KENYA</span></h1>
+  <p style="color:white;font-size:18px;">💼 Real Jobs • ✉️ Direct Emails • 🕐 Deadlines</p>
 </div>
-<div style="padding:16px;background:#7b1ee6">
-<div style="background:#fff8c9;border:2px solid #f0c400;border-radius:20px;padding:20px;text-align:center">
-<div style="background:white;border-radius:20px;padding:20px">
-<div style="font-size:32px;font-weight:900">🔐 Enter Code</div>
-<p style="font-size:19px">Pay <b>KSh 150</b> to unlock all jobs.</p>
-<input id="c" placeholder="Enter code" style="width:88%;padding:17px;font-size:19px;text-align:center;border-radius:12px">
-<button onclick="unlock()" style="width:95%;padding:17px;margin-top:14px;background:#7b1ee6;color:white;font-size:19px;font-weight:bold;border:0;border-radius:12px">Unlock Jobs</button>
-<p id="msg" style="color:red;font-weight:bold"></p>
-</div></div></div>`);
-window.scrollTo(0,0);
-let unlocked=false;
-function unlock(){
-if(document.getElementById('c').value.trim()!="4521"){document.getElementById('msg').innerText="Wrong code";return;}
-unlocked=true;
-document.getElementById('lock').remove();
-document.querySelector('.wrap').style.display='block';
-render();
-}
-</script>
-</body>
-</html>
