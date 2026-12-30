@@ -1,13 +1,8 @@
 <!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>NICE-ICE Jobs</title>
-<style>body{font-family:sans-serif;background:#f1f5f9;margin:0}.top{background:#f59e0b;padding:12px;text-align:center;font-weight:700;font-size:14px}.head{background:#1e3a8a;color:#fff;padding:20px;text-align:center}.wrap{padding:12px}.sec{color:#fff;padding:14px;border-radius:10px;font-weight:bold;margin:14px 0 10px}.green{background:#22c55e}.orange{background:#f97316}.blue{background:#2563eb}.job{background:#fff;padding:15px;border-radius:12px;margin-bottom:12px}.job h3{margin:0 0 6px;font-size:16px}.job p{margin:4px 0;font-size:14px;line-height:1.5}button{color:#fff;border:none;width:100%;padding:12px;border-radius:25px;font-weight:bold;background:#22c55e}input{width:100%;padding:12px;box-sizing:border-box;border-radius:10px;border:1px solid #ddd}</style></head><body>
+<style>body{font-family:sans-serif;background:#f1f5f9;margin:0}.top{background:#f59e0b;padding:12px;text-align:center;font-weight:700;font-size:14px}.head{background:#1e3a8a;color:#fff;padding:20px;text-align:center}.wrap{padding:12px}.sec{color:#fff;padding:14px;border-radius:10px;font-weight:bold;margin:14px 0 10px}.green{background:#22c55e}.orange{background:#f97316}.blue{background:#2563eb}.purple{background:#7c3aed}.job{background:#fff;padding:15px;border-radius:12px;margin-bottom:12px}.job h3{margin:0 0 6px;font-size:16px}.job p{margin:4px 0;font-size:14px;line-height:1.5}button{color:#fff;border:none;width:100%;padding:12px;border-radius:25px;font-weight:bold;background:#22c55e}input{width:100%;padding:12px;box-sizing:border-box;border-radius:10px;border:1px solid #ddd}</style></head><body>
 <div class="top">Pay 150 only for Registration to access all jobs<br>Browse FREE 6 Months, Renewable<br>Till: 1992851 | WhatsApp: 0724 109 252</div>
-<div class="head"><h1>NICE-ICE</h1><p>VERIFIED JOBS IN KENYA</p></div><div style="position:fixed;top:5px;left:5px;right:5px;z-index:9999;background:linear-gradient(180deg,#8b00ff,#5b00b3);border:5px solid #ffe600;border-radius:20px;padding:20px 10px;text-align:center;">
-  <div style="font-size:60px;">👩🏽‍💼 👨🏿‍💼</div>
-  <h1 style="color:white;font-style:italic;font-size:42px;margin:5px;line-height:1;">NICE - ICE</h1>
-  <h1 style="font-style:italic;font-size:42px;margin:5px;line-height:1;"><span style="color:#ffe600;">JOBS</span><span style="color:white;">KENYA</span></h1>
-  <p style="color:white;font-size:16px;">💼 Real Jobs • ✉️ Direct Emails • 🕐 Deadlines</p>
-</div>
-<div id="lock" style="position:fixed;inset:0;background:#fff;z-index:9999;text-align:center;padding-top:100px"><h2>🔒 Enter Code</h2><p>Pay 150 on WhatsApp to get the code</p><input id="c" type="number" placeholder="Enter code" style="width:200px;text-align:center;font-size:20px"><br><br><button onclick="unlock()" style="width:200px">UNLOCK</button><p id="msg" style="color:red"></p></div>
+<div class="head"><h1>NICE-ICE</h1><p>VERIFIED JOBS IN KENYA</p></div>
+<div id="lock" style="position:fixed;inset:0;background:#fff;z-index:9999;text-align:center;overflow-y:auto;padding-bottom:30px"><div style="background:linear-gradient(180deg,#8b00ff,#5b00b3);border:5px solid #ffe600;padding:20px 10px;text-align:center;"><div style="font-size:60px;">👩🏽‍💼 👨🏿‍💼</div><h1 style="color:white;font-style:italic;font-size:42px;margin:5px;line-height:1;">NICE - ICE</h1><h1 style="font-style:italic;font-size:42px;margin:5px;line-height:1;"><span style="color:#ffe600;">JOBS</span><span style="color:white;">KENYA</span></h1><p style="color:white;font-size:16px;">💼 Real Jobs • ✉️ Direct Emails • 🕐 Deadlines</p></div><h2>🔒 Enter Code</h2><p>Pay 150 on WhatsApp to get the code</p><input id="c" type="number" placeholder="Enter code" style="width:200px;text-align:center;font-size:20px"><br><br><button onclick="unlock()" style="width:200px;background:#7c3aed">UNLOCK</button><p id="msg" style="color:red"></p><div style="background:#f3e8ff;border-radius:15px;padding:15px;margin:30px auto;max-width:500px;">⚠️ <b>Disclaimer:</b> NICE-ICE shares job information. We are not the employer. 150 is not for job security, is for site access only. Job is not guaranteed. Never pay employer to apply.</div></div>
 <div class="wrap"><input id="s" oninput="search()" placeholder="Search jobs..."><div id="list"></div></div>
 <script>
 var jobs=[
@@ -22,12 +17,12 @@ var jobs=[
 ["👤 AGENCY JOBS - OWN / PERSONAL DRIVERS","orange","2. Emerge Egress - Private Driver to CEO","NAIROBI - AGENCY<br><b>REQUIREMENTS:</b><br>• KCSE, valid licence, 5 years experience","careers@emergeegressconsulting.com"]
 ];
 var unlocked=false;
-function render(){var h='',last='';jobs.forEach(function(j,i){if(j[0]!=last){h+='<div class="sec '+j[1]+'">'+j[0]+'</div>';last=j[0];}var c=!unlocked?'🔒 Locked - Enter Code':(j[4]=='WA'?'✅ WhatsApp 0724 109 252':j[4].startsWith('LINK:')?'✅ Apply on Company Website':'EMAIL: ✅ '+j[4]);h+='<div class="job"><h3>'+j[2]+'</h3><p>'+j[3]+'</p><p>'+c+'</p><button onclick="applyJob('+i+')">Apply Now</button></div>';});document.getElementById('list').innerHTML=h;}
+function render(){var h='',last='';jobs.forEach(function(j,i){if(j[0]!=last){h+='<div class="sec '+j[1]+'">'+j[0]+'</div>';last=j[0];}var body=j[3]||'',contact=j[4]||'';var c=!unlocked?'🔒 Locked - Enter Code':(contact=='WA'?'✅ WhatsApp 0724 109 252':contact.startsWith('LINK:')?'✅ Apply on Company Website':contact?'EMAIL: ✅ '+contact:'');h+='<div class="job"><h3>'+j[2]+'</h3><p>'+body+'</p><p>'+c+'</p><button onclick="applyJob('+i+')">Apply Now</button></div>';});document.getElementById('list').innerHTML=h;}
 function unlock(){if(document.getElementById('c').value.trim()!="4521"){document.getElementById('msg').innerText='Wrong code';return;}unlocked=true;document.getElementById('lock').remove();render();}
-function applyJob(i){if(!unlocked)return;var j=jobs[i];if(j[4]=='WA')location.href='https://wa.me/254724109252?text='+encodeURIComponent('Hi, I used code 4521. I want '+j[2]);else if(j[4].startsWith('LINK:'))location.href=j[4].slice(5);else location.href='mailto:'+j[4]+'?subject='+encodeURIComponent(j[2]);}
+function applyJob(i){if(!unlocked)return;var j=jobs[i];if(!j[4])return;if(j[4]=='WA')location.href='https://wa.me/254724109252?text='+encodeURIComponent('Hi, I used code 4521. I want '+j[2]);else if(j[4].startsWith('LINK:'))location.href=j[4].slice(5);else location.href='mailto:'+j[4]+'?subject='+encodeURIComponent(j[2]);}
 function search(){var q=document.getElementById('s').value.toLowerCase();document.querySelectorAll('.job').forEach(function(e){e.style.display=e.innerText.toLowerCase().includes(q)?'':'none';});}
 render();
-</script></body></html>
+</script>
 <script>
 jobs.push(
 ["💼 ACCOUNTING JOBS - DIRECT","blue","1. Accountant - Emerge Egress","NAIROBI - DIRECT<br><b>REQUIREMENTS:</b><br>• Degree Commerce Accounting/Finance, Business Admin or related<br>• Minimum CPA Part 2, CPA-K/ACCA finalist preferred<br>• At least 4 years hands-on accounting, hospitality preferred<br>• Accounting software, intermediate-advanced Excel<br>• Kenyan tax laws, KRA iTax","careers@emergeegressconsulting.com"],
@@ -36,10 +31,8 @@ jobs.push(
 ["💼 ACCOUNTING JOBS - AGENCY","blue","1. Accountant - Skill-GAP Solutions","NAIROBI - AGENCY, Solar Company<br><b>REQUIREMENTS:</b><br>• Accounting qualification<br>• 2-4 years experience<br>• Subject: Accountant","hr@skillgap.co.ke"],
 ["💼 ACCOUNTING JOBS - AGENCY","blue","2. Accountant Retail 65K - Corporate Staffing","NAIROBI - AGENCY<br>Salary KSh 65,000<br><b>REQUIREMENTS:</b><br>• Bachelor Accounting/Finance/Commerce<br>• CPA IV or progress to completion<br>• 4-5 years relevant accounting<br>• Strong Excel, POS systems<br>• VAT, withholding tax, statutory compliance<br>• Bank/supplier reconciliations<br>• Stocktaking, inventory reconciliation","jobs@corporatestaffing.co.ke"],
 ["💼 ACCOUNTING JOBS - AGENCY","blue","3. Senior Accountant 70-90K - Maverick Recruitment","NAIROBI - AGENCY<br>Salary KSh 70,000-90,000<br><b>REQUIREMENTS:</b><br>• CPA(K) finalist or fully qualified<br>• Financial reporting experience<br>• Subject: Senior Accountant – Nairobi","jobs@maverickrecruitment.co.ke"]
-);
-render();
+);render();
 </script>
-
 <script>
 jobs.push(
 ["🛡️ SECURITY JOBS - DIRECT","green","1. Security Guards (2) - K-ELEC Kenya","NAIROBI - DIRECT<br><b>REQUIREMENTS:</b><br>• Minimum 3 years security, corporate/industrial/manufacturing preferred<br>• Recognised security guard training<br>• First Aid, Fire Safety, Emergency Evacuation<br>• CCTV surveillance and monitoring<br>• Physically fit, disciplined, alert, high integrity<br>• NYS paramilitary advantage<br>• Subject: SECURITY GUARD APPLICATION","kelecrecruitment@gmail.com"],
@@ -47,8 +40,7 @@ jobs.push(
 ["🛡️ SECURITY JOBS - DIRECT","green","3. Security Guard - Twyford International","KISUMU Miwani - DIRECT<br><b>REQUIREMENTS:</b><br>• NYS training / Discharge Certificate<br>• Security training advantage<br>• Manufacturing/warehouse advantage","hrkisumu@twyfordtile.com"],
 ["🛡️ SECURITY JOBS - DIRECT","green","4. Security Guard - Ankole Grill","NAIROBI - DIRECT<br><b>REQUIREMENTS:</b><br>• Security experience, hospitality preferred<br>• Send CV + cover letter<br>• Include current, expected salary, notice period","recruitment@ankole.co.ke"],
 ["🛡️ SECURITY JOBS - AGENCY","orange","1. Security Supervisor - TARO Links 30,000","NAIROBI - AGENCY<br>Salary KSh 30,000<br><b>REQUIREMENTS:</b><br>• Certificate/Diploma Security Management or related<br>• At least 3 years security, 1 year supervisory<br>• Access control, patrols, CCTV, incident reporting<br>• Leadership, communication, report-writing","jobs@tarolinks.co.ke"]
-);
-render();
+);render();
 </script>
 <script>
 jobs.push(
@@ -63,8 +55,7 @@ jobs.push(
 ["👩‍🏫 TEACHER JOBS - DIRECT","blue","9. PE Teacher - Durham International","NAIROBI - DIRECT<br>Deadline 15 Jan 2027<br><b>REQUIREMENTS:</b><br>• BA/BSc/HND<br>• PE Senior School KS3 to IGCSE and A Level","hr@durhamkenya.com"],
 ["🌱 GARDENER JOBS","green","1. Gardener - Peoplelink Consultants","NAIROBI - AGENCY<br>Deadline 10 Jan 2027<br><b>REQUIREMENTS:</b><br>• Plant, grow, maintain flowers, trees, shrubs, lawns<br>• Water, monitor soil, prune<br>• Fertilizers, pesticides, herbicides safely<br>• Mow lawns, remove weeds, maintain tools<br>• Basic knowledge plants, soils, gardening","jobs@peoplelink.co.ke"],
 ["🌱 GARDENER JOBS","green","2. Gardener - The Backyard Farm","OLKERI, KAREN - DIRECT<br>Deadline 3 Jan 2027, Full-time 6 days/week<br><b>REQUIREMENTS:</b><br>• Keep gardens productive, seedling to harvest<br>• Help Young Farmers Club children<br>• Apply online on their website","LINK:https://thebackyard.co.ke"]
-);
-render();
+);render();
 </script>
 <script>
 jobs.push(
@@ -75,8 +66,7 @@ jobs.push(
 ["🎂 BAKING & PASTRY - DIRECT","orange","5. Pastry Chef Coast - Non Solo Gelato","COAST - DIRECT<br><b>REQUIREMENTS:</b><br>• Minimum 2 years experience<br>• Passion hospitality<br>• Positive attitude, teamwork","recruitment@nonsologelato.co.ke"],
 ["🎂 BAKING & PASTRY - AGENCY","orange","1. Pastry Chef - Ital Global","NAIROBI - AGENCY, Hospitality Client<br><b>REQUIREMENTS:</b><br>• Diploma/Certificate Food Production or related<br>• At least 3 years pastry production<br>• Production, quality bakeries, approved standards<br>• Subject: Pastry Chef","careers@italgloballtd.com"],
 ["🎂 BAKING & PASTRY - AGENCY","orange","2. Supermarket Pastry Chef Marigat - Ital Global","MARIGAT - AGENCY, Supermarket Client<br><b>REQUIREMENTS:</b><br>• Pastry production, quality bakeries<br>• Subject: Supermarket Pastry Chef - Marigat","careers@italgloballtd.com"]
-);
-render();
+);render();
 </script>
 <script>
 jobs.push(
@@ -90,183 +80,10 @@ jobs.push(
 ["🍺 WAITER / WAITRESS - PUB / BAR AGENCY","orange","3. Waitress Mwihoko - Brites Management","MWIHOKO - AGENCY, Restaurant/Bar<br><b>REQUIREMENTS:</b><br>• Previous Waitress/customer service, restaurant or bar preferred<br>• Subject: Waitress","jobs@britesmanagement.com"],
 ["🍺 WAITER / WAITRESS - PUB / BAR AGENCY","orange","4. Waiter/Waitress - Peoplelink Consultants","NAIROBI - AGENCY<br><b>REQUIREMENTS:</b><br>• Certificate/Diploma/Degree Hospitality, Food & Beverage or related","jobs@peoplelink.co.ke"],
 ["🍺 WAITER / WAITRESS - PUB / BAR AGENCY","orange","5. Waiters/Waitresses Italian Restaurant - Bridge Talent","NAIROBI - AGENCY, High-End Italian Restaurant<br><b>REQUIREMENTS:</b><br>• Experienced, skilled, passionate<br>• Subject: Waiter/Waitress","cvs@bridgetalentgroup.com"]
-);
-render();
+);render();
 </script>
 <script>
 jobs.push(
 ["💊 PHARMACY JOBS - DIRECT","blue","1. Pharmaceutical Technologist - PCEA Tumutumu Hospital","DIRECT<br>Deadline 6 Jan 2027<br><b>REQUIREMENTS:</b><br>• Diploma Pharmaceutical Technology recognised institution<br>• Registered PPB, valid practicing licence<br>• 2 years experience","recruitments@pceatumutumuhospital.org"],
 ["💊 PHARMACY JOBS - DIRECT","blue","2. Pharmaceutical Technologist - KAM Pharmacy","NAIROBI WESTLANDS - DIRECT<br>Salary 30,000-50,000, Deadline 4 Jan 2027<br><b>REQUIREMENTS:</b><br>• Degree Pharmacy or Diploma Pharmaceutical Technology<br>• Registered, valid PPB licence<br>• At least 1 year community pharmacy<br>• Good communication, interpersonal","westlands@kampharmacy.com"],
-["💊 PHARMACY JOBS - DIRECT","blue","3. Pharmaceutical Technologist - KMET Kisumu","KISUMU - DIRECT<br>Deadline 6 Jan 2027<br><b>REQUIREMENTS:</b><br>• Diploma Pharmaceutical Technology<br>• Registered PPB, valid annual practicing licence<br>• 2 years experience<br>• Send CV, certificates, transcripts, licence, KCSE/KCPE, 3 referees","hr@kmet.co.ke"],
-["💊 PHARMACY JOBS - DIRECT","blue","4. Pharmaceutical Technologist - Kenswed Hospital","NAIROBI - DIRECT<br>Deadline 31 Dec 2026<br><b>REQUIREMENTS:</b><br>• Diploma or Degree Pharmaceutical Technology<br>• 5 years experience","recruitment@kenswed.org"],
-["💊 PHARMACY JOBS - DIRECT","blue","5. Pharmacist - Radiant Group of Hospitals","NAIROBI - DIRECT<br><b>REQUIREMENTS:</b><br>• BSc Pharmacy recognised institution<br>• Valid PPB licence<br>• Valid registration Pharmaceutical Society of Kenya<br>• At least 2 years experience","careers@radianthospitals.org"],
-["💊 PHARMACY JOBS - DIRECT","blue","6. Chief Pharmacist - RFH Healthcare","NAIROBI - DIRECT<br>Deadline 29 Dec 2026<br><b>REQUIREMENTS:</b><br>• Bachelor Pharmacy or equivalent<br>• Registered PPB, valid practising licence<br>• At least 5 years hospital pharmacy, 2 years management","recruitment@rfhhealthcare.co.ke"],
-["💊 PHARMACY JOBS - DIRECT","blue","7. Pharmacist / Pharm Tech - Farma24 Pharmacy","NAIROBI - DIRECT<br>Deadline 5 Jan 2027<br><b>REQUIREMENTS:</b><br>• Send CV, academic certificates, practice licence<br>• Subject: Pharmacy Application","hr@farma24.co.ke"],
-["💊 PHARMACY JOBS - DIRECT","blue","8. Pharmacy Technologist Locum - Caremax Health","KIAMBU - DIRECT<br>Deadline 31 Dec 2026<br><b>REQUIREMENTS:</b><br>• 2 years experience<br>• Dispense, order, manage stock medicines/supplies","careers@caremaxhealthkenya.com"],
-["💊 PHARMACY JOBS - AGENCY","blue","1. Head of Quality Pharma - MSVL Group","NAIROBI - AGENCY<br><b>REQUIREMENTS:</b><br>• Minimum Masters Pharmacy, Pharmaceutical Sciences, Chemistry or related<br>• Kenyan-registered Pharmacist<br>• Pharmaceutical manufacturing experience<br>• 10 years experience<br>• Subject: Head of Quality (Pharma)","careers@msvlgroup.com"]
-);
-render();
-</script>
-<script>
-jobs.push(
-["💰 SALES JOBS - DIRECT","green","1. Sales Representatives - Reliance Broadband","NAIROBI - DIRECT<br>Salary 16,000-30,000, Deadline 31 Dec 2026<br><b>REQUIREMENTS:</b><br>• KCSE<br>• Lucky Summer, Baba Dogo residents encouraged<br>• Subject: Sales Representatives","reliancebroadbandads@gmail.com"],
-["💰 SALES JOBS - DIRECT","green","2. Real Estate Sales & Marketing Executive - Lavender Properties","NAIROBI - DIRECT<br>Deadline 4 Jan 2027<br><b>REQUIREMENTS:</b><br>• BA/BSc/HND<br>• Property sales, letting, management","join.us@lavenderproperties.co.ke"],
-["💰 SALES JOBS - DIRECT","green","3. Spanish Tour Sales Consultant - Africa Safari Trips","NAIROBI - DIRECT<br>Deadline 29 Dec 2026<br><b>REQUIREMENTS:</b><br>• Fluent Spanish<br>• Tourism/hospitality experience<br>• Client inquiries, bookings, payments WhatsApp/email/phone","careers@africasafaritrips.com"],
-["💰 SALES JOBS - DIRECT","green","4. Sales and Marketing Executive - Geno Moving","WESTLANDS, NAIROBI - DIRECT<br>Deadline 16 Jan 2027<br><b>REQUIREMENTS:</b><br>• Diploma/Degree Sales, Marketing, Business, Commerce<br>• 2+ years B2B/service sales<br>• Subject: Sales and Marketing Executive","careers@genomoving.com"],
-["💰 SALES JOBS - DIRECT","green","5. Medical Representative Pharmacy - Restore Life Pharmaceutical","NAIROBI - DIRECT<br><b>REQUIREMENTS:</b><br>• Pharmacy network, product listing, sell-out<br>• Direct sales orders, payment collections","restorelife.eric@gmail.com"],
-["💰 SALES JOBS - AGENCY","orange","1. Technical Sales Representative Power Systems - Summit HR","NAIROBI - AGENCY<br>Deadline 4 Jan 2027<br><b>REQUIREMENTS:</b><br>• BA/BSc/HND, Diploma<br>• 2-5 years experience","jobs@summithrmc.com"],
-["💰 SALES JOBS - AGENCY","orange","2. Internal Sales Representative - Huresco","NAIROBI - AGENCY, Chemicals/Food Ingredients<br>Deadline 31 Dec 2026<br><b>REQUIREMENTS:</b><br>• BA/BSc/HND, 5 years<br>• Send application, CV, 3 referees<br>• Subject: Internal Sales Representative","consulting@huresco.net"],
-["💰 SALES JOBS - AGENCY","orange","3. Technical Sales Executive 70-100K - Corporate Staffing","MOMBASA ROAD, NAIROBI - AGENCY, Water Engineering<br>Salary 70,000-100,000 + commission, Deadline 8 Jan 2027<br><b>REQUIREMENTS:</b><br>• Engineering Degree/Diploma<br>• 3+ years water-sector technical sales<br>• Subject: Technical Sales Executive","jobs@corporatestaffing.co.ke"],
-["💰 SALES JOBS - AGENCY","orange","4. Sales Representative Detergents - Peoplelink Consultants","NAIROBI - AGENCY<br><b>REQUIREMENTS:</b><br>• Diploma/Certificate Sales, Marketing, Business Admin<br>• 2-3 years experience","jobs@peoplelink.co.ke"],
-["💰 SALES JOBS - AGENCY","orange","5. Sales & Marketing Executive FMCG 30-50K - Maverick","NAIROBI - AGENCY<br>Salary 30,000-50,000<br><b>REQUIREMENTS:</b><br>• FMCG sales experience<br>• Subject: SALES & MARKETING EXECUTIVE","jobs@maverickrecruitment.co.ke"]
-);
-render();
-</script>
-<script>
-jobs.push(
-["🛎️ RECEPTIONIST JOBS - DIRECT","blue","1. Front Office Receptionist - Ahmednasir Abdullahi Advocates","NAIROBI - DIRECT<br>Deadline 8 Jan 2027<br><b>REQUIREMENTS:</b><br>• BA/BSc/HND, Diploma<br>• 5 years experience<br>• Single PDF cover letter, CV, passport photo, certificates","hr@ahmednasir.law"],
-["🛎️ RECEPTIONIST JOBS - DIRECT","blue","2. Receptionist Front Office Admin - Sensory Real Estate","NAIROBI - DIRECT<br>Deadline 13 Jan 2027<br><b>REQUIREMENTS:</b><br>• Diploma Business Administration or related<br>• 1 year experience<br>• Welcome clients, calls, emails, enquiries","Info@sensoryrealestate.co.ke"],
-["🛎️ RECEPTIONIST JOBS - DIRECT","blue","3. Receptionist - Healthy U","NAIROBI - DIRECT<br><b>REQUIREMENTS:</b><br>• Diploma Business Administration or related<br>• Minimum 2 years reception/customer service<br>• Head Office reception, visitors, enquiries, admin","hr@healthy-u2000.com"],
-["🛎️ RECEPTIONIST JOBS - DIRECT","blue","4. Receptionist Front Office Assistant - Radio Jangwani","MARSABIT - DIRECT<br>Deadline 31 Dec 2026<br><b>REQUIREMENTS:</b><br>• Minimum Certificate Secretarial Studies<br>• Application letter, CV, 2 referees","info@radiojangwani.com"],
-["🛎️ RECEPTIONIST JOBS - DIRECT","blue","5. Front Desk Concierge - Skin Reveal Aesthetics","NAIROBI - DIRECT<br>Deadline 22 Jan 2027<br><b>REQUIREMENTS:</b><br>• BA/BSc/HND, Diploma<br>• Greet clients, appointments, bookings, calls, emails","management@skinrevealaesthetics.co.ke"],
-["🛎️ RECEPTIONIST JOBS - DIRECT","blue","6. Receptionist - Petals Dermatology","NAIROBI - DIRECT<br><b>REQUIREMENTS:</b><br>• Certificate/Diploma Front Office or Customer Service<br>• At least 1 year experience<br>• Excellent communication, warm professional, bookings<br>• Subject: Receptionist","info@petalscosmeticdermatology.co.ke"],
-["🛎️ RECEPTIONIST JOBS - DIRECT","blue","7. Front Office Client Relations Officer - Inceptor","HAZINA TOWERS, NAIROBI - DIRECT<br><b>REQUIREMENTS:</b><br>• Vibrant, articulate, tech-savvy, results-oriented<br>• CV, cover letter customer service, sales, technology<br>• Subject: Application – Front Office","admin@inceptor.co.ke"],
-["🛎️ RECEPTIONIST JOBS - AGENCY","orange","1. Receptionist Konza Hotel - Emerge Egress","KONZA - AGENCY<br><b>REQUIREMENTS:</b><br>• Diploma Business Admin, Communication, Front Office or related<br>• At least 2 years relevant experience<br>• MS Office, interpersonal, customer service<br>• Subject: Receptionist","careers@emergeegressconsulting.com"],
-["🛎️ RECEPTIONIST JOBS - AGENCY","orange","2. Receptionist Kisumu - Employd Staffing","KISUMU - AGENCY<br><b>REQUIREMENTS:</b><br>• Minimum 2 years receptionist<br>• Automotive industry advantage<br>• Confidentiality<br>• Subject: Receptionist – Kisumu","jobs@employd.co.ke"],
-["🛎️ RECEPTIONIST JOBS - AGENCY","orange","3. Front Office Admin Intern Langata - Brites Management","LANGATA ROAD - AGENCY<br><b>REQUIREMENTS:</b><br>• Minimum 1 year front office administration<br>• Front Office Management, Business/Office Admin, PR or related<br>• Typing, filing, photocopying<br>• Subject: Front Office Admin Intern","jobs@britesmanagement.com"]
-);
-render();
-</script>
-<script>
-jobs.push(
-["📞 CALL AGENT JOBS - DIRECT","blue","1. Billing Phone Agent - AxionEdge Outsourcing","NAIROBI ONSITE - DIRECT<br><b>REQUIREMENTS:</b><br>• Healthcare BPO, customer service<br>• Subject: Billing Phone Agent Application","faitht@axionedgebpo.com"],
-["📞 CALL AGENT JOBS - DIRECT","blue","2. Customer Service Agent - Chupa Chap","NAIROBI - DIRECT<br><b>REQUIREMENTS:</b><br>• Diploma/Degree Sales, Marketing, Customer Care<br>• Minimum 2 years customer service/call centre<br>• Phone, email, chat inquiries<br>• Subject: Customer Service Agent Application","hr@chupachap.co.ke"],
-["📞 CALL AGENT JOBS - DIRECT","blue","3. Customer Support Executive US Process - Kennrica","WORK FROM HOME - DIRECT<br><b>REQUIREMENTS:</b><br>• Call centre / international voice experience<br>• Inbound, outbound US customers<br>• Send CV, current/expected salary, availability<br>• Subject: Application – Customer Support Executive (US Process)","recruitment@kennrica.com"],
-["📞 CALL AGENT JOBS - AGENCY","orange","1. Call Center Agent Courier - HCS Affiliates Group","NAIROBI, Waiyaki Way preferred - AGENCY<br><b>REQUIREMENTS:</b><br>• Customer support, call center, fleet coordination<br>• Indicate current, expected salary<br>• Subject: Call Center Agent (RTO) – Your Location","jobs1@hcsaffiliatesgroup.com"],
-["📞 CALL AGENT JOBS - AGENCY","orange","2. Call Center Agent Arabic Darja - HCS Affiliates","NAIROBI - AGENCY<br><b>REQUIREMENTS:</b><br>• Arabic Darja fluent MUST<br>• Coordinate live rider operations<br>• Indicate current, expected salary<br>• Subject: Call Center Agent – Arabic Speaking – Your Location","jobs1@hcsaffiliatesgroup.com"],
-["📞 CALL AGENT JOBS - AGENCY","orange","3. Call Centre Telesales Agents 35K - Brites Management","WESTLANDS - AGENCY<br>Salary 35,000<br><b>REQUIREMENTS:</b><br>• Diploma<br>• At least 2 years customer service/call centre<br>• Subject: Call Centre / Telesales Agents","jobs@britesmanagement.com"],
-["📞 CALL AGENT JOBS - AGENCY","orange","4. Customer Service Lead Automotive 50-100K - Excelon","NAIROBI - AGENCY<br>Salary 50,000-100,000<br><b>REQUIREMENTS:</b><br>• Automotive customer service<br>• Subject: Customer Service Lead – Automotive","recruitment@excelon.co.ke"],
-["📞 CALL AGENT JOBS - AGENCY","orange","5. African Languages Call Center Agents - Flexi Personnel","KENYA - AGENCY<br><b>REQUIREMENTS:</b><br>• Age 18-30, living in Kenya<br>• Fluent English + native African language<br>• Subject: your African Speaking Language<br>• Flexi does not charge placement","executive@flexi-personnel.com"]
-);
-render();
-</script>
-<script>
-jobs.push(
-["🧹 CLEANER JOBS - DIRECT","green","1. Office Cleaner Facilities Care - Buildher","NAIROBI - DIRECT<br>Deadline 7 Jan 2027<br><b>REQUIREMENTS:</b><br>• KCSE or equivalent<br>• At least 1 year cleaning office, institution, hospitality, cleaning company<br>• Clean sanitise floors, surfaces, windows, washrooms, kitchens<br>• Women encouraged<br>• Subject: Cleaner/Facilities Care Application","apply@buildher.org"],
-["🧹 CLEANER JOBS - DIRECT","green","2. Janitor Kawangware - SHOFCO","KAWANGWARE, NAIROBI - DIRECT<br>Deadline 1 Jan 2027<br><b>REQUIREMENTS:</b><br>• KCSE, 1 year experience<br>• Cover letter max 2 pages, CV<br>• Subject: Janitor, Kawangware","recruitment@shofco.org"],
-["🧹 CLEANER JOBS - DIRECT","green","3. Cleaning Assistants - The Playpin School","NAIROBI - DIRECT<br><b>REQUIREMENTS:</b><br>• Hardworking, reliable, good attitude<br>• Willing work school environment, follow instructions<br>• Cleaning experience advantage","info@theplaypin.co.ke"],
-["🧹 CLEANER JOBS - DIRECT","green","4. Car Cleaning Attendants - Denovo Motors","NAIROBI - DIRECT<br><b>REQUIREMENTS:</b><br>• Wash, clean, detail yard vehicles interior exterior<br>• Move vehicles safely yard","admin@denovomotors.com"],
-["🧹 CLEANER JOBS - DIRECT","green","5. Car Wash Attendant - Denovo Motors","NAIROBI - DIRECT<br><b>REQUIREMENTS:</b><br>• Wash, dry, clean client vehicles interior exterior","admin@denovomotors.com"],
-["🧹 CLEANER JOBS - DIRECT","green","6. Housekeeping - Nairobi Transit Hotel","NAIROBI - DIRECT<br><b>REQUIREMENTS:</b><br>• Housekeeping experience hotel","jobs@transithotels.co.ke"],
-["🧹 CLEANER JOBS - AGENCY","orange","1. Office Cleaner Buruburu 15,000 - Brites Management","BURUBURU - AGENCY, School<br>Salary 15,000<br><b>REQUIREMENTS:</b><br>• Reliable, detail-oriented<br>• Cleaning experience, school preferred<br>• Subject: Office Cleaner","jobs@britesmanagement.com"],
-["🧹 CLEANER JOBS - AGENCY","orange","2. Cleaner Eastleigh 20-25K - Zentara Recruitment","EASTLEIGH - AGENCY<br>Salary 20,000-25,000, Female, Age 25+<br><b>REQUIREMENTS:</b><br>• Clean apartments high hygiene<br>• Sweep, mop, vacuum, dust<br>• One off day per week","jobs@zentararecruitment.co.ke"],
-["🧹 CLEANER JOBS - AGENCY","orange","3. Kitchen Steward - Peoplelink Consultants","NAIROBI - AGENCY<br><b>REQUIREMENTS:</b><br>• KCSE, Vocational, 1 year<br>• Kitchen, dining cleanliness, equipment","jobs@peoplelink.co.ke"]
-);
-render();
-</script>
-<script>
-jobs.push(
-["🧒 NANNY JOBS - DIRECT","green","1. Child Minder - RefuSHE","NAIROBI - DIRECT<br>Deadline 28 Dec 2026, rolling<br><b>REQUIREMENTS:</b><br>• Warm, patient, dependable, care children Safe House<br>• Matron live-in 1-week shifts, overnight<br>• Female encouraged<br>• Send CV 3 referees, cover letter single PDF, salary expectation<br>• Subject: Child Minder","recruitment@refushe.org"],
-["🧒 NANNY JOBS - AGENCY LEAFY SUBURBS","orange","1. Live-In House Help - Lavington","LAVINGTON - AGENCY House Girls Village<br>Salary 24,000 + accommodation + meals<br><b>REQUIREMENTS:</b><br>• House help experience<br>• Apply WhatsApp agency","LINK:https://wa.me/254726699446"],
-["🧒 NANNY JOBS - AGENCY LEAFY SUBURBS","orange","2. Family Cook Live-Out - Karen","KAREN - AGENCY House Girls Village<br>Salary 25,000<br><b>REQUIREMENTS:</b><br>• Family cooking experience<br>• Apply WhatsApp agency","LINK:https://wa.me/254726699446"],
-["🧒 NANNY JOBS - AGENCY LEAFY SUBURBS","orange","3. Live-In Nanny - Nestara","NAIROBI - AGENCY<br>Salary 18,047<br><b>REQUIREMENTS:</b><br>• Minimum 3 years nanny/house manager<br>• 2 weeks training before placement<br>• Childcare, housekeeping, cooking<br>• Apply WhatsApp agency","LINK:https://wa.me/254714681893"],
-["🧒 NANNY JOBS - AGENCY LEAFY SUBURBS","orange","4. Live-In House Manager - Nestara","NAIROBI - AGENCY<br>Salary 18,047<br><b>REQUIREMENTS:</b><br>• Minimum 3 years house manager/nanny<br>• 2 weeks training<br>• Apply WhatsApp agency","LINK:https://wa.me/254714681893"]
-);
-render();
-</script>
-<script>
-jobs.push(
-["❤️ CAREGIVER JOBS - DIRECT NAIROBI","green","1. Child Minder - RefuSHE","NAIROBI - DIRECT<br>Deadline 28 Dec 2026 rolling<br><b>REQUIREMENTS:</b><br>• Diploma/Vocational, 1-2 years<br>• ECDE certificate/diploma advantage<br>• First Aid, Community Health, Nursing Assistance<br>• Live-in 1-week shifts, female encouraged<br>• CV 3 referees, cover letter PDF, salary expectation","recruitment@refushe.org"],
-["❤️ CAREGIVER JOBS - DIRECT NAIROBI","green","2. Van/Bus Child Minders - Playpin School","NAIROBI UTAWALA - DIRECT<br><b>REQUIREMENTS:</b><br>• Responsible, caring, patient, committed<br>• Supervise children van/bus","info@theplaypin.co.ke"],
-["❤️ CAREGIVER JOBS - DIRECT NAIROBI","green","3. Caregiver Day Shift - Nelara Home Care","NAIROBI - DIRECT<br><b>REQUIREMENTS:</b><br>• Trained caregiver, NITA certification preferred<br>• Elderly, post-discharge, chronic care<br>• Apply on website","LINK:https://nelara.crh.co.ke"],
-["❤️ CAREGIVER JOBS - DIRECT NAIROBI","green","4. Caregiver Live-In - Nelara Home Care","NAIROBI METRO - DIRECT<br><b>REQUIREMENTS:</b><br>• Live-in elderly, dementia clients<br>• Apply on website","LINK:https://nelara.crh.co.ke"],
-["❤️ CAREGIVER JOBS - DIRECT NAIROBI","green","5. Newborn Caregiver Nyanya - Nelara Home Care","NAIROBI - DIRECT<br><b>REQUIREMENTS:</b><br>• Newborn specialty training<br>• Apply on website","LINK:https://nelara.crh.co.ke"],
-["❤️ CAREGIVER JOBS - AGENCY","orange","1. Live-In Nanny Nakuru 18,047 - Nestara","NAKURU - AGENCY<br>Salary 18,047<br><b>REQUIREMENTS:</b><br>• At least 3 years nanny experience<br>• 2 weeks training before start<br>• Childcare routines, feeding, organised child spaces<br>• WhatsApp CV agency","LINK:https://wa.me/254714681893"],
-["❤️ CAREGIVER JOBS - AGENCY","orange","2. Live-In House Manager Nakuru 18,047 - Nestara","NAKURU - AGENCY<br>Salary 18,047<br><b>REQUIREMENTS:</b><br>• At least 3 years household experience<br>• 2 weeks training<br>• Housekeeping, laundry, organisation, supplies<br>• WhatsApp CV agency","LINK:https://wa.me/254714681893"],
-["❤️ CAREGIVER JOBS - AGENCY","orange","3. Caregiver Clients Homes Kenya - Prima Healthcare","KENYA COUNTRYWIDE - AGENCY<br><b>REQUIREMENTS:</b><br>• Caregiving certificate, HCA or CNA<br>• Personal care, mobility, feeding, drug administration<br>• Live-in or visiting, choose hours<br>• Apply online","LINK:https://jobs.cazini.ai"],
-["❤️ CAREGIVER JOBS - AGENCY","orange","4. Caregivers Kuwait - Nu Health Agency","KUWAIT - AGENCY Nairobi<br><b>REQUIREMENTS:</b><br>• Certified caregiving training<br>• Personal care, mobility assistance<br>• WhatsApp 0702 313 851 / 0710 410 168","hr@nuhealthagency.co.ke"]
-);
-render();
-</script><script>
-jobs.push(
-["💰 SALES JOBS - WITH DEADLINE","green","1. Sales Marketing Officer - Power Vision","NAIROBI - DIRECT<br>Deadline 3 Jan 2027<br><b>REQUIREMENTS:</b><br>• Ambitious, proactive, results-driven<br>• Client acquisition, revenue, business development<br>• Application, CV, certificates one PDF","jobs@powervision.co.ke"],
-["💰 SALES JOBS - WITH DEADLINE","green","2. Sales Marketing Intern - Oracom Group","NAIROBI - DIRECT<br>Deadline 4 Jan 2027<br><b>REQUIREMENTS:</b><br>• BA/BSc/HND<br>• Sales and marketing intern","Hr@oracom.co.ke"],
-["💰 SALES JOBS - WITH DEADLINE","green","3. Sales Interns Mai Mahiu - Demulla","NAKURU - DIRECT<br>Deadline 6 Jan 2027, stipend<br><b>REQUIREMENTS:</b><br>• Promote Demulla loan products<br>• Early career","internrecruitment@demulla.co.ke"],
-["💰 SALES JOBS - WITH DEADLINE","green","4. Sales Accounts Managers - Proven Training","NAIROBI - DIRECT<br>Deadline 7 Jan 2027<br><b>REQUIREMENTS:</b><br>• Aggressive, target-driven, proactive<br>• Long-term client relationships Kenya and region","Recruit@proventraining.co.ke"],
-["💰 SALES JOBS - WITH DEADLINE","orange","5. Technical Sales Executive 70-100K - Corporate Staffing","NAIROBI - AGENCY<br>Deadline 8 Jan 2027<br><b>REQUIREMENTS:</b><br>• Engineering degree/diploma<br>• 3+ years water sector technical sales<br>• Site visits, proposals, tenders, CV only","jobs@corporatestaffing.co.ke"],
-["💰 SALES JOBS - WITH DEADLINE","orange","6. B2B Sales Rep Manufacturing - Talent Grid Africa","THIKA - AGENCY<br>Deadline 9 Jan 2027<br><b>REQUIREMENTS:</b><br>• Grow customer base packaging company<br>• Hit monthly sales targets","jobs@talentgridafrica.com"],
-["💰 SALES JOBS - WITH DEADLINE","orange","7. Sales Rep Detergents - Peoplelink","NAIROBI - AGENCY<br>Deadline 10 Jan 2027<br><b>REQUIREMENTS:</b><br>• Results-driven, energetic, customer-focused<br>• Promote detergents and cleaning products","jobs@peoplelink.co.ke"],
-["💰 SALES JOBS - WITH DEADLINE","green","8. Real Estate Sales Marketing Exec - Lavender Properties","WESTLANDS NAIROBI - DIRECT<br>Deadline 11 Jan 2027<br><b>REQUIREMENTS:</b><br>• Property sales, letting, management<br>• CV, documents, application","join.us@lavenderproperties.co.ke"],
-["💰 SALES JOBS - WITH DEADLINE","green","9. GPS Fleet Sales Manager - Tramigo","NAIROBI - DIRECT<br>Deadline 13 Jan 2027<br><b>REQUIREMENTS:</b><br>• Confident customers, meeting targets<br>• GPS and fleet solutions","jobs.africa@tramigo.com"],
-["💰 SALES JOBS - WITH DEADLINE","green","10. Bancassurance Sales Officer Nairobi - Jubilee","NAIROBI - DIRECT<br>Deadline 14 Jan 2027<br><b>REQUIREMENTS:</b><br>• Sales or customer experience<br>• Bancassurance sales","healthsalesrecruitment@jubileekenya.com"],
-["💰 SALES JOBS - WITH DEADLINE","green","11. Sales Assistants - Zurit Consulting","KENYA - DIRECT<br>Deadline 14 Jan 2027<br><b>REQUIREMENTS:</b><br>• Fresh graduates Finance, Business, Economics<br>• 0-2 years experience<br>• CV and cover note","info@zuritconsulting.com"],
-["💰 SALES JOBS - WITH DEADLINE","green","12. Sales Person - Generations Techzone","CHUKA - DIRECT<br>Deadline 16 Jan 2027<br><b>REQUIREMENTS:</b><br>• Retail sales agent<br>• Customer service, meet sales targets","jobs@techzone.co.ke"],
-["💰 SALES JOBS - WITH DEADLINE","orange","13. Direct Sales Agent Voi - HCS Affiliates","VOI TAITA TAVETA - AGENCY<br>Deadline 21 Jan 2027<br><b>REQUIREMENTS:</b><br>• Telecommunications direct sales<br>• Confident customers, targets","jobs1@hcsaffiliatesgroup.com"],
-["💰 SALES JOBS - WITH DEADLINE","orange","14. Direct Sales Agent Nyali - HCS Affiliates","NYALI MOMBASA - AGENCY<br>Deadline 21 Jan 2027<br><b>REQUIREMENTS:</b><br>• Telecommunications direct sales","jobs1@hcsaffiliatesgroup.com"],
-["💰 SALES JOBS - WITH DEADLINE","green","15. Sales Agronomy Lead - Biochar Bora","THIKA / NAIROBI - DIRECT<br>Deadline 30 Jan 2027<br><b>REQUIREMENTS:</b><br>• 5+ years related roles<br>• Agricultural and industrial markets<br>• Resume and cover letter","info@biosorra.com"],
-["💰 SALES JOBS - WITH DEADLINE","green","16. Sales Executive - Stima Investment","PARKLANDS NAIROBI - DIRECT<br>Deadline 31 Jan 2027<br><b>REQUIREMENTS:</b><br>• Minimum 4 years, 2 years real estate<br>• Real estate, land, member investment<br>• CV only, subject Sales Executive","recruitment@stimainvestment.co.ke"]
-);
-render();
-</script>
-<script>
-jobs.push(
-["🚗 DRIVER JOBS - COMMERCIAL / COMPANY","green","1. Driver Project Based 2 Posts - Aga Khan Hospital","NAIROBI - DIRECT<br>Deadline 31 Dec 2026<br><b>REQUIREMENTS:</b><br>• Minimum KCSE, 3+ years good safety record<br>• Commercial vehicles, trucks, ambulances advantage<br>• CV, 3 referees, current and expected salary","recruitment.msa@akhskenya.org"],
-["🚗 DRIVER JOBS - COMMERCIAL / COMPANY","green","2. Driver III 2 Posts - KNEC","NAIROBI SOUTH C - DIRECT<br>Deadline 4 Jan 2027<br><b>REQUIREMENTS:</b><br>• KCSE D plain, 2 years driving<br>• First aid training<br>• Form KNEC 2A, letter, certified copies, CV, payslip, 3 referees<br>• Post to CEO KNEC PO Box 73598-00200 Nairobi, no email","LINK:https://www.knec.ac.ke/careers/index.html"],
-["🚗 DRIVER JOBS - COMMERCIAL / COMPANY","green","3. Driver III 2 Posts - Michuki Polytechnic","KANGEMA MURANGA - DIRECT<br>Deadline 4 Jan 2027<br><b>REQUIREMENTS:</b><br>• KCSE D plain<br>• Licence B C C1 D1 D2 D3<br>• Craft Motor Vehicle Mechanics or Instructor licence<br>• NTSA certificate, 3+ years","LINK:https://www.themichukipoly.ac.ke"],
-["🚗 DRIVER JOBS - COMMERCIAL / COMPANY","green","4. Driver - ORPP Registrar Political Parties","NAIROBI - DIRECT<br>Deadline 5 Jan 2027 5pm, salary 43,085-90,323<br><b>REQUIREMENTS:</b><br>• KCSE D plus<br>• Valid licence no endorsements<br>• Apply online portal only","LINK:https://recruitment.orpp.or.ke"],
-["🚗 DRIVER JOBS - COMMERCIAL / COMPANY","green","5. Driver I - Bomet University College","BOMET - DIRECT<br>Deadline 7 Jan 2027 5pm<br><b>REQUIREMENTS:</b><br>• Driving and maintaining vehicles<br>• CV, certified copies, hard copy to Deputy Vice Chancellor PO Box 701-20400 Bomet","LINK:https://bometuniversity.ac.ke"],
-["🚗 DRIVER JOBS - COMMERCIAL / COMPANY","green","6. Senior Driver G3 - UNFPA","NAIROBI - DIRECT<br>Deadline 8 Jan 2027<br><b>REQUIREMENTS:</b><br>• Transport Representative, staff, officials<br>• Senior driver experience, apply UN portal Job 38430","LINK:https://www.unfpa.org/jobs"],
-["🚗 DRIVER JOBS - COMMERCIAL / COMPANY","green","7. Driver - CIMMYT","NAIROBI - DIRECT<br>Deadline 9 Jan 2027<br><b>REQUIREMENTS:</b><br>• 3-5 years manual car, logistics<br>• Valid licence, fleet management<br>• Apply Workable","LINK:https://jobs.workable.com"],
-["🚗 DRIVER JOBS - COMMERCIAL / COMPANY","green","8. Driver - Thika Water THIWASCO","THIKA - DIRECT<br>Deadline 12 Jan 2027, contract 5 years<br><b>REQUIREMENTS:</b><br>• KCSE D plus, post-secondary certificate<br>• Licence B C / BCE light and heavy<br>• 3+ years, subject Driver HR/MLS/09_2026, copy hr@thikawater.co.ke","info@thikawater.co.ke"],
-["🚗 DRIVER JOBS - PERSONAL / EXECUTIVE","orange","1. Personal Driver 25K South B - Brites Management","SOUTH B NAIROBI - AGENCY<br>Rolling, no deadline, 25,000 net<br><b>REQUIREMENTS:</b><br>• 3+ years professional driving<br>• Licence BCE","jobs@britesmanagement.com"],
-["🚗 DRIVER JOBS - PERSONAL / EXECUTIVE","green","2. Executive Home Driver Live-In - RAA Limited","NAIROBI - DIRECT<br>Rolling, no deadline<br><b>REQUIREMENTS:</b><br>• KCSE, 3-5 years executive/personal driver<br>• Stay employer residence<br>• CV PDF subject Executive Home Driver","humanresource@raalimited.com"],
-["🚗 DRIVER JOBS - PERSONAL / EXECUTIVE","orange","3. Chauffeur Financial Institution - DPC Kenya","KENYA - AGENCY<br>Rolling, shortlisting ongoing<br><b>REQUIREMENTS:</b><br>• 5-7 years, defensive driving<br>• Senior executives / VIP experience","recruitment@dpckenya.com"],
-["🚗 DRIVER JOBS - PERSONAL / EXECUTIVE","orange","4. Security Driver - iHuman Resource","NAIROBI - AGENCY<br>Rolling till filled<br><b>REQUIREMENTS:</b><br>• Licence BCE, 5 years<br>• Nairobi Metropolitan roads<br>• CV and certificates","jobs@ihr.co.ke"],
-["🚗 DRIVER JOBS - PERSONAL / EXECUTIVE","green","5. School Drivers Bus Minders - Excellence School","KAWANGWARE GATINA NAIROBI - DIRECT<br>Rolling<br><b>REQUIREMENTS:</b><br>• Student transportation, Christian values<br>• Application, CV, certificates email only","admin@theexcellenceschool.sc.ke"]
-);
-render();
-</script>
-<script>
-jobs.push(
-["🏫 DIRECT JOBS - SCHOOL DRIVERS","orange","1. Playpin School, Utawala Nairobi. Licence Class B and above, school/passenger experience, know Utawala. Email: info@theplaypin.co.ke Deadline: 13 Jan 2027"],
-["🏫 DIRECT JOBS - SCHOOL DRIVERS","orange","2. Chantilly Schools, Banana Kiambu. Licence D1 D2 D3 with institutional badge, 3 years school bus, KCSE. Apply via MyJobMag. Deadline: 31 Dec 2026"],
-["🚛 AGENCY JOBS - TRUCK DRIVERS","blue","1. CDL Africa, Nairobi. 10 Wheeler Tata Truck Driver, heavy commercial licence, 3 years Tata experience. Apply: cdl.zohorecruit.com Deadline: 7 Jan 2027"],
-["🚛 AGENCY JOBS - TRUCK DRIVERS","blue","2. African Labour Solutions, Tilisi Limuru. Delivery Truck Driver, Gross KSh 30,800, reporting immediately. Email: recruitment@africanlaboursolutions.co.ke"],
-["🚛 DIRECT JOBS - TRUCK DRIVERS","green","1. Aga Khan Hospital, Mombasa. Driver 2 posts, KCSE, Licence B C E D1, 3 years. Email: recruitment.msa@akhskenya.org Deadline: 31 Dec 2026"],
-["🚛 DIRECT JOBS - TRUCK DRIVERS","green","2. Thika Water, Thika. Driver, KCSE D+, Licence BCE, 3 years. Email: info@thikawater.co.ke copy hr@thikawater.co.ke Deadline: 13 Jan 2027"]
-);
-render();
-<script>
-<script>
-jobs.push(
-["👩 DIRECT JOBS - NANNY","green","1. Live-In Nanny - Kiambu Road - 12K","Contact: 0717644925"],
-["👩 DIRECT JOBS - NANNY","green","2. Live-In Housegirl - Kiambu Road, Nairobi - KSh 8,000","1 child 8yrs & 1yr old, another nanny helps with baby during day | Patient, love children, clean, organized, honest, hardworking | Form 4 leaver, help with homework | Contact: Call / WhatsApp 0718434265"],
-["👩 DIRECT JOBS - NANNY","green","3. Live-In Domestic Manager / Nanny - Nairobi - 18K","3 children 17, 13 & 8yrs, accommodation provided, start 4am | Contact: Email Dianah Muthaka"],
-["👩 DIRECT JOBS - NANNY","green","4. Live-In House Manager / Nanny - Mlolongo - 8K","1 child 4yrs + newborn expected | Contact: 0798936983"],
-["👩 DIRECT JOBS - NANNY","green","5. Househelp - Westlands, Nairobi - 10K","1 child 2yrs, Age 25-37, 8am-6pm | Contact: Facebook inbox"],
-["👩 DIRECT JOBS - NANNY","green","6. Live-In Nanny - Kiambu Road - KSh 12,000","Age 25-35 | Can cook, very good with cleaning, experience with toddlers | Christian, good morals, very kind to children | Contact: Joyce Gichinga, Call 0706846866"],
-["👶 AGENCY JOBS - NANNY","purple","1. Live-In Nanny - Ruaka, Thika, Langata, Syokimau, Donholm, Utawala, Kikuyu Kamangu, Athi River, Kajiado, Kamulu, Kiambu Road, Saika, Uthiru, Riara - 6K-13K","Contact: 0717644925"],
-["👶 AGENCY JOBS - NANNY","purple","2. Live-In House Help - Lavington, Nairobi - 24K","Separate accommodation + meals | Contact: 0726699446"],
-["👶 AGENCY JOBS - NANNY","purple","3. Live-In Nanny - Nairobi, Nanyuki, Mombasa, Nakuru - 18K","3+ years experience, 2 weeks training | Contact: 0714681893 WhatsApp CV"],
-["👶 AGENCY JOBS - NANNY","purple","4. Live-In Nanny - Ruaka - 10K","1 child 6yrs, Age 25-35 | Fadhili Nanny Agency Donholm | Contact: 0707712837, fadhiliagency@gmail.com | Registration: Kshs.500 after job confirmation | Commission: 20% of first salary"],
-["👶 AGENCY JOBS - NANNY","purple","5. Live-In Nanny - Langata - 10K","2 children 12 & 6yrs, Age 25-35 | Fadhili Nanny Agency Donholm | Contact: 0707712837, fadhiliagency@gmail.com | Registration: Kshs.500 after job confirmation | Commission: 20% of first salary"],
-["👶 AGENCY JOBS - NANNY","purple","6. Live-In Nanny - Kikuyu - 15K","3 children 12, 4 & 1yr, big house, Age 25-38 | Fadhili Nanny Agency Donholm | Contact: 0707712837, fadhiliagency@gmail.com | Registration: Kshs.500 after job confirmation | Commission: 20% of first salary"],
-["👶 AGENCY JOBS - NANNY","purple","7. Live-In House Manager / Nanny - Rungiri, Kikuyu - 7K","Baby 7 months | Contact: 0723413380"],
-["👶 AGENCY JOBS - NANNY","purple","8. Live-In Nanny / Housegirl - Nyeri, Karatina, Nairobi, Meru - 7K-10K","Contact: 0750357371"],
-["👶 AGENCY JOBS - NANNY","purple","9. Live-In Nanny / House Help - Thika, Syokimau, Kasarani, Kileleshwa, Uthiru, Machakos - 7K-12K","Contact: 0745488919"],
-["👶 AGENCY JOBS - NANNY","purple","10. Live-In Nanny - Gikambura - 10K","2 babies 1yr & 4 months, Age 23-28, experience with babies | Contact: 0723413380"],
-["👶 AGENCY JOBS - NANNY","purple","11. Live-In Nanny - Kahawa Wendani - KSh 12,000","3 Kids: 17, 10 & 7 Yrs | Age: 25-38 Yrs | Fadhili Nanny Agency Donholm | Contact: 0707712837, fadhiliagency@gmail.com | Registration: Kshs.500 after job confirmation | Commission: 20% of first salary"],
-["👶 AGENCY JOBS - NANNY","purple","12. Live-In Nanny - Ruaka - KSh 13,000","4 Kids: 9, 6, 5 & 8 Months | Age: 30-40 Yrs | There is another worker | Fadhili Nanny Agency Donholm | Contact: 0707712837, fadhiliagency@gmail.com | Registration: Kshs.500 after job confirmation | Commission: 20% of first salary"],
-["👶 AGENCY JOBS - NANNY","purple","13. Day Scholar Nanny - Ngong Road - KSh 12,000","Fadhili Nanny Agency Donholm | Contact: 0707712837, fadhiliagency@gmail.com | Registration: Kshs.500 after job confirmation | Commission: 20% of first salary"],
-["👶 AGENCY JOBS - NANNY","purple","14. Live-In Nanny - Limuru - KSh 15,000","3 Kids: 12, 4 & 1 Yr | Age: Above 25 Yrs | Big House | Fadhili Nanny Agency Donholm | Contact: 0707712837, fadhiliagency@gmail.com | Registration: Kshs.500 after job confirmation | Commission: 20% of first salary"],
-["👶 AGENCY JOBS - NANNY","purple","15. Live-In Nanny - Thika - KSh 15,000","3 Kids: 7, 4 & 2 Yrs | Age: Above 25 Yrs | Big House | Fadhili Nanny Agency Donholm | Contact: 0707712837, fadhiliagency@gmail.com | Registration: Kshs.500 after job confirmation | Commission: 20% of first salary"]
-);
-render();
-</script>
-<script>
-<div style="background:linear-gradient(180deg,#8b00ff,#5b00b3);border:5px solid #ffe600;border-radius:20px;padding:25px 10px;text-align:center;margin:5px;">
-  <div style="font-size:70px;">👩🏽‍💼 👨🏿‍💼</div>
-  <h1 style="color:white;font-style:italic;font-size:48px;margin:5px;line-height:1;">NICE - ICE</h1>
-  <h1 style="font-style:italic;font-size:48px;margin:5px;line-height:1;"><span style="color:#ffe600;">JOBS</span><span style="color:white;">KENYA</span></h1>
-  <p style="color:white;font-size:18px;">💼 Real Jobs • ✉️ Direct Emails • 🕐 Deadlines</p>
-</div>
+["💊 PHARMACY JOBS - DIRECT","blue","3. Pharmaceutical Technologist - KMET Kisumu","KISUMU - DIRECT<br>Deadline 6 Jan 2027<br><b>REQUIREMENTS:</b><br>• Diploma Pharmaceutical Technology<br>• Registered PPB, valid annual practicing licence<br>• 2 ye
